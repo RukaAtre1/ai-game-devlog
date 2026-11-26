@@ -1,0 +1,20 @@
+# 大肥鱼怪盗 · AI 游戏开发日志
+
+公开记录用 AI 从零做一款原创怪盗游戏的全过程。Next.js + MDX，部署在 Vercel，没有数据库。
+
+## 写一篇新日志
+
+1. 复制 `templates/log-template.mdx` 到 `content/logs/`，改个文件名（文件名就是网址），例如 `2026-12-01-color-palette.mdx`。
+2. 填好开头的 `title`、`date`、`chapter`、`summary`、`tools`，按 目标 / 使用的AI / 提示词 / 踩的坑 / 结果 写正文。
+3. 写完把 `draft: true` 删掉（或改成 `false`），提交并推送，Vercel 会自动重新部署。
+
+`chapter` 可选：`style` 风格筛选、`gameplay` 玩法、`script` 剧本、`ui` UI设计、`engine` 引擎、`tools` 工具调用。章节文案在 `lib/chapters.ts`。
+
+图片放进 `public/images/`，在日志里写 `![说明](/images/xxx.png)`。
+
+## 本地运行
+
+```bash
+npm install
+npm run dev
+```

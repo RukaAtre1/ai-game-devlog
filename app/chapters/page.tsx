@@ -1,0 +1,47 @@
+import type { Metadata } from "next";
+import { chapters } from "@/lib/chapters";
+import { getAllLogs } from "@/lib/logs";
+import LogCard from "@/components/LogCard";
+
+export const metadata: Metadata = { title: "章节大纲" };
+
+export default function ChaptersPage() {
+  const logs = getAllLogs();
+  return (
+    <section className="page">
+      <p className="eyebrow">CHAPTERS</p>
+      <h1>章节大纲</h1>
+      <p className="lead">从一个想法到一款能玩的游戏，分成六个阶段。每个阶段的日志会归到对应章节下。</p>
+      <div className="chapters">
+        {chapters.map((c) => {
+          const list = logs.filter((l) => l.chapter === c.slug);
+          return (
+            <section key={c.slug} id={c.slug} className="chapter">
+              <div className="chapter-no">{c.no}</div>
+              <div className="chapter-body">
+                <h2>
+                  {c.title} <span className="en">{c.en}</span>
+                </h2>
+                <p>{c.summary}</p>
+                <ul className="questions">
+                  {c.questions.map((q) => (
+                    <li key={q}>{q}</li>
+                  ))}
+                </ul>
+                {list.length > 0 ? (
+                  <div className="log-list compact">
+                    {list.map((l) => (
+                      <LogCard key={l.slug} log={l} />
+                    ))}
+                  </div>
+                ) : (
+                  <p className="muted small">还没有日志 · 即将开始</p>
+                )}
+              </div>
+            </section>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
