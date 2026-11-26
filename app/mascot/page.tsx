@@ -1,53 +1,71 @@
 import type { Metadata } from "next";
-import Mascot, { type MascotPose } from "@/components/Mascot";
+import Avatar, { type Mood } from "@/components/Avatar";
 
 export const metadata: Metadata = { title: "看板娘 大肥鱼" };
 
-const poses: { pose: MascotPose; label: string; line: string }[] = [
-  { pose: "wave", label: "打招呼", line: "欢迎来玩！今天也一起偷点经验值吧～" },
-  { pose: "cheer", label: "成功了", line: "跑通了！这一步记下来，下次就不会忘。" },
-  { pose: "think", label: "思考中", line: "这个提示词……是不是可以再具体一点？" },
-  { pose: "oops", label: "踩坑了", line: "呜哇，报错了！别慌，踩的坑也是素材。" },
-  { pose: "sleep", label: "摸鱼中", line: "这一章还没开始写……先睡一会儿。" },
-  { pose: "idle", label: "待机", line: "有问题就看日志，日志里都写着呢。" },
+const stats = [
+  { k: "提示词功力", v: 82 },
+  { k: "踩坑抗性", v: 64 },
+  { k: "摸鱼技巧", v: 95 },
+  { k: "代码直觉", v: 71 },
+];
+
+const voice: { mood: Mood; label: string; line: string }[] = [
+  { mood: "idle", label: "登场", line: "欢迎来玩！今天也一起偷点经验值吧～" },
+  { mood: "happy", label: "成功", line: "跑通了！这一步记下来，下次就不会忘。" },
+  { mood: "think", label: "思考", line: "这个提示词……是不是可以再具体一点？" },
+  { mood: "oops", label: "踩坑", line: "呜哇，报错了！别慌，踩的坑也是素材。" },
+  { mood: "sleep", label: "摸鱼", line: "这一关还没开始写……先睡一会儿。" },
 ];
 
 export default function MascotPage() {
   return (
     <section className="page">
-      <p className="eyebrow">MEET THE MASCOT</p>
-      <h1>看板娘「大肥鱼」</h1>
+      <p className="eyebrow" data-reveal>CHARACTER PROFILE</p>
+      <h1 data-reveal="1">看板娘「大肥鱼」</h1>
       <div className="profile">
-        <div className="profile-art">
-          <span className="mascot-backdrop" aria-hidden />
+        <div className="profile-art" data-reveal="1">
+          <div className="stage-halo" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/mascot/dafeiyu.webp" alt="看板娘 大肥鱼 立绘" width={900} height={1200} className="mascot-img float" />
+          <img src="/mascot/dafeiyu.webp" alt="看板娘 大肥鱼 立绘" width={900} height={1200} />
         </div>
-        <dl className="profile-list">
-          <div><dt>身份</dt><dd>怪盗团见习生 · 本站看板娘</dd></div>
-          <div><dt>种族</dt><dd>鲸鱼（自称“只是骨架大”）</dd></div>
-          <div><dt>特征</dt><dd>鲸鳍耳朵、会摇的尾巴、深海蓝长发</dd></div>
-          <div><dt>衣柜</dt><dd>平时穿女仆装；出任务时换上红里子的怪盗披风，把眼罩推到头顶</dd></div>
-          <div><dt>喜欢</dt><dd>好用的提示词、一次跑通的代码、深夜的涩谷</dd></div>
-          <div><dt>讨厌</dt><dd>没写注释的代码、忘记保存的进度</dd></div>
-          <div><dt>工作</dt><dd>陪你读日志，在关键处提醒你，在踩坑时安慰你</dd></div>
-        </dl>
+        <div className="profile-card" data-reveal="2">
+          <div className="profile-title">
+            <span className="rarity">★★★★★</span>
+            <strong>大肥鱼</strong>
+            <span className="muted">鲸鱼女仆 · 本站看板娘</span>
+          </div>
+          <dl className="profile-list">
+            <div><dt>特征</dt><dd>鲸鳍耳朵、鲸鱼尾巴、深海蓝长发、蝴蝶结发饰</dd></div>
+            <div><dt>喜欢</dt><dd>好用的提示词、一次跑通的代码、深夜的城市</dd></div>
+            <div><dt>讨厌</dt><dd>没写注释的代码、忘记保存的进度</dd></div>
+            <div><dt>工作</dt><dd>陪你读日志，在关键处提醒你，在踩坑时安慰你</dd></div>
+          </dl>
+          <div className="bars">
+            {stats.map((s) => (
+              <div key={s.k} className="bar">
+                <span>{s.k}</span>
+                <span className="bar-track"><span className="bar-fill" style={{ ["--v" as string]: `${s.v}%` }} /></span>
+                <b>{s.v}</b>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
 
-      <h2 className="sub">Q 版表情包 · 怪盗出任务版</h2>
-      <p className="muted">日志里的提示框、空页面和 404 都由她来出场。</p>
-      <div className="pose-grid">
-        {poses.map((p) => (
-          <figure key={p.pose} className="pose-card">
-            <Mascot pose={p.pose} size={140} />
-            <figcaption>
-              <strong>{p.label}</strong>
-              <span>{p.line}</span>
-            </figcaption>
-          </figure>
+      <h2 className="sub" data-reveal><span className="h-en">VOICE LINES</span>台词</h2>
+      <div className="voice-list">
+        {voice.map((v, i) => (
+          <div key={v.mood} className="dialog voice" data-reveal={i}>
+            <Avatar size={52} mood={v.mood} />
+            <div className="dialog-body">
+              <span className="nameplate">{v.label}</span>
+              <p className="dialog-text">{v.line}</p>
+            </div>
+          </div>
         ))}
       </div>
-      <p className="muted small credit">立绘：社区流传的「大肥鱼」同人形象，由站长提供。Q 版表情包：本站用代码手绘。如果你是立绘作者，希望署名或调整，欢迎联系站长。</p>
+      <p className="muted small credit">立绘：社区流传的「大肥鱼」同人形象，由站长提供。如果你是作者，希望署名或调整，欢迎联系站长。</p>
     </section>
   );
 }

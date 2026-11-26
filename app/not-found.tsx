@@ -1,13 +1,14 @@
 import Link from "next/link";
-import Mascot from "@/components/Mascot";
+import Avatar from "@/components/Avatar";
 
 export default function NotFound() {
   return (
     <section className="page center">
-      <Mascot pose="oops" size={180} />
-      <p className="eyebrow">404</p>
-      <h1>糟糕，这一页被偷走了！</h1>
-      <p className="lead">大肥鱼找遍了涩谷也没找到它。<Link href="/">回到首页</Link></p>
+      <Avatar size={140} mood="oops" />
+      <p className="eyebrow">ERROR 404</p>
+      <h1 className="glitch" data-text="这一页被偷走了！">这一页被偷走了！</h1>
+      <p className="lead">大肥鱼找遍了整座城也没找到它。</p>
+      <Link href="/" className="btn primary"><span>▶ CONTINUE</span><small>回到首页</small></Link>
     </section>
   );
 }
