@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { chapters } from "@/lib/chapters";
 import { getAllLogs } from "@/lib/logs";
 import LogCard from "@/components/LogCard";
+import Mascot from "@/components/Mascot";
 
 export const metadata: Metadata = { title: "章节大纲" };
 
@@ -35,7 +36,7 @@ export default function ChaptersPage() {
                     ))}
                   </div>
                 ) : (
-                  <p className="muted small">还没有日志 · 即将开始</p>
+                  <div className="empty small-empty"><Mascot pose="sleep" size={64} /><p className="muted small">还没有日志，大肥鱼先睡一会儿……</p></div>
                 )}
               </div>
             </section>

@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { getAllLogs, getLog } from "@/lib/logs";
 import { getChapter } from "@/lib/chapters";
+import Tip from "@/components/Tip";
+import Mascot from "@/components/Mascot";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -35,7 +37,11 @@ export default async function LogPage({ params }: Props) {
       <h1>{log.title}</h1>
       {log.summary && <p className="lead">{log.summary}</p>}
       <div className="prose">
-        <MDXRemote source={log.content} />
+        <MDXRemote source={log.content} components={{ Tip, Mascot }} />
+      </div>
+      <div className="post-end">
+        <Mascot pose="wave" size={90} />
+        <p>读完啦！下一篇见～ <Link href="/logs">看看其他日志 →</Link></p>
       </div>
     </article>
   );

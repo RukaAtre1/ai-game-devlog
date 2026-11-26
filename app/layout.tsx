@@ -21,6 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <nav className="nav">
               <Link href="/logs">日志</Link>
               <Link href="/chapters">章节</Link>
+              <Link href="/mascot">看板娘</Link>
             </nav>
           </div>
         </header>

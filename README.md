@@ -18,3 +18,9 @@
 npm install
 npm run dev
 ```
+
+## 看板娘「大肥鱼」
+
+- 立绘：`public/mascot/dafeiyu.webp`（首页和 `/mascot` 页）。
+- Q 版表情包：`components/Mascot.tsx`，代码手绘的 SVG，`pose` 可选 `idle` / `wave` / `cheer` / `think` / `oops` / `sleep`。
+- 在日志里让她出来提醒一句：`<Tip pose="oops">这里写提醒的话。</Tip>`
