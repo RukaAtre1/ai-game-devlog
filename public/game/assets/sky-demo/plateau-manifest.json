@@ -1,0 +1,168 @@
+{
+  "origin": {
+    "longitude": 139.7022,
+    "latitude": 35.65845,
+    "altitude": 0
+  },
+  "skyDeckAltitude": 271.473,
+  "bounds": {
+    "min": [
+      -2110.0,
+      39.125,
+      -2089.125
+    ],
+    "max": [
+      2109.0,
+      271.375,
+      2110.25
+    ]
+  },
+  "triangles": 773068,
+  "buildingCount": 31291,
+  "featureCount": 31291,
+  "sourceUrls": [
+    "https://api.plateauview.mlit.go.jp/datacatalog/3dtiles/13113-bldg-lod1-2025/tileset.json",
+    "https://assets.cms.plateau.reearth.io/assets/cf/26763c-faae-41b3-b110-2a4dd602f250/13113_shibuya-ku_pref_2025_citygml_1_op_bldg_3dtiles_13113_shibuya-ku_lod1/tileset.json",
+    "https://api.plateauview.mlit.go.jp/datacatalog/3dtiles/13103-bldg-lod1-2025/tileset.json",
+    "https://assets.cms.plateau.reearth.io/assets/71/15d8f0-c4e1-4866-8df4-e66cac71c248/13103_minato-ku_pref_2025_citygml_1_op_bldg_3dtiles_13103_minato-ku_lod1/tileset.json",
+    "https://api.plateauview.mlit.go.jp/datacatalog/3dtiles/13110-bldg-lod1-2025/tileset.json",
+    "https://assets.cms.plateau.reearth.io/assets/59/ce8691-c4dc-4c91-bd9f-633b26e2f09c/13110_meguro-ku_pref_2025_citygml_1_op_bldg_3dtiles_13110_meguro-ku_lod1/tileset.json"
+  ],
+  "attribution": "3D city model: Project PLATEAU / MLIT Japan; Shibuya, Minato and Meguro ward 2025 datasets. Local subset and neutral presentation colours prepared for Shibuya Night.",
+  "license": "Public Data License 1.0 (PDL1.0), CC BY 4.0 compatible; source attribution and processing disclosure. https://www.mlit.go.jp/plateau/site-policy/",
+  "sourceDatasetYear": 2025,
+  "downloadedOn": "2026-11-15",
+  "dataKind": "Actual LOD1 bldg geometry, untextured. Neutral vertex colours are presentation styling, not aerial imagery.",
+  "coordinates": "metres; x east, y up, z south; WGS84 ECEF converted about origin at ellipsoid altitude 0. y includes source ellipsoid/geoid height offset, not height above ground.",
+  "radiusMeters": 2100,
+  "positionQuantizationMeters": 0.125,
+  "maxPositionErrorMeters": 0.108253,
+  "sha256": "85e876b4ec9c4cfcd3d2e11abd4ffca7826f9c4991bb5a2f2d3880e4e55f19fb",
+  "bytes": 14656252,
+  "vertices": 448174,
+  "tiles": 252,
+  "nearbyRoofs": [
+    {
+      "id": "bldg_7b006717-e9e6-4a94-8843-1f4ce13b2509",
+      "name": null,
+      "min": [
+        -36.035,
+        51.367,
+        -34.156
+      ],
+      "max": [
+        43.674,
+        271.373,
+        48.699
+      ],
+      "triangles": 12
+    },
+    {
+      "id": "bldg_9ad5b600-360f-4627-8a89-fca39aad5576",
+      "name": "渋谷ヒカリエ",
+      "min": [
+        66.695,
+        53.863,
+        -116.696
+      ],
+      "max": [
+        198.198,
+        227.471,
+        -23.963
+      ],
+      "triangles": 48
+    },
+    {
+      "id": "bldg_3b45c98f-e0c3-4e1d-af26-f92639cb78c0",
+      "name": null,
+      "min": [
+        34.709,
+        50.862,
+        73.858
+      ],
+      "max": [
+        60.948,
+        84.464,
+        96.716
+      ],
+      "triangles": 20
+    },
+    {
+      "id": "bldg_9eb9d082-8768-4bbb-9142-b115e2c8a445",
+      "name": null,
+      "min": [
+        -41.01,
+        51.673,
+        -26.816
+      ],
+      "max": [
+        -21.853,
+        71.074,
+        -11.404
+      ],
+      "triangles": 16
+    },
+    {
+      "id": "bldg_45523411-bca8-4fa6-8c99-43561e7e7d7e",
+      "name": null,
+      "min": [
+        -46.577,
+        51.67,
+        -85.282
+      ],
+      "max": [
+        68.253,
+        70.675,
+        -24.505
+      ],
+      "triangles": 56
+    },
+    {
+      "id": "bldg_d7fb4726-719f-47a1-a94f-4d0a1e89a2e0",
+      "name": "渋谷駅",
+      "min": [
+        -110.425,
+        51.368,
+        -40.337
+      ],
+      "max": [
+        -10.751,
+        70.476,
+        59.722
+      ],
+      "triangles": 240
+    },
+    {
+      "id": "bldg_e82b2cff-d080-4995-80b7-5df6870aadfd",
+      "name": null,
+      "min": [
+        -86.666,
+        51.469,
+        48.84
+      ],
+      "max": [
+        -64.51,
+        69.171,
+        74.387
+      ],
+      "triangles": 28
+    },
+    {
+      "id": "bldg_e3407760-5c5a-4ca9-b44d-d2e112038990",
+      "name": null,
+      "min": [
+        -75.537,
+        51.669,
+        45.211
+      ],
+      "max": [
+        -56.849,
+        66.771,
+        69.534
+      ],
+      "triangles": 36
+    }
+  ],
+  "transformNotes": "glTF Y-up converted to 3D Tiles Z-up with Rx(+90deg), then CESIUM_RTC added, then WGS84 local ENU. No tile transform present in downloaded source datasets. Source duplicate gml_id features retain highest triangle-count mesh.",
+  "normalEncoding": "Geometry-derived normalized INT8 vectors; flat shading recommended for hard building edges"
+}

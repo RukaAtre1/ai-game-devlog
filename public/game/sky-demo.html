@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101522"><title>Shibuya Sky · 城市远景样片</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e42e3b'/%3E%3Cpath d='M6 23L17 7L26 23Z' fill='white'/%3E%3C/svg%3E">  <script type="module" crossorigin src="./assets/sky-B1DyDaYP.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/WhaleGirlCharacter-DAPbeBd2.js">
+  <link rel="modulepreload" crossorigin href="./assets/OrbitControls-3qnIxryr.js">
+  <link rel="modulepreload" crossorigin href="./assets/hero-KhmvYLMo.js">
+  <link rel="stylesheet" crossorigin href="./assets/sky-BK7RVtok.css">
+</head>
+<body>
+<canvas id="sky-canvas" aria-label="Shibuya Sky 可交互城市远景"></canvas>
+<header class="sky-header"><a href="./" class="sky-brand">SHIBUYA<span> NIGHT</span></a><span class="study">CITY STUDY <b>01</b></span><a href="./">返回街道 ↗</a></header>
+<section class="sky-title" aria-label="样片说明"><p>渋谷上空 ／ CITY AFTER HOURS</p><h1>SHIBUYA<br><span>SKY.</span></h1><div class="altitude">229<span>m</span><i>屋顶风格化重建</i></div></section>
+<aside class="sky-inspector"><button id="inspector-toggle" aria-expanded="false">画面检查 <span>＋</span></button><div id="inspector-panel" hidden>
+<fieldset><legend>城市表现</legend><div class="mode-buttons"><button data-style="night" aria-pressed="true">卡通夜景</button><button data-style="raw" aria-pressed="false">城市白模</button></div></fieldset>
+<label for="haze">远景雾 <output id="haze-value">适中</output></label><input id="haze" type="range" min="0.00005" max="0.0011" step="0.00005" value="0.0004">
+<label for="windows">城市窗光 <output id="windows-value">45%</output></label><input id="windows" type="range" min="0" max="1" step="0.05" value="0.45">
+<label class="check-row"><span>大肥鱼主角</span><input id="show-hero" type="checkbox" checked></label>
+<div class="sky-metrics" id="sky-metrics">等待加载</div>
+<details><summary>真实数据与制作范围</summary><p id="data-source">正在读取来源记录…</p><p>城市几何来自 PLATEAU；窗光、夜景材质和屋顶为本样片的美术制作。未接入真实地形与室内。白模用于对照建筑体块，不代表航空照片贴图。</p><a href="./assets/sky-demo/CREDITS.md" target="_blank" rel="noopener">来源与处理记录 ↗</a></details>
+</div></aside>
+<div class="sky-status" role="status" id="sky-status">正在装载真实涩谷数据…</div>
+<div class="sky-bottom"><div class="sky-help"><span id="sky-mode">空中扶梯 · 下层入口</span><p id="sky-hint">走上踏步自动乘梯 · 也可按 E / 点击乘梯</p><button id="ride-escalator">乘附近扶梯 <kbd>E</kbd></button><progress id="ride-progress" max="1" value="0" aria-label="乘梯进度" hidden></progress></div><nav class="sky-views" aria-label="观景位置"><button data-view="escalator" aria-pressed="true">空中扶梯</button><button data-view="rooftop" aria-pressed="false">屋顶全貌</button><button data-view="edge" aria-pressed="false">Sky Edge</button><button data-view="panorama" aria-pressed="false">城市全景</button><button data-view="aerial" aria-pressed="false">街区</button><button data-view="crossing" aria-pressed="false">十字路口</button><button data-view="tower" aria-pressed="false">道玄坂 520</button><button data-view="centergai" aria-pressed="false">中心街</button><button data-view="nonbei" aria-pressed="false">酒鬼横丁</button><button data-view="portrait" aria-pressed="false">合影</button></nav><button id="save-view" class="sky-save">保存画面 ↗</button></div>
+<div class="sky-data-tag"><span class="data-dot"></span><span id="dataset-label">PLATEAU / SHIBUYA</span><span id="sky-fps">— FPS</span></div>
+<div id="sky-toast" role="status" hidden></div>
+</body></html>

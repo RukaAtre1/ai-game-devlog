@@ -1,0 +1,163 @@
+{
+  "origin": {
+    "longitude": 139.7022,
+    "latitude": 35.65845,
+    "altitude": 0
+  },
+  "bounds": {
+    "min": [
+      -958.125,
+      48.75,
+      -825.5
+    ],
+    "max": [
+      676.25,
+      81.625,
+      717.375
+    ]
+  },
+  "triangles": 79978,
+  "buildingCount": 0,
+  "featureCount": 1718,
+  "sourceUrls": [
+    "https://api.plateauview.mlit.go.jp/datacatalog/3dtiles/13113-tran-lod3-2025/tileset.json",
+    "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/tileset.json"
+  ],
+  "attribution": "PLATEAU / MLIT Japan distribution service; municipal codes ['13113'], 2025 tran datasets. Local subset, quantization and neutral presentation colours prepared for Shibuya Night.",
+  "license": "Public Data License 1.0 (PDL1.0), CC BY 4.0 compatible; source attribution and processing disclosure. https://www.mlit.go.jp/plateau/site-policy/",
+  "sourceDatasetYear": 2025,
+  "downloadedOn": "2026-11-15",
+  "dataKind": "Actual LOD3 tran geometry, untextured. Neutral vertex colours are presentation styling, not aerial imagery.",
+  "coordinates": "metres; x east, y up, z south; WGS84 ECEF converted about origin at ellipsoid altitude 0. y includes source ellipsoid/geoid height offset, not height above ground.",
+  "radiusMeters": 1400.0,
+  "positionQuantizationMeters": 0.125,
+  "maxPositionErrorMeters": 0.108253,
+  "normalEncoding": "Geometry-derived normalized INT8 vectors; flat shading recommended for hard building edges",
+  "sha256": "3072cdf0e68c312a55de2a0a1902315be099a9b09fd02d8d320773274c07d172",
+  "bytes": 1561472,
+  "vertices": 50036,
+  "tiles": 51,
+  "nearbyRoofs": [
+    {
+      "id": "traf_2734fb05-80b0-4b60-9f16-07c0ba7fdfc7",
+      "name": "都道305号",
+      "min": [
+        -33.028,
+        52.176,
+        -156.44
+      ],
+      "max": [
+        49.574,
+        56.164,
+        -62.769
+      ],
+      "triangles": 120
+    },
+    {
+      "id": "traf_bf42e88e-c038-4d5c-9302-1cde1041a9ef",
+      "name": "都道305号",
+      "min": [
+        -36.367,
+        51.917,
+        -156.612
+      ],
+      "max": [
+        50.452,
+        56.164,
+        -60.871
+      ],
+      "triangles": 452
+    },
+    {
+      "id": "traf_28eb23ff-f7e9-4c75-9f17-7fc8b37fe9ce",
+      "name": "国道246号",
+      "min": [
+        -137.35,
+        50.573,
+        75.176
+      ],
+      "max": [
+        -78.055,
+        55.435,
+        172.685
+      ],
+      "triangles": 1105
+    },
+    {
+      "id": "traf_942edc33-f0ed-4933-b330-f55dcd4a4ed7",
+      "name": "都道305号",
+      "min": [
+        42.544,
+        52.997,
+        -106.598
+      ],
+      "max": [
+        78.554,
+        55.424,
+        -18.507
+      ],
+      "triangles": 57
+    },
+    {
+      "id": "traf_3746adfe-b346-41f3-aa2f-faca26e644a7",
+      "name": "都道305号",
+      "min": [
+        30.552,
+        52.897,
+        -90.56
+      ],
+      "max": [
+        72.388,
+        54.877,
+        -7.856
+      ],
+      "triangles": 46
+    },
+    {
+      "id": "traf_047ef3f7-76cb-49f8-be26-85eae12e5ada",
+      "name": "国道246号",
+      "min": [
+        50.398,
+        51.224,
+        10.284
+      ],
+      "max": [
+        136.41,
+        53.29,
+        76.783
+      ],
+      "triangles": 304
+    },
+    {
+      "id": "traf_8ccc5e1f-8b65-4ec8-ae91-ad4ff029fd0b",
+      "name": "国道246号",
+      "min": [
+        54.497,
+        51.358,
+        16.111
+      ],
+      "max": [
+        130.317,
+        53.128,
+        76.783
+      ],
+      "triangles": 79
+    },
+    {
+      "id": "traf_7ba04bc9-0922-4a5e-b43e-7414ba2f6625",
+      "name": "都道305号",
+      "min": [
+        72.388,
+        52.994,
+        -20.844
+      ],
+      "max": [
+        86.289,
+        53.108,
+        -7.495
+      ],
+      "triangles": 48
+    }
+  ],
+  "transformNotes": "glTF Y-up converted to 3D Tiles Z-up with Rx(+90deg), then CESIUM_RTC added, then WGS84 local ENU. No tile transform present in downloaded source datasets. Source duplicate gml_id features retain highest triangle-count mesh."
+}

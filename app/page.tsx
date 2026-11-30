@@ -28,6 +28,10 @@ export default function Home() {
               <span>▶ START</span>
               <small>读开发日志</small>
             </Link>
+            <Link href="/play" className="btn play-btn">
+              <span>◆ PLAY</span>
+              <small>试玩开发中版本</small>
+            </Link>
             <Link href="/chapters" className="btn">
               <span>STAGE SELECT</span>
               <small>看六个关卡</small>

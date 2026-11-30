@@ -1,0 +1,71 @@
+"use client";
+
+import { useRef, useState } from "react";
+
+const builds = [
+  { id: "street", label: "雨后中心街", en: "STREET", src: "/game/index.html", note: "带着 ¥3,000，在末班电车 00:20 开走前逛完五家店、集齐印章。" },
+  { id: "sky", label: "涩谷夜景 · Sky", en: "SKY DEMO", src: "/game/sky-demo.html", note: "真实城市数据搭的涩谷夜景，可以坐 Sky 观景台的扶梯、在屋顶漫游。" },
+];
+
+export default function GameFrame() {
+  const [active, setActive] = useState(builds[0]);
+  const [started, setStarted] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const frame = useRef<HTMLIFrameElement>(null);
+
+  const fullscreen = () => {
+    const el = box.current;
+    if (!el) return;
+    if (document.fullscreenElement) document.exitFullscreen();
+    else el.requestFullscreen?.().then(() => frame.current?.focus());
+  };
+
+  return (
+    <div className="console">
+      <div className="console-tabs" role="tablist">
+        {builds.map((b) => (
+          <button
+            key={b.id}
+            role="tab"
+            aria-selected={b.id === active.id}
+            className={`console-tab ${b.id === active.id ? "on" : ""}`}
+            onClick={() => {
+              setActive(b);
+              setStarted(false);
+            }}
+          >
+            <em>{b.en}</em>
+            {b.label}
+          </button>
+        ))}
+        <span className="console-spacer" />
+        <button className="console-tool" onClick={fullscreen} disabled={!started}>⛶ 全屏</button>
+        <a className="console-tool" href={active.src} target="_blank" rel="noreferrer">↗ 新窗口</a>
+      </div>
+
+      <div className="console-screen" ref={box}>
+        {started ? (
+          <iframe
+            ref={frame}
+            key={active.id}
+            src={active.src}
+            title={active.label}
+            allow="fullscreen; autoplay; gamepad"
+            allowFullScreen
+            onLoad={() => frame.current?.focus()}
+          />
+        ) : (
+          <button className="insert-coin" onClick={() => setStarted(true)}>
+            <span className="coin-ring" aria-hidden />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/mascot/avatar.webp" alt="" width={110} height={110} />
+            <strong>▶ PRESS START</strong>
+            <span>{active.note}</span>
+            <small>首次加载约 20–40 MB，请稍等片刻</small>
+          </button>
+        )}
+        <span className="scanlines" aria-hidden />
+      </div>
+    </div>
+  );
+}

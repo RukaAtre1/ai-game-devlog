@@ -24,3 +24,14 @@ npm run dev
 - 立绘：`public/mascot/dafeiyu.webp`（首页和 `/mascot` 页），所有出场都以这张为准。
 - 头像：`public/mascot/avatar.webp`（从立绘裁切），组件 `components/Avatar.tsx`，`mood` 可选 `idle` / `happy` / `think` / `oops` / `sleep`（只改动效）。
 - 在日志里让她出来提醒一句：`<Tip pose="oops">这里写提醒的话。</Tip>`
+
+## 试玩（游戏构建）
+
+`/play` 页面嵌入 `public/game/` 里的游戏静态构建，来自 `RukaAtre1/shibuya-night`（当前版本 53e98c6）。更新方法：
+
+```bash
+cd shibuya-night && npm ci && npm run build
+rm -rf ../ai-game-devlog/public/game && cp -r dist ../ai-game-devlog/public/game
+# 不放模型工作台和 4K 原模型
+rm -f ../ai-game-devlog/public/game/character-preview.html ../ai-game-devlog/public/game/assets/characters/whale-girl/DeepSeek-chan.vrm ../ai-game-devlog/public/game/assets/character-*
+```

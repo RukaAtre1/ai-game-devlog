@@ -1,0 +1,263 @@
+{
+  "sources": [
+    "https://api.plateauview.mlit.go.jp/datacatalog/3dtiles/13113-tran-lod3-2025/tileset.json",
+    "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/tileset.json"
+  ],
+  "files": [
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data96.b3dm",
+      "sha256": "c6f00792815ecfd9cd30d1ea16ab1db87852c007d7cacca66cfd70c95cf266a2",
+      "bytes": 73708
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data56.b3dm",
+      "sha256": "a1ec5090516a1a1f348890f95f0406db3a7ad4c840f707408463fa3b0564092f",
+      "bytes": 95932
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data55.b3dm",
+      "sha256": "af46bb64f22e981c37c3b2c0881a42cd9030c72fb3cb7f47eee36c85761a776d",
+      "bytes": 106848
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data50.b3dm",
+      "sha256": "7e9425aa7749ba71f1047aa05f1ccc743a140255e6642a085539221f648d9b83",
+      "bytes": 138848
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data46.b3dm",
+      "sha256": "db5bfbc958a0e67d4acc54d5ad24f3342e31a99785108098a0feb58aeaa54cbe",
+      "bytes": 137868
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data47.b3dm",
+      "sha256": "9b6f072a8c00eb2ae05e6737b0e386da1cbe172702cbc2b98a0f224f4c9572db",
+      "bytes": 243980
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data48.b3dm",
+      "sha256": "281bd9e6167a9d323eefb7527861cda7bd9b131d700aaa95599a01dcfd2798b1",
+      "bytes": 362260
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data49.b3dm",
+      "sha256": "091ace775ad28462ab08cb9e673ab69003e4d606bb1a535f696f7bbced928030",
+      "bytes": 528812
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data54.b3dm",
+      "sha256": "d6caded97b260f8a59042ccc40c6d99ec74faadd4ba40004cb53eeee9d891270",
+      "bytes": 111912
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data51.b3dm",
+      "sha256": "c8a2aeb895a1553a2cc8dcf977129ad54102e91ffd9c020da247b03deaf62d82",
+      "bytes": 7104
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data52.b3dm",
+      "sha256": "93846d741d0570a879faac33ba95e8487fabb33fc7d79ffc80ade8c6772fd8de",
+      "bytes": 511668
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data53.b3dm",
+      "sha256": "e03a1f1dd2610ff11d1bbf5d9b16e352b65e3a59541e2b65f988f5720b8bc422",
+      "bytes": 305760
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data95.b3dm",
+      "sha256": "1716fca28a6648e3bdc54fcda64d17186a77061f0a9a2a31863f5690f85092e0",
+      "bytes": 101896
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data63.b3dm",
+      "sha256": "0ac975de83a727978d17575fc0d5a31af03defce29a8944e329ccd7f5c132d62",
+      "bytes": 73444
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data59.b3dm",
+      "sha256": "c07c91a98928affe638ddc6e20b73696097547329c02812251d2b0cb983b2636",
+      "bytes": 112092
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data57.b3dm",
+      "sha256": "7537935ee78c2d28629fffb079f63c7003223ee24359da2845492719f3afc0ca",
+      "bytes": 37372
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data58.b3dm",
+      "sha256": "682b64c1dbccea7476274bff5a265f761d6a6a24e046ae25c0106faf5130d3a7",
+      "bytes": 344904
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data62.b3dm",
+      "sha256": "542706a59c9556904ae11c91077b33cdfbb1b7dea41adc6e531bf8ac6a024e17",
+      "bytes": 111792
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data60.b3dm",
+      "sha256": "2983748c1bb608df24534e4ecdf92c832d5592e296fdd20bd9bfb66d5f339147",
+      "bytes": 297776
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data61.b3dm",
+      "sha256": "1db93e97cc63bb05bf810d7ce5324d06bd9955ed52a384881bbb187c126f225c",
+      "bytes": 237808
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data64.b3dm",
+      "sha256": "7ffa6d7991352f13df799a7294b14454515d77b7b0171a44aa252c672c9e3271",
+      "bytes": 18904
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data85.b3dm",
+      "sha256": "1d15473a277bcac2084ed5e6a69ed686a5a8ff5d458f002d8fae958545651499",
+      "bytes": 140924
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data69.b3dm",
+      "sha256": "db586fcaf94c37eeb25fe7135b42b8af70479aeb07259e5523bf4a5f34d8d051",
+      "bytes": 228312
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data65.b3dm",
+      "sha256": "054b1e9b1ce5fb00443bc557b7747d9a0bdeda43820e173889ffbb098c7a2e9b",
+      "bytes": 318236
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data66.b3dm",
+      "sha256": "63b31695356bd380e18989ce7a07ad88f05c047eec53166eeb501a21fde206b7",
+      "bytes": 583676
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data67.b3dm",
+      "sha256": "832f8b61d8e40cbbcb18daf8571ebbf2b139286af933909f06e5043c736ad955",
+      "bytes": 474500
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data68.b3dm",
+      "sha256": "a049240fc606ce5bdff00afdf3904d66830abea48063bbf040108d557f195187",
+      "bytes": 441616
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data74.b3dm",
+      "sha256": "3c2800aea675d871d11013742699f35670f451e5dd63f4ef456cc60001513aab",
+      "bytes": 95796
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data70.b3dm",
+      "sha256": "7e4a0299867bf16befca3d0827f36a439e4328b542e645744a5dec145de6f16f",
+      "bytes": 480496
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data71.b3dm",
+      "sha256": "be04c264d486f9721f14478d771cc5796943801f6048e542c528995ca03ba99a",
+      "bytes": 362204
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data72.b3dm",
+      "sha256": "2a2e1e69a5356bd5a66f3a5b0ce61fea5aa1d42ea081a731a869cfaede136870",
+      "bytes": 543548
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data73.b3dm",
+      "sha256": "07c7a33c80df0b825db97b43020b7ae9b18c5075548dc220bc4fce245ff56e10",
+      "bytes": 397976
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data79.b3dm",
+      "sha256": "f0dc7c62bb9b5629fed70b4e9b03947fae7cc799fd53b6203db1b0a8ecaeb5b0",
+      "bytes": 185844
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data75.b3dm",
+      "sha256": "ddfe34ed4be71849e873692fd7462ab7eab86716c5d3b644dcad3ad607b3cc95",
+      "bytes": 497520
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data76.b3dm",
+      "sha256": "e538954e67c51ff40ec99b376f6c4f594f899c7347ebd3c18e580473dd527e4e",
+      "bytes": 414384
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data77.b3dm",
+      "sha256": "3385a9dc77c55aa303b6705da752a0a5afba07961b52070881a48be592b9848a",
+      "bytes": 145236
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data78.b3dm",
+      "sha256": "9a0e8b0c9ff8aa3e5faa4cd3e932d1c864db1bebaf2ff8cfb893bda475767df6",
+      "bytes": 90820
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data84.b3dm",
+      "sha256": "369d240dd1fe0794d26cd713ee2e5467e243ecc98b786958d7b22d1ce87826c5",
+      "bytes": 83768
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data80.b3dm",
+      "sha256": "d0cebefff382fcb9d63f60a9807cf9a9e9850b704c06ba909b0ae25bbcefc9eb",
+      "bytes": 388096
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data81.b3dm",
+      "sha256": "605ed27955afb2b54de113d401b4cf0bd739045929c7babe4c64bb359bfd1fcb",
+      "bytes": 339724
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data82.b3dm",
+      "sha256": "ee3fa0c2bb0274c8398f2256a954be09c8b678aba2e324e945010cab2c887bff",
+      "bytes": 63484
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data83.b3dm",
+      "sha256": "f6d3e4708e553e8442dde5851e99979b79699b056d7a7ffde36f193615e22eeb",
+      "bytes": 42620
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data94.b3dm",
+      "sha256": "2ade464856170409f30db970382b3d10836467ff80df6be48003e85d4df2ff4a",
+      "bytes": 104252
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data88.b3dm",
+      "sha256": "21b60645648d87eaf47d4b349d3f089cea3095d4be07dc16c221ca623586f629",
+      "bytes": 72920
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data86.b3dm",
+      "sha256": "7a4917470d5248d928b76e4548bdb7b9eac462e07a942bd71b40bb7c9a9dcb17",
+      "bytes": 185304
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data87.b3dm",
+      "sha256": "515998f61a036685b3ab46795255c312b2c77bd0c8c8f8be00a52c4cc750c5d8",
+      "bytes": 238036
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data93.b3dm",
+      "sha256": "904b8671135943fa2b77f3cdfc35ccd1cf8157db0dd634f725369c9d3179883a",
+      "bytes": 154508
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data89.b3dm",
+      "sha256": "ac2590add7658e7c687d69834366c8e3f04437ca81d537599b9aba4df370dd20",
+      "bytes": 418660
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data90.b3dm",
+      "sha256": "18726c23bdf938a37856570fb61d97547e78472a1171aca61baacd5cdd6e8136",
+      "bytes": 91736
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data91.b3dm",
+      "sha256": "df27d0cb3e72411f65b311e84b2071c47cf68c0abf45a82db3f886312b5eac79",
+      "bytes": 197320
+    },
+    {
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data92.b3dm",
+      "sha256": "6239116482c056da9e92e0343787c102a0be3875e50024275383f470befa7ac1",
+      "bytes": 42032
+    }
+  ]
+}

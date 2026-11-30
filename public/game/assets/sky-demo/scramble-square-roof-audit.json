@@ -1,0 +1,60 @@
+{
+  "source": "C:/Agents/shibuya-night/public/assets/sky-demo/plateau-shibuya.glb",
+  "description": "Top roof vertex quad of central highest building, extracted from actual quantized mesh; LOD1 abstract block, not surveyed deck detail.",
+  "cornersWorldOrdered": [
+    [
+      -36.0,
+      271.375,
+      -11.375
+    ],
+    [
+      18.625,
+      271.375,
+      -34.125
+    ],
+    [
+      43.625,
+      271.375,
+      26.0
+    ],
+    [
+      -11.0,
+      271.375,
+      48.75
+    ]
+  ],
+  "centerWorld": [
+    3.8125,
+    271.375,
+    7.3125
+  ],
+  "roofY": 271.375,
+  "widthLocalX": 59.17307770430739,
+  "depthLocalZ": 65.1154023638033,
+  "rotationYRadians": 0.3943407046398686,
+  "rotationYDegrees": 22.59405806607943,
+  "cornersLocal": [
+    [
+      -29.57716364116464,
+      0.0,
+      -32.54918130220434
+    ],
+    [
+      29.595911610494976,
+      0.0,
+      -32.56621836264949
+    ],
+    [
+      29.57716364116464,
+      0.0,
+      32.54918130220434
+    ],
+    [
+      -29.595911610494976,
+      0.0,
+      32.56621836264949
+    ]
+  ],
+  "maxFittedCornerErrorMeters": 0.012668185787472221,
+  "threeJS": "group.position.set(3.8125,271.375,7.3125); group.rotation.y = 0.3943407046398686; // local deck X width 59.17307770430739, Z depth 65.1154023638033"
+}
