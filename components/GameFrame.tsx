@@ -3,7 +3,8 @@
 import { useRef, useState } from "react";
 
 const builds = [
-  { id: "street", label: "雨后中心街", en: "STREET", src: "/game/index.html", note: "带着 ¥3,000，在末班电车 00:20 开走前逛完五家店、集齐印章。" },
+  { id: "prologue", label: "序章《潮汐之眼》", en: "PROLOGUE", src: "/game/index.html", note: "灰盒试玩版：深夜电波、咖啡馆的委托、中心街筹备，23:00 潜入折光展馆取回蓝宝石胸针。" },
+  { id: "street", label: "雨后中心街", en: "STREET", src: "/game/classic.html", note: "带着 ¥3,000，在末班电车 00:20 开走前逛完五家店、集齐印章。" },
   { id: "sky", label: "涩谷夜景 · Sky", en: "SKY DEMO", src: "/game/sky-demo.html", note: "真实城市数据搭的涩谷夜景，可以坐 Sky 观景台的扶梯、在屋顶漫游。" },
 ];
 

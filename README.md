@@ -27,11 +27,13 @@ npm run dev
 
 ## 试玩（游戏构建）
 
-`/play` 页面嵌入 `public/game/` 里的游戏静态构建，来自 `RukaAtre1/shibuya-night`（当前版本 53e98c6）。更新方法：
+`/play` 页面嵌入 `public/game/` 里的游戏静态构建，来自 `RukaAtre1/shibuya-night`（当前版本 0ed59a5；`index.html` 是序章，`classic.html` 是原雨夜小街）。更新方法：
 
 ```bash
 cd shibuya-night && npm ci && npm run build
 rm -rf ../ai-game-devlog/public/game && cp -r dist ../ai-game-devlog/public/game
 # 不放模型工作台和 4K 原模型
 rm -f ../ai-game-devlog/public/game/character-preview.html ../ai-game-devlog/public/game/assets/characters/whale-girl/DeepSeek-chan.vrm ../ai-game-devlog/public/game/assets/character-*
+# 也不放街区样板预览
+rm -rf ../ai-game-devlog/public/game/block-preview.html ../ai-game-devlog/public/game/assets/environment ../ai-game-devlog/public/game/assets/block-*.js
 ```
