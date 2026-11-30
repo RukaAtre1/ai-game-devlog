@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Avatar, { type Mood } from "@/components/Avatar";
 
-export const metadata: Metadata = { title: "看板娘 大肥鱼" };
+export const metadata: Metadata = { title: "看板娘" };
 
 const stats = [
   { k: "提示词功力", v: 82 },

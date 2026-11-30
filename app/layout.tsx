@@ -6,8 +6,7 @@ import Splash from "@/components/Splash";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "大肥鱼怪盗 · AI 游戏开发日志", template: "%s · 大肥鱼怪盗开发日志" },
-  icons: { icon: "/favicon.svg" },
+  title: { default: "大肥鱼异闻录", template: "大肥鱼异闻录 · %s" },
   description: "用 AI 从零做一款原创怪盗游戏，公开记录每一步：风格、玩法、剧本、UI、引擎和工具。",
 };
 
