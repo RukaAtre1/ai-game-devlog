@@ -133,7 +133,7 @@ export default function SpecBoard() {
             <thead>
               <tr>
                 <th>维度</th>
-                <th>开源意象 · 怪盗「鲸落」</th>
+                <th>开源意象 · 怪盗「暗潮」→「鲸落」</th>
                 <th>闭源意象 · 「黑盒信托」</th>
                 <th>实际游戏规则（Gameplay）</th>
               </tr>
@@ -199,9 +199,10 @@ export default function SpecBoard() {
           <div className="spec-filter" role="group" aria-label="按阵营筛选角色">
             {(
               [
-                ["all", "全员 (6)"],
+                ["all", "全员 (7)"],
                 ["whalefall", "开源怪盗团"],
                 ["blackbox", "闭源阵营"],
+                ["neutral", "中立巨头"],
                 ["school", "校园日常"],
               ] as const
             ).map(([k, text]) => (

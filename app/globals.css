@@ -756,6 +756,7 @@ kbd { display: inline-block; min-width: 30px; padding: 2px 8px; text-align: cent
 }
 .spec-char-card.faction-whalefall { border-left: 3px solid var(--cyan); }
 .spec-char-card.faction-blackbox { border-left: 3px solid var(--gold); }
+.spec-char-card.faction-neutral { border-left: 3px solid #4dff9a; }
 .spec-char-card.faction-school { border-left: 3px solid var(--pink); }
 .spec-char-faction {
   display: inline-block;
@@ -766,6 +767,7 @@ kbd { display: inline-block; min-width: 30px; padding: 2px 8px; text-align: cent
   margin-bottom: 4px;
 }
 .faction-blackbox .spec-char-faction { color: var(--gold); }
+.faction-neutral .spec-char-faction { color: #4dff9a; }
 .faction-school .spec-char-faction { color: var(--pink); }
 .spec-char-head h3 {
   margin: 0;
