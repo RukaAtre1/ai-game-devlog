@@ -32,6 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/play" className="nav-play"><span>试玩</span><em>PLAY</em></Link>
               <Link href="/logs"><span>日志</span><em>LOG</em></Link>
               <Link href="/chapters"><span>关卡</span><em>STAGE</em></Link>
+              <Link href="/spec"><span>设定</span><em>SPEC</em></Link>
               <Link href="/mascot"><span>看板娘</span><em>CAST</em></Link>
             </nav>
           </div>

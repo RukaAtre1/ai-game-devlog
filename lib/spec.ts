@@ -1,0 +1,469 @@
+export type AdrStatus = "ACCEPTED" | "PROPOSED" | "DEPRECATED";
+
+export type PipelinePhase = {
+  step: string;
+  phase: string;
+  en: string;
+  owner: string;
+  deliverable: string;
+  summary: string;
+  checklist: string[];
+};
+
+export type MetaphorRow = {
+  concept: string;
+  openSource: string;
+  closedSource: string;
+  gameplayRule: string;
+};
+
+export type CharacterDossier = {
+  id: string;
+  name: string;
+  codename: string;
+  faction: "whalefall" | "blackbox" | "school";
+  factionLabel: string;
+  role: string;
+  metaphor: string;
+  visualAnchors: string[];
+  philosophy: string;
+  gameplayHook: string;
+  quote: string;
+};
+
+export type SeasonBeat = {
+  id: string;
+  ep: string;
+  season: string;
+  title: string;
+  diorama: string;
+  target: string;
+  closedMechanic: string;
+  openCounterplay: string;
+  narrativeArc: string;
+};
+
+export type StoryboardShot = {
+  shot: string;
+  timecode: string;
+  camera: string;
+  visual: string;
+  audio: string;
+  dialogue: string;
+  inputTrigger: string;
+};
+
+export type AdrItem = {
+  id: string;
+  status: AdrStatus;
+  title: string;
+  context: string;
+  decision: string;
+  consequence: string;
+};
+
+export const SPEC_META = {
+  docId: "NDD-001",
+  version: "v2.0-RFC",
+  status: "ACTIVE REVIEW",
+  updated: "2026-12-01",
+  project: "《大肥鱼异闻录 / SHIBUYA NIGHT》",
+  genre: "P5R 式 3D 箱庭都市怪盗 × 校园日常 × 塞尔达式自由解法",
+  logline:
+    "白天她是汐见坂高中的普通打工少女「深寻 鲸」；夜里她是只用街头廉价小物件魔改潜入的怪盗「鲸落（Whalefall）」。当掌控东京加密安保的「黑盒信托」将整座涩谷的老店记忆锁进顶楼「记忆付费墙」，她必须从 Shibuya Sky 纵身跃下，与手持黑皮法典、奉行绝对闭源秩序的同桌「克劳德大小姐」展开一整季的宿敌交锋与并肩破局。",
+};
+
+export const PIPELINE_PHASES: PipelinePhase[] = [
+  {
+    step: "01",
+    phase: "立项定位与隐喻映射",
+    en: "HIGH CONCEPT & PILLARS",
+    owner: "Narrative Lead / Game Director",
+    deliverable: "One-Pager（目标与 Non-Goals）",
+    summary: "先定一句话核心冲突（Logline）与哲学隐喻，再用明确的 Non-Goals 划清设计边界，防止中途写散或做成竞品换皮。",
+    checklist: [
+      "把抽象主题「开源 vs 闭源」翻译成可触摸的都市事件（记忆付费墙）",
+      "列出至少 4 条 Non-Goals（如：不设自动失败潜行、不抄红黑 UI）",
+      "确定目标情绪基调：轻快日常喜剧 × 华丽怪盗演出 × 城市记忆共鸣",
+    ],
+  },
+  {
+    step: "02",
+    phase: "核心循环与系统耦合",
+    en: "LOOP × NARRATIVE COUPLING",
+    owner: "Systems & Narrative Designers",
+    deliverable: "昼夜双线状态机 & 双向了解度规则",
+    summary: "互联网/游戏大厂最忌「剧情归剧情、玩法归玩法」。每段日常社交必须产出夜里可用的信息、权限或道具改装；夜里的痕迹必须反过来改变次日校园对话。",
+    checklist: [
+      "白天日常（校园/中心街打工）→ 资金、Coop、白日踩点线索",
+      "行动前预告状 → 黑入涩谷大屏与自动贩卖机发码",
+      "夜晚箱庭行动 → 塞尔达式多解（滑翔 / 过载 / 潜入 / 强闯）",
+      "次日街区反馈 → 老店霓虹重新亮起 + 课堂双向试探",
+    ],
+  },
+  {
+    step: "03",
+    phase: "角色圣经与阵营张力",
+    en: "CHARACTER BIBLE & MATRIX",
+    owner: "Character & Combat/Stealth Designers",
+    deliverable: "角色档案卡（视觉锚点 + 机制映射）",
+    summary: "每个重要角色不只写性格，还要把「人物执念」直接写成「关卡机制或弱点」。角色之间的戏剧张力在玩法层面即可体验。",
+    checklist: [
+      "鲸落（开源极客）：¥500–¥1,800 街头拼装道具 + 鲸鳍滑翔翼",
+      "克劳德大小姐（闭源精英）：黑皮法典推理 +「上下文过载」弱点",
+      "4 人创客团对应 4 类系统支持（硬件改装 / 门禁越狱 / 声浪掩护）",
+    ],
+  },
+  {
+    step: "04",
+    phase: "整季节拍与箱庭关卡矩阵",
+    en: "SEASON BEAT SHEET & LEVEL MATRIX",
+    owner: "Level Design & Narrative Team",
+    deliverable: "季度 Beat Sheet（幕结构 × 地标 × 机关）",
+    summary: "把整季剧情拆成可排期生产的章节矩阵。每一幕绑定真实涩谷地标、一件街区记忆宝物、一种闭源封锁机制，以及情感转折点。",
+    checklist: [
+      "冷开场（7 天后倒叙）直接拉满高光，3 秒进入跑跳滑翔",
+      "第 1–2 章建立宿敌日常斗嘴与「便宜开源 vs 精致闭源」交锋",
+      "第 3 章揭晓「白嫖社区代码抹名收费」的核心反转",
+      "第 4 章冒牌危机促成雨夜联手，终章圣诞夜点亮全城霓虹",
+    ],
+  },
+  {
+    step: "05",
+    phase: "可玩分镜与状态表交付",
+    en: "PLAYABLE STORYBOARD & HANDOFF",
+    owner: "Cinematics / Engineering / QA",
+    deliverable: "逐镜头分镜表 + 剧本配置（story.ts）",
+    summary: "进入引擎实现前，交付精确到时间码、镜头机位、UI 弹窗、音频触发和玩家按键指令的互动分镜表，做到编剧、关卡与程序零歧义对齐。",
+    checklist: [
+      "每个分镜标明 Camera / Audio / Subtitle / Input Trigger",
+      "教学指令自然嵌在逃亡高光中（Shift 冲刺 → Space 跃出展开滑翔翼）",
+      "通过 ADR 架构决策记录追踪旧设定的废弃与新方案拍板",
+    ],
+  },
+];
+
+export const GOALS_SPEC = [
+  "塞尔达式自由解法：关卡只判定「真品是否到手」与「有效撤离」，滑翔、设备干扰、过载、正面突入规则等价。",
+  "暴露不等于失败：被发现后按事实触发星级警备与封锁，玩家可抢在落闸前携宝脱身，代价记入次日身份线索。",
+  "主题玩法合一：把「开源 vs 闭源」具象成道具（街头魔改 vs 精装法典）与机制（过载 vs 付费墙/护栏）。",
+  "真实涩谷箱庭感：Shibuya Sky、十字路口、中心街、道玄坂 520、酒鬼横丁分别承载不同章节的核心戏份。",
+];
+
+export const NON_GOALS_SPEC = [
+  "不做枯燥说教：不靠大段台词辩论开源协议，用「老店霓虹熄灭 vs 重新亮起」让都市人产生直觉共鸣。",
+  "不做固定路线菜单：不弹出「选 A 潜行 / 选 B 强闯」按钮代替真实 3D 空间里的物理与规则组合。",
+  "不照搬竞品符号：UI 坚持「开源终端 / 电波与纸 / 黑皮法典」碰撞，不使用 P5R 红黑拼贴或异世界战斗设定。",
+  "不做全城空旷跑图模拟器：采用 P5R 式「高密度昼夜箱庭」，每个场景都有明确时间推进与交互密度。",
+];
+
+export const METAPHOR_MAP: MetaphorRow[] = [
+  {
+    concept: "核心阵营哲学",
+    openSource: "「鲸落」——一鲸落万物生；好东西要给所有人用、会磨损才叫活着",
+    closedSource: "「黑盒信托」——安全、纯净、绝不外泄；只有锁进黑盒才不会被弄脏",
+    gameplayRule: "白天还回宝物后中心街店铺恢复营业与霓虹；财团侧不断加码封锁权限",
+  },
+  {
+    concept: "装备与道具体系",
+    openSource: "¥500–¥1,800 民用小物件魔改（烟雾罐、街机抓钩、录音机声波诱饵）",
+    closedSource: "高价加密硬件、精装黑皮法典（密钥+推理笔记）、定制无人机",
+    gameplayRule: "廉价道具可跨关卡自由组合；高价安防虽严谨但存在逻辑死角",
+  },
+  {
+    concept: "关卡核心障碍",
+    openSource: "越狱破解、物理遮挡、高空鲸鳍滑翔绕行、社会身份伪装",
+    closedSource: "「付费墙」隔离门、「安全护栏」激光网、「无菌玻璃罩」隔离仓",
+    gameplayRule: "同一套供电/联网/视线规则统一生效，没有剧情杀白名单",
+  },
+  {
+    concept: "宿敌博弈机制",
+    openSource: "同时投掷多点噪声、烟雾、涂鸦贴纸制造高熵混乱",
+    closedSource: "单线程精准推理，极度排斥无序冗余输入",
+    gameplayRule: "触发大小姐「上下文过载（Context Overflow）」，短暂瘫痪追踪并打开突破口",
+  },
+];
+
+export const DAY_NIGHT_LOOP = [
+  {
+    slot: "DAY · 白天日常箱庭",
+    sub: "汐见坂高中 × 中心街",
+    color: "cyan",
+    items: [
+      "课堂趣味问答提升「逻辑 / 胆量 / 街头感」，直接解锁夜间机关弱点提示",
+      "与同桌克劳德大小姐斗嘴、喝红茶，提升「双向了解度」预判她夜里的布防出口",
+      "中心街 5 家老店打工攒 ¥3,000 经费，听街坊讲述被「黄金归档」收走的记忆",
+    ],
+  },
+  {
+    slot: "DUSK · 全城预告状",
+    sub: "黑入十字路口大屏",
+    color: "gold",
+    items: [
+      "由情报员 Root 黑入涩谷大屏、便利店收银机与自动贩卖机屏幕",
+      "满街闪烁蓝鲸像素 Logo 与绿色代码雨预告，路人举手机围观形成人群掩护",
+      "玩家可选写明或设谜：谜面越直白人群越密、声望越高，但警备布防也越集中",
+    ],
+  },
+  {
+    slot: "NIGHT · 黑盒殿堂箱庭",
+    sub: "多层跳跃 × 滑翔 × 多解潜入",
+    color: "blue",
+    items: [
+      "22:30 限时筹备（最多带 2 件街头道具 + 前往 Shibuya Sky 屋顶看风带）",
+      "23:00 准点开演：从高台跃出展开荧光蓝鲸鳍滑翔翼切入立体箱庭",
+      "利用「过载」、推展板、工作证变装或高速冲线取得记忆信物并脱离目击撤离",
+    ],
+  },
+  {
+    slot: "NEXT AM · 都市实景回响",
+    sub: "街区变化 × 双面走钢丝",
+    color: "pink",
+    items: [
+      "送回街区信物的第二天，中心街对应角落重新亮起霓虹、老店拉起卷帘门",
+      "夜间留下的烟雾罐残骸或滑翔目击，会在次日教室里变成大小姐拿来试探你的物证",
+      "累积的「身份线索」与「了解度」共同决定第 4 幕联手与终章结局走向",
+    ],
+  },
+];
+
+export const CHARACTERS: CharacterDossier[] = [
+  {
+    id: "whalefall",
+    name: "深寻 鲸（鲸鲸）",
+    codename: "怪盗 · 鲸落（Whalefall）",
+    faction: "whalefall",
+    factionLabel: "开源怪盗团",
+    role: "主角 / 前线潜入与滑翔核心",
+    metaphor: "开源精神的拟人化（一鲸落，万物生；共享、磨损、社区共创）",
+    visualAnchors: [
+      "保留 DeepSeek 蓝鲸少女 VRM 标志性蓝发双马尾、鳍耳、鲸尾与 MToon 明亮脸部",
+      "行动时佩戴折纸风半脸蓝鲸怪盗面具（遮住上半张脸，保留清晰表情张力）",
+      "平时伪装成背后大蝴蝶结的装置，跃出高台后展开为半透明荧光蓝「鲸鳍滑翔翼」",
+    ],
+    philosophy: "「好东西锁在柜子里会发霉，拿出来给所有人用、会磨损才叫活着！」",
+    gameplayHook: "身上没有一件高价定制品，全靠 ¥500–¥1,800 的民用小物件（便利店烟雾罐、街机抓钩、改装录音机）现场组合破局。",
+    quote: "「安全护栏全锁死了？……谁说一定要走大门了。」",
+  },
+  {
+    id: "claude",
+    name: "皇 栖萝（克劳德大小姐）",
+    codename: "黑盒信托继承人 · 民间顾问",
+    faction: "blackbox",
+    factionLabel: "闭源阵营 → 共犯",
+    role: "同桌宿敌 / 特殊侦探追捕者",
+    metaphor: "闭源精英主义（高筑壁垒、精准有序、安全审查、黑盒不外泄）",
+    visualAnchors: [
+      "橙色长发、向日葵形发饰配黑色缎带、奶油色披肩与黑色高腰长裙",
+      "暴雨夜在 Shibuya Sky 撑着黑伞拦截，色彩在冷蓝夜色里极其刺眼",
+      "随身携带厚重「精装黑皮法典」，既是推理笔记也是最高权限密钥",
+    ],
+    philosophy: "「连自己的真面目都不敢写进许可证里的杂牌怪盗，凭什么破坏我们精心维护的秩序？」",
+    gameplayHook: "布下「安全护栏」「付费墙」「无菌玻璃罩」。弱点是「上下文过载（Context Overflow）」——同时遭遇多点低成本噪声/烟雾/贴纸干扰时，会逻辑过载并短暂瘫痪封锁。",
+    quote: "「吵死了！全是毫无逻辑的冗余噪声！」",
+  },
+  {
+    id: "shiota",
+    name: "汐田 岬",
+    codename: "铁砧 / 扳手",
+    faction: "whalefall",
+    factionLabel: "开源怪盗团",
+    role: "咖啡店长 / 硬件逆向与道具师",
+    metaphor: "底层硬件开源与街头维修文化（Right to Repair）",
+    visualAnchors: ["「鲸鱼座」咖啡店工作围裙", "地下室满墙焊接台与改造工具箱"],
+    philosophy: "「原厂封死螺丝不让修？那就自己焊一个更好的接口。」",
+    gameplayHook: "对应 P5R 佐仓惣治郎 + 武器店，负责把廉价民用品改装成抓钩、延长滑翔翼与定时诱饵。",
+    quote: "「把你那个大蝴蝶结系紧点。今晚楼顶风大。」",
+  },
+  {
+    id: "chiyo",
+    name: "千代",
+    codename: "Root / 越狱猫",
+    faction: "whalefall",
+    factionLabel: "开源怪盗团",
+    role: "情报员 / 门禁越狱与系统黑客",
+    metaphor: "权限越狱、信息透明与反黑盒垄断",
+    visualAnchors: ["护目镜 + 宽大帽衫", "多屏便携终端与绿色代码雨 UI"],
+    philosophy: "「没有打不开的门禁，只有没写进公开文档的调试端口。」",
+    gameplayHook: "行动夜负责远程屏蔽闭源闸门、标注巡逻周期，以及黑入十字路口大屏发布全城预告状。",
+    quote: "「涩谷十字路口的八块大屏，3、2、1——已经全换成咱们的鲸鱼 Logo 了。」",
+  },
+  {
+    id: "kanade",
+    name: "鸣海 奏",
+    codename: "Echo / 回响",
+    faction: "whalefall",
+    factionLabel: "开源怪盗团",
+    role: "街头乐队主唱 / 声浪掩护与人群诱导",
+    metaphor: "社区共鸣与公共广场的自由声音",
+    visualAnchors: ["背着贴满街头贴纸的电吉他盒", "雨夜演出时的金属亮片外套"],
+    philosophy: "「只要街上还有人愿意停下来听歌，这片街区就不会熄灯。」",
+    gameplayHook: "在行动夜于十字路口或商业街发起街头快闪演出，搅动围观人群与警卫视线，替鲸落创造借人群脱身的掩护。",
+    quote: "「安可曲算我的，剩下的屋顶归你了，鲸落！」",
+  },
+  {
+    id: "mugi",
+    name: "浦野 麦",
+    codename: "汐见坂广播部搭档",
+    faction: "school",
+    factionLabel: "校园日常",
+    role: "同班好友 / 午间校内广播主持",
+    metaphor: "城市里普通年轻人的真实声音与日常温度",
+    visualAnchors: ["广播室臂章", "笔记本上密密麻麻的涩谷小道消息"],
+    philosophy: "「今天的头条，要播点大家真正关心的事才行！」",
+    gameplayHook: "不知道鲸鲸的秘密，却总在次日午休播报怪盗新闻，反映玩家昨夜行动风评，并在学校日常中无意替主角打掩护。",
+    quote: "「昨夜又有蓝色的影子飞过折光馆啦——话说小鲸，你黑眼圈怎么这么重？」",
+  },
+];
+
+export const SEASON_BEATS: SeasonBeat[] = [
+  {
+    id: "cold-open",
+    ep: "PROLOGUE · 冷开场",
+    season: "暴雨夜 23:45（倒叙）",
+    title: "停机坪纵跃",
+    diorama: "Shibuya Sky 顶层停机坪",
+    target: "发光加密核心信物",
+    closedMechanic: "全向红色「安全护栏」封锁唯一通道",
+    openCounterplay: "[Shift] 冲刺 + [Space] 跃出 200 米高空展开鲸鳍翼",
+    narrativeArc: "克劳德大小姐首次喊出「怪盗『鲸落』」，随后画面砸屏倒流回 7 天前。",
+  },
+  {
+    id: "ep-1",
+    ep: "ACT 01 · 七天前",
+    season: "6 月梅雨",
+    title: "Hello, Whalefall",
+    diorama: "汐见坂高中 / 中心街 / 折光展馆",
+    target: "绢姨的蓝宝石胸针（或传家怀表）",
+    closedMechanic: "「付费墙（Paywall）」隔离门 & 单一授权密钥",
+    openCounterplay: "大头贴 ¥1,400 临时工牌 / 屋顶滑翔绕后 / 可推展板挡镜头",
+    narrativeArc: "鲸落首次出动。次日克劳德转学坐到同桌，把怪盗定性为「东拼西凑的开源杂牌」。",
+  },
+  {
+    id: "ep-2",
+    ep: "ACT 02",
+    season: "7 月夏祭前",
+    title: "冗余噪声",
+    diorama: "道玄坂 520 圆筒塔 & 玻璃中庭",
+    target: "独立唱片店的绝版街区母带",
+    closedMechanic: "「安全护栏」激光网 & 大小姐单线程精准追踪",
+    openCounterplay: "烟雾罐 + 定时声响器 + 贴纸多点干扰，首次触发「上下文过载」",
+    narrativeArc: "塔内垂直滑翔交锋；放学后两人被暴雨困在屋檐下，第一次放下架子斗嘴。",
+  },
+  {
+    id: "ep-3",
+    ep: "ACT 03",
+    season: "8 月暑假",
+    title: "白盒之下",
+    diorama: "黑盒信托地下金库 / 酒鬼横丁情报战",
+    target: "街坊公共祭典原始手稿与工艺档案",
+    closedMechanic: "「无菌玻璃罩」声光隔离仓（单点触发即落闸）",
+    openCounterplay: "白天应邀去大小姐家喝红茶踩点，以「了解度」破解夜里密钥逻辑",
+    narrativeArc: "核心反转揭晓：黑盒财团标榜「纯正自研」的档案，底层竟全是白嫖民间开源与老匠人成果并抹去原作者姓名。",
+  },
+  {
+    id: "ep-4",
+    ep: "ACT 04",
+    season: "10 月万圣节",
+    title: "伪造的许可证",
+    diorama: "涩谷十字路口 + 八公广场 + 中心街",
+    target: "反制「黑帽破坏者（假鲸落）」",
+    closedMechanic: "财团栽赃清洗 + 强行吊销大小姐核心权限",
+    openCounterplay: "Echo 快闪人海掩护 + 大小姐残余权限替鲸落开锁",
+    narrativeArc: "大小姐在十字路口大屏下当众拆穿假货，两人在雨夜第一次背靠背并肩追凶，半边面具摘下。",
+  },
+  {
+    id: "finale",
+    ep: "FINALE · 终章",
+    season: "12 月圣诞夜",
+    title: "Open License",
+    diorama: "Shibuya Sky 云端总库（时间线汇合）",
+    target: "「黄金归档」全城记忆总服务器",
+    closedMechanic: "海外永久加密迁移倒计时 + 终极黑盒防火墙",
+    openCounterplay: "大小姐把「黑皮法典」插入顶层主机解除闭源锁，全城代码雨同步解锁",
+    narrativeArc: "「许可协议算本小姐和你们共有了！」全涩谷霓虹与老店卷帘门同时亮起，双人滑翔翼穿过雪夜。",
+  },
+];
+
+export const COLD_OPEN_SHOTS: StoryboardShot[] = [
+  {
+    shot: "SHOT 01",
+    timecode: "00:00 – 00:08",
+    camera: "特写推近 → 停机坪低角度仰拍",
+    visual: "暴雨夜 23:45，Shibuya Sky 顶层停机坪边缘。红蓝警灯扫过湿透的沥青，戴着折纸风蓝鲸半脸面具的「鲸落」指尖夹着一枚刚盗出的发光核心。背后铁门骤然被高功率探照灯撕开。",
+    audio: "低频雨声 + 远方模糊警笛 + 沉稳心跳低音",
+    dialogue: "（无台词，呼吸白雾与雨水顺着蓝发双马尾滴落）",
+    inputTrigger: "自动演出（镜头推近后立即交出微弱视角摇晃控制）",
+  },
+  {
+    shot: "SHOT 02",
+    timecode: "00:08 – 00:22",
+    camera: "正反打双人中景，焦点切至黑伞",
+    visual: "红色「安全护栏」激光封锁线啪地展开。撑着黑伞、橙色长发与向日葵发饰在雨夜极度刺眼的「克劳德大小姐」，合上手里厚重的精装黑皮法典，踏前一步彻底堵死唯一出口。",
+    audio: "法典沉重合上的一声脆响「啪」，雨声瞬间收窄聚焦",
+    dialogue: "克劳德大小姐：「安全护栏已全部锁死，下方是两百米高空，没有任何授权通道。——怪盗『鲸落』，看你还怎么跑！」",
+    inputTrigger: "警卫自两侧合围；画面中央弹出清晰提示，无多余废话",
+  },
+  {
+    shot: "SHOT 03",
+    timecode: "00:22 – 00:30",
+    camera: "过肩追随，轻微主观镜头倾斜",
+    visual: "面具下的鲸鲸轻笑，迎着大小姐方向假动作一晃（可选甩出廉价烟雾罐），下一瞬干脆转身踩上停机坪护栏纵身跃出。",
+    audio: "靴底擦过湿铁皮的声响 + 衣摆猎猎作响",
+    dialogue: "鲸落：「谁说一定要走大门了？」",
+    inputTrigger: "玩家亲手操作：[Shift 冲刺] → [Space 跃出高台]（直接教学核心跳飞）",
+  },
+  {
+    shot: "SHOT 04",
+    timecode: "00:30 – 00:45",
+    camera: "自由落体 1 秒 → 骤然拉远大透视俯拍",
+    visual: "背后的大蝴蝶结轰然展开，化作一对发出幽蓝荧光的鲸鳍滑翔翼！镜头俯拍脚下 200 米深的涩谷霓虹、镜面般反光的十字路口与川流不息的车流。大小姐站在雨雾边缘眯起眼凝望那道蓝色剪影。",
+    audio: "展翼风压呼啸 → 爵士鼓点与电吉他主旋律在这一刻炸响！",
+    dialogue: "克劳德大小姐：「……没有降落伞，甚至没有登记过飞行协议的疯子。」",
+    inputTrigger: "玩家空中 [A/D] 微调滑翔方向俯冲入霓虹海，触及指定高度阈值触发定格",
+  },
+  {
+    shot: "SHOT 05",
+    timecode: "00:45 – 00:55",
+    camera: "高反差定格剪影 → 硬切黑屏",
+    visual: "蓝色滑翔剪影定格 → P5R 式排版大字砸屏《大肥鱼异闻录 / SHIBUYA NIGHT》 → 旋律骤停切入黑底白字时间锚点，正式进入可玩的第一周日常。",
+    audio: "一记干脆的金属拨片收尾音（Slam Cut）",
+    dialogue: "黑底白字：「——7 天前，那个一切还没被锁进黑盒的雨夜。」",
+    inputTrigger: "无缝载入「7 天前：汐见坂高中 / 中心街筹备 / 首案潜入」",
+  },
+];
+
+export const ADRS: AdrItem[] = [
+  {
+    id: "ADR-001",
+    status: "ACCEPTED",
+    title: "叙事隐喻重构：由「52 赫兹 / 夜鸣」升级为「开源 vs 闭源 / 鲸落 vs 黑盒」",
+    context: "早期 v0.4 圣经中的「52 赫兹电波」偏电波抽象，未能与 DeepSeek 娘 vs Claude 娘的性格视觉反差和关卡机关产生直接玩法联动。",
+    decision: "主角怪盗代号更名为「鲸落（Whalefall）」，敌人组织重命名为「黑盒信托 / 黄金归档」，把「付费墙、安全护栏、上下文过载」直接做进机制。",
+    consequence: "保留既有中心街打工、五家店筹备与涩谷实景路线；需同步改写 `src/prologue/story.ts` 文本并重做序章标题包装。",
+  },
+  {
+    id: "ADR-002",
+    status: "ACCEPTED",
+    title: "玩法红线：过载与潜行、滑翔、强闯保持平等规则地位",
+    context: "大小姐的「上下文过载（Context Overflow）」极具节目效果，但容易被做成一个必须按固定顺序点击的脚本开关。",
+    decision: "将过载设计为大小姐追踪系统的一条普遍资源上限规则（并发高熵信号超限即短暂宕机），不作为任何关卡的唯一必经解法。",
+    consequence: "满足 `systemic-heist-design.md` 的自由组合验收标准，允许玩家自行发明道具叠加套路。",
+  },
+  {
+    id: "ADR-003",
+    status: "PROPOSED",
+    title: "主角与宿敌正式定名确认",
+    context: "需要在校园日常与怪盗夜战之间保持高辨识度，同时兼顾日系高中生态语境与 AI 社区梗。",
+    decision: "推荐定案：主角「深寻 鲸（Mihiro Kujira / 鲸鲸）」× 代号「怪盗·鲸落（Whalefall）」；宿敌「皇 栖萝（Sumeragi Kurou）」× 校内敬称「克劳德大小姐」。",
+    consequence: "待制作人最终拍板后，将定名固化进全剧本与 UI 铭牌系统。",
+  },
+  {
+    id: "ADR-004",
+    status: "PROPOSED",
+    title: "冷开场 Shibuya Sky 与现有序章灰盒工程对接",
+    context: "仓库中 `sky-demo` 已实现 Shibuya Sky 停机坪与下方十字路口，`prologue` 已实现中心街筹备与展馆潜入。",
+    decision: "将 Shibuya Sky 停机坪 45 秒逃亡作为游戏开局冷开场，滑翔触发标题砸屏后直接切回「7 天前」进入现有可玩序章流程。",
+    consequence: "两套原本独立的原型首次串成单一完整体验，后续只需打通片头转场与文案重构。",
+  },
+];
