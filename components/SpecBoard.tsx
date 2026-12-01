@@ -199,7 +199,7 @@ export default function SpecBoard() {
           <div className="spec-filter" role="group" aria-label="按阵营筛选角色">
             {(
               [
-                ["all", "全员 (7)"],
+                ["all", "全员 (10)"],
                 ["whalefall", "开源怪盗团"],
                 ["blackbox", "闭源阵营"],
                 ["neutral", "中立巨头"],
