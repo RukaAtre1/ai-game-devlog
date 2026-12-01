@@ -200,10 +200,9 @@ export default function SpecBoard() {
             {(
               [
                 ["all", "全员 (10)"],
-                ["whalefall", "开源怪盗团"],
-                ["blackbox", "闭源阵营"],
-                ["neutral", "中立巨头"],
-                ["school", "校园日常"],
+                ["whalefall", "开源怪盗团 (6)"],
+                ["blackbox", "闭源阵营 (3)"],
+                ["school", "校园日常 (1)"],
               ] as const
             ).map(([k, text]) => (
               <button
