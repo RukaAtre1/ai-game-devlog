@@ -102,7 +102,7 @@ export const SPEC_META = {
   project: "《大肥鱼异闻录 / SHIBUYA NIGHT》",
   genre: "P5R 式 3D 箱庭都市怪盗 × 校园日常 × 塞尔达式自由解法",
   logline:
-    "白天她是汐见坂高中的普通打工少女「鲸井 澪」，每天与糊弄型人格同桌「嘚包」一起摸鱼；夜里她是只用街头廉价小物件魔改潜入的怪盗「暗潮（Undertow）」。她逐章集结「芊芊（Qwen）、清言（GLM）、Kimi、海螺姑娘（MiniMax）」等开源伙伴，借「基米妮（Gemini）」暗中放水的测试端口，周旋于「Grok」热搜与「龙音（GPT）」付费墙之间，最终在圣诞夜与宿敌「克劳德大小姐」迎来「一鲸落，万物生」的终局对决。",
+    "白天她是汐见坂高中的普通打工少女「鲸井 澪」（日常呼作「鲸井」，偶尔触发「哦鲸井～」萌系梗），每天与糊弄型人格同桌「嘚包」一起摸鱼；夜里她是只用街头廉价小物件魔改潜入的怪盗「暗潮（Undertow）」。她逐章集结「芊芊（Qwen）、清言（GLM）、Kimi、海螺姑娘（MiniMax）」等开源伙伴，借「基米妮（Gemini）」暗中放水的测试端口，在「Grok」运营的怪盗情报热搜站与「龙娘（GPT 白龙娘）」动态付费墙之间周旋，最终在圣诞夜与宿敌「克劳德大小姐」迎来「一鲸落，万物生」的终局对决。",
 };
 
 export const GOALS_SPEC = [
@@ -130,7 +130,7 @@ export const METAPHOR_MAP: MetaphorRow[] = [
     concept: "装备道具",
     openSource: "¥500–¥1,800 街头魔改（烟雾、抓钩、声波诱饵）",
     closedSource: "加密硬件、黑皮法典、热感无人机",
-    gameplayRule: "廉价道具跨关自由组合；龙音沙龙另售高价插件作对照",
+    gameplayRule: "廉价道具跨关自由组合；白龙娘沙龙另售高价插件作对照",
   },
   {
     concept: "关卡攻防",
@@ -150,12 +150,12 @@ export const CHARACTERS: CharacterDossier[] = [
   {
     id: "undertow",
     name: "鲸井 澪（小鲸）",
-    codename: "怪盗 · 暗潮 Undertow",
+    codename: "日常「鲸井 / 哦鲸井」· 怪盗「暗潮」",
     faction: "whalefall",
     factionLabel: "开源怪盗团 · 主角",
     role: "前线潜入与滑翔核心（开局）",
     visualAnchor: "沿用蓝鲸 VRM（70% 夜景脸部修复），校服 / 海洋围裙双造型，蝴蝶结展开为荧光蓝鲸鳍滑翔翼。",
-    gameplayHook: "全身无高价定制硬件，依靠滑翔机动与 ¥500–¥1,800 街头廉价小物件组合破局。",
+    gameplayHook: "日常大家叫「鲸井」（摸鱼/嘴馋白米饭时触发「哦鲸井～」梗）；潜入仅靠滑翔与 ¥500–¥1,800 街头小物件破局。",
     quote: "「安全护栏全锁死了？……谁说一定要走大门了。」",
   },
   {
@@ -215,12 +215,12 @@ export const CHARACTERS: CharacterDossier[] = [
   },
   {
     id: "gpt-dragon",
-    name: "龙音（GPT 龙娘）",
-    codename: "Ryu · 前代 Open 传奇",
+    name: "龙娘（GPT 白龙娘）",
+    codename: "Dragon-chan · 前代 Open 传奇",
     faction: "blackbox",
-    factionLabel: "闭源阵营 · 商业霸主",
+    factionLabel: "闭源阵营 · 商业前辈",
     role: "道玄坂 520 算力沙龙掌门（ACT 02 起）",
-    visualAnchor: "黑金渐变龙角、翡翠绿竖瞳、修身长风衣与机械龙尾，俯瞰整条街的数据与账单。",
+    visualAnchor: "银白渐变长发、紫晶眼瞳、环纹龙角与白金长风衣/龙尾；博学傲娇又爱亮晶晶宝物与算力账单。",
     gameplayHook: "布设动态涨价的「Subscription 付费墙」，同时向玩家兜售高价通用插件与开源形成对照。",
     quote: "「名字带 Open 怎么了？想过这道门先付订阅费吧，小蓝鲸。」",
   },
@@ -238,12 +238,12 @@ export const CHARACTERS: CharacterDossier[] = [
   {
     id: "grok",
     name: "Grok（格罗克）",
-    codename: "Grok · 混沌热搜鸦",
+    codename: "Grok · 怪盗情报热搜站长",
     faction: "neutral",
-    factionLabel: "中立阵营 · 舆论放大器",
-    role: "匿名热搜主播",
-    visualAnchor: "银黑挑染短发、红色反光墨镜、赛博机车夹克，专讽闭源虚伪与开源穷酸。",
-    gameplayHook: "高星闹大时推上实时热搜，召唤举手机吃瓜的路人客观堵住警卫追击动线并用弹幕冲击护栏。",
+    factionLabel: "中立阵营 · 类 P5R 怪盗网站",
+    role: "「暗潮热搜站」主理人（进度日志 / 舆论站）",
+    visualAnchor: "银黑挑染短发、红色反光墨镜、赛博机车夹克，运营涩谷地下吃瓜热搜站。",
+    gameplayHook: "兼作游戏内进度日志、支持度与支线爆料网站；高星闹大时热搜会引来吃瓜路人堵住警卫追击动线。",
     quote: "「笑死，把这段『大小姐被便宜烟雾弹气到合书』直接置顶热搜！」",
   },
   {
@@ -292,7 +292,7 @@ export const DAY_NIGHT_LOOP = [
     sub: "霓虹重亮 × 教室双向试探",
     color: "pink",
     items: [
-      "送回街区信物的次日，对应老店拉起卷帘门、霓虹重亮，嘚包在午间广播播报结果",
+      "送回街区信物的次日，对应老店拉起卷帘门、霓虹重亮；Grok 热搜站更新进度战报、市民评论与新支线爆料",
       "昨夜留下的烟雾残骸、移位展板或目击线索，会成为教室里大小姐翻开法典试探你的物证",
     ],
   },
@@ -381,7 +381,7 @@ export const SEASON_BEATS: SeasonBeat[] = [
     title: "冗余噪声",
     diorama: "道玄坂 520 圆筒塔 & 顶层算力沙龙",
     target: "【算力时钟 Compute】《黄金节拍》镀金石英黑胶母盘",
-    closedMechanic: "「安全护栏」激光网 + 龙音动态订阅付费墙 + Gemini 天网",
+    closedMechanic: "「安全护栏」激光网 + 白龙娘动态订阅付费墙 + Gemini 天网",
     openCounterplay: "清言「AutoGLM 小车」远程联动 + 多点烟雾声响打大小姐「上下文过载」+ 喂猫蹭测试端口",
     narrativeArc: "招募清言入团；放学后澪在旧琴房撞见大小姐月夜独奏《月光》，暴雨困在屋檐下首次交心。",
   },
@@ -604,7 +604,7 @@ export const ADRS: AdrItem[] = [
     status: "ACCEPTED",
     title: "中/日/英三语 2–3 音节精简命名",
     context: "冗长日式全名不利于玩家识别与本地化。",
-    decision: "统一简称为 Mio / 芊芊 Qwen / 清言 Kiyo / Kimi / 海螺 Hailuo / Lady Claude / 龙音 Ryu / 基米妮 Jemini / Grok / 嘚包 Debao。",
+    decision: "统一简称为 Mio（鲸井/哦鲸井）/ 芊芊 Qwen / 清言 Kiyo / Kimi / 海螺 Hailuo / Lady Claude / 龙娘（GPT 白龙娘）/ 基米妮 Jemini / Grok / 嘚包 Debao。",
     consequence: "三语好记且保留拟人梗辨识度。",
   },
   {
