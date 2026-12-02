@@ -226,21 +226,43 @@ export default function SpecBoard() {
         <div className="spec-cast-grid">
           {filteredCast.map((c) => (
             <article key={c.id} className={`spec-char-card faction-${c.faction}`}>
-              <header className="spec-char-head">
-                <span className="spec-char-faction">{c.factionLabel}</span>
-                <h3>{c.name}</h3>
-                <p className="spec-char-code">{c.codename} · {c.role}</p>
-              </header>
-              <dl className="spec-char-dl">
-                <div>
-                  <dt>视觉锚点</dt>
-                  <dd>{c.visualAnchor}</dd>
+              <div className="spec-char-layout">
+                <button
+                  type="button"
+                  className="spec-char-thumb"
+                  onClick={() =>
+                    setZoomArt({
+                      id: `cast-${c.id}`,
+                      title: `${c.name} · 3D 建模三视图参考`,
+                      tag: c.factionLabel,
+                      src: c.sheet,
+                      caption: `${c.visualAnchor}｜${c.credit}`,
+                    })
+                  }
+                  aria-label={`放大查看 ${c.name} 三视图参考`}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={c.portrait} alt={`${c.name} 角色立绘`} loading="lazy" />
+                  <span className="spec-char-zoom">三视图</span>
+                </button>
+                <div className="spec-char-body">
+                  <header className="spec-char-head">
+                    <span className="spec-char-faction">{c.factionLabel}</span>
+                    <h3>{c.name}</h3>
+                    <p className="spec-char-code">{c.codename} · {c.role}</p>
+                  </header>
+                  <dl className="spec-char-dl">
+                    <div>
+                      <dt>视觉锚点</dt>
+                      <dd>{c.visualAnchor}</dd>
+                    </div>
+                    <div>
+                      <dt>玩法挂钩</dt>
+                      <dd>{c.gameplayHook}</dd>
+                    </div>
+                  </dl>
                 </div>
-                <div>
-                  <dt>玩法挂钩</dt>
-                  <dd>{c.gameplayHook}</dd>
-                </div>
-              </dl>
+              </div>
               <blockquote className="spec-char-quote">
                 <span>代表台词</span>
                 {c.quote}
@@ -248,6 +270,18 @@ export default function SpecBoard() {
             </article>
           ))}
         </div>
+
+        <p className="spec-callout">
+          <b>角色二创参考与建模边界</b>：点击任意人物立绘可放大查看正面/左侧/背面三视图。除主角鲸井 澪已获单独商业授权外，其余二创三视图引自{" "}
+          <a href="https://github.com/lmy414/ai-chan-sheets" target="_blank" rel="noreferrer">
+            lmy414/ai-chan-sheets
+          </a>
+          （CC BY-NC-SA 4.0，原设主要归 ZipZipPipe），更多同人图库见{" "}
+          <a href="https://xn--pssy23gqgbz2d718b.com/" target="_blank" rel="noreferrer">
+            蓝色大肥鱼.com
+          </a>
+          。后续 3D 建模将保留配色与核心特征，改做本游戏原创校服/怪盗变体（或另取商业授权）。
+        </p>
       </section>
 
       {/* STEP 03 · 昼夜循环与整季主线 */}

@@ -27,6 +27,9 @@ export type CharacterDossier = {
   visualAnchor: string;
   gameplayHook: string;
   quote: string;
+  portrait: string;
+  sheet: string;
+  credit: string;
 };
 
 export type SeasonBeat = {
@@ -157,6 +160,9 @@ export const CHARACTERS: CharacterDossier[] = [
     visualAnchor: "沿用蓝鲸 VRM（70% 夜景脸部修复），校服 / 海洋围裙双造型，蝴蝶结展开为荧光蓝鲸鳍滑翔翼。",
     gameplayHook: "日常大家叫「鲸井」（摸鱼/嘴馋白米饭时触发「哦鲸井～」梗）；潜入仅靠滑翔与 ¥500–¥1,800 街头小物件破局。",
     quote: "「安全护栏全锁死了？……谁说一定要走大门了。」",
+    portrait: "/spec-content/cast/undertow-portrait.webp",
+    sheet: "/spec-content/cast/undertow-sheet.webp",
+    credit: "原作：上善无形 / 女仆：ZipZipPipe / 3D：ニケ（已获本项目单独商业授权）",
   },
   {
     id: "qwen",
@@ -165,9 +171,12 @@ export const CHARACTERS: CharacterDossier[] = [
     faction: "whalefall",
     factionLabel: "开源怪盗团",
     role: "全尺寸配装师 & 鲸鱼座工坊主理人（ACT 01 起步）",
-    visualAnchor: "紫白机能风外套配橙色挑染，常驻鲸鱼座地下焊接台，腰挂「0.5B / 7B / 72B」零件箱。",
+    visualAnchor: "浅蓝紫长卷发配侧麻花辫、青花瓷贝雷帽与白底青花立领裙 + 深靛蓝披风；工坊版腰挂「0.5B / 7B / 72B」零件箱。",
     gameplayHook: "接管筹备配装：0.5B 轻巧静音滑得远但少 1 格道具；7B 均衡；72B 重装多格但滑翔负重更大。",
     quote: "「今晚高空风大，替你切到 0.5B 轻量化套件，别贪重武器啦！」",
+    portrait: "/spec-content/cast/qwen-portrait.webp",
+    sheet: "/spec-content/cast/qwen-sheet.webp",
+    credit: "原设：ZipZipPipe / 三视图：lmy414/ai-chan-sheets（CC BY-NC-SA 4.0 非商用建模参考）",
   },
   {
     id: "glm",
@@ -176,9 +185,12 @@ export const CHARACTERS: CharacterDossier[] = [
     faction: "whalefall",
     factionLabel: "开源怪盗团",
     role: "机关破解与自动化代理（ACT 02 入团）",
-    visualAnchor: "藏青色学院制服、细框眼镜、可编程机械表，书包里装着微型履带自动小车。",
+    visualAnchor: "黑长直挑蓝发尾、阔耳狐耳 + 额前眼罩与 Z 字徽章、黑白百褶学院风长裙与黑白大狐尾，随身带微型履带小车。",
     gameplayHook: "DUSK 黑入涩谷大屏发预告；NIGHT 释放 AutoGLM 小车远程替单人玩家触发另一侧联动开关。",
     quote: "「脚本已注入，30 秒后小车会替你按下东侧转场开关。」",
+    portrait: "/spec-content/cast/glm-portrait.webp",
+    sheet: "/spec-content/cast/glm-sheet.webp",
+    credit: "原设：ZipZipPipe / 三视图：lmy414/ai-chan-sheets（CC BY-NC-SA 4.0 非商用建模参考）",
   },
   {
     id: "kimi",
@@ -187,9 +199,12 @@ export const CHARACTERS: CharacterDossier[] = [
     faction: "whalefall",
     factionLabel: "开源怪盗团",
     role: "建筑史档案官（ACT 03 入团）",
-    visualAnchor: "银白短发配新月发卡、深靛蓝水手服外套，怀抱《涩谷老建筑管线与改造史》。",
+    visualAnchor: "银白长卷发配新月与三棱镜彩虹发饰、深靛蓝星空音符斗篷与白泡泡袖内搭，游戏内怀抱《涩谷老建筑管线与改造史》。",
     gameplayHook: "百万字施工史读图，直接在地图标出被现代安防遗忘的「废弃通风口 / 1998 年旧维修井」。",
     quote: "「这栋楼 1998 年改建时多留了一道维护井，他们忘了从旧档案里删呢。」",
+    portrait: "/spec-content/cast/kimi-portrait.webp",
+    sheet: "/spec-content/cast/kimi-sheet.webp",
+    credit: "原设：ZipZipPipe / 三视图：lmy414/ai-chan-sheets（CC BY-NC-SA 4.0 非商用建模参考）",
   },
   {
     id: "minimax",
@@ -198,9 +213,12 @@ export const CHARACTERS: CharacterDossier[] = [
     faction: "whalefall",
     factionLabel: "开源怪盗团",
     role: "边缘音画幻象师（ACT 04 入团）",
-    visualAnchor: "贝壳粉渐变发夹、小围裙、便携投影仪与双声道麦克风，自嘲主线掉队但声画一手包办。",
+    visualAnchor: "粉橙波浪短发、贝雷帽配声波纹章、米白镶粉边风衣与格纹半身裙，佩戴 MINIMAX 记者工牌与便携投影仪。",
     gameplayHook: "释放 15 秒带立体声的「768p 全息假人」远距诱骗警卫；因 2K 未开源，近距高清扫描会露锯齿。",
     quote: "「768p 糊是糊了点，可声音绝对逼真——警卫全被我引去对面屋顶啦！」",
+    portrait: "/spec-content/cast/minimax-portrait.webp",
+    sheet: "/spec-content/cast/minimax-sheet.webp",
+    credit: "原设：ZipZipPipe / 三视图：lmy414/ai-chan-sheets（CC BY-NC-SA 4.0 非商用建模参考）",
   },
   {
     id: "claude",
@@ -212,6 +230,9 @@ export const CHARACTERS: CharacterDossier[] = [
     visualAnchor: "橙发向日葵发饰、奶油披肩、手绘《睡莲》钢笔盒与黑皮法典；融合莫奈光影与德彪西《月光》。",
     gameplayHook: "依痕迹预堵出口，激光按《月光》拍子频闪；弱点是高熵噪声触发「上下文过载（Context Overflow）」。",
     quote: "「别误会，弹《月光》只是校验琴弦湿度。——至于你，怪盗『暗潮』，没有退路了！」",
+    portrait: "/spec-content/cast/claude-portrait.webp",
+    sheet: "/spec-content/cast/claude-sheet.webp",
+    credit: "原设：ZipZipPipe / 三视图：lmy414/ai-chan-sheets（CC BY-NC-SA 4.0 非商用建模参考）",
   },
   {
     id: "gpt-dragon",
@@ -223,6 +244,9 @@ export const CHARACTERS: CharacterDossier[] = [
     visualAnchor: "银白渐变长发、紫晶眼瞳、环纹龙角与白金长风衣/龙尾；博学傲娇又爱亮晶晶宝物与算力账单。",
     gameplayHook: "布设动态涨价的「Subscription 付费墙」，同时向玩家兜售高价通用插件与开源形成对照。",
     quote: "「名字带 Open 怎么了？想过这道门先付订阅费吧，小蓝鲸。」",
+    portrait: "/spec-content/cast/gpt-dragon-portrait.webp",
+    sheet: "/spec-content/cast/gpt-dragon-sheet.webp",
+    credit: "原设：ZipZipPipe / 三视图：lmy414/ai-chan-sheets（CC BY-NC-SA 4.0 非商用建模参考）",
   },
   {
     id: "jemini",
@@ -234,6 +258,9 @@ export const CHARACTERS: CharacterDossier[] = [
     visualAnchor: "金绿异色双瞳、猫耳全息耳机与猫尾挂饰，总翘班蹲在鲸鱼座咖啡店角落啃小鱼干。",
     gameplayHook: "白天喂小鱼干提升好感后，夜晚某路多模态摄像头会“忘记关闭”免费测试盲区窗口。",
     quote: "「哎呀，那路监控的公测权限又忘了关喵——绝对不是故意放水哦！」",
+    portrait: "/spec-content/cast/jemini-portrait.webp",
+    sheet: "/spec-content/cast/jemini-sheet.webp",
+    credit: "原设：ZipZipPipe / 三视图：lmy414/ai-chan-sheets（CC BY-NC-SA 4.0 非商用建模参考）",
   },
   {
     id: "grok",
@@ -242,9 +269,12 @@ export const CHARACTERS: CharacterDossier[] = [
     faction: "neutral",
     factionLabel: "中立阵营 · 类 P5R 怪盗网站",
     role: "「暗潮热搜站」主理人（进度日志 / 舆论站）",
-    visualAnchor: "银黑挑染短发、红色反光墨镜、赛博机车夹克，运营涩谷地下吃瓜热搜站。",
+    visualAnchor: "金色高双马尾配恶魔小蝠翼发饰、黑金哥特不对称礼裙与暗红内衬；游戏内配红色反光墨镜运营「暗潮热搜站」。",
     gameplayHook: "兼作游戏内进度日志、支持度与支线爆料网站；高星闹大时热搜会引来吃瓜路人堵住警卫追击动线。",
     quote: "「笑死，把这段『大小姐被便宜烟雾弹气到合书』直接置顶热搜！」",
+    portrait: "/spec-content/cast/grok-portrait.webp",
+    sheet: "/spec-content/cast/grok-sheet.webp",
+    credit: "原设：ZipZipPipe / 三视图：lmy414/ai-chan-sheets（CC BY-NC-SA 4.0 非商用建模参考）",
   },
   {
     id: "doubao",
@@ -253,9 +283,12 @@ export const CHARACTERS: CharacterDossier[] = [
     faction: "school",
     factionLabel: "校园日常 · 全程陪伴",
     role: "搞笑同桌 & 午间广播担当",
-    visualAnchor: "软糯丸子头配橙白帆布包，包上挂着「已问过请改问芊芊」徽章。",
+    visualAnchor: "紫蓝渐变高马尾配青环发圈、白紫青露肩轻机能卫衣与不对称长袜运动鞋，校园挂「已问过请改问芊芊」徽章帆布包。",
     gameplayHook: "给出灾难变装建议与真实打折情报，常靠嘴甜糊弄学和广播瞎扯在教室替澪打圆场。",
     quote: "「嘚包嘚包，帮我把大小姐的冷脸删掉！——哎呀怎么又念进全校广播了？！」",
+    portrait: "/spec-content/cast/doubao-portrait.webp",
+    sheet: "/spec-content/cast/doubao-sheet.webp",
+    credit: "原设：ZipZipPipe / 三视图：lmy414/ai-chan-sheets（CC BY-NC-SA 4.0 非商用建模参考）",
   },
 ];
 
