@@ -329,6 +329,7 @@ h2.sub { font-size: 26px; margin: 0 0 18px; line-height: 1.2; }
   .voice-list { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
+  .hud-inner { height: auto; min-height: 64px; flex-wrap: wrap; gap: 6px; padding-block: 7px; }
   .wrap { padding: 0 16px; }
   .brand { gap: 8px; }
   .brand-avatar { width: 30px; height: 30px; }
