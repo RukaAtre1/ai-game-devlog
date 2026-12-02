@@ -1,41 +1,57 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { createPortal } from "react-dom";
 import {
   ADRS,
+  AGENT_ROLES,
   CHARACTERS,
   COLD_OPEN_SHOTS,
   CONCEPT_BOARDS,
   DAY_NIGHT_LOOP,
   GOALS_SPEC,
   METAPHOR_MAP,
+  MILESTONES,
   NON_GOALS_SPEC,
   PIPELINE_PHASES,
   SEASON_BEATS,
+  STAGE_SCENES,
+  TECH_CARDS,
   type CharacterDossier,
   type ConceptBoard,
 } from "@/lib/spec";
 
 const SECTIONS = [
-  { id: "pipeline", no: "01", label: "设计流程" },
-  { id: "onepager", no: "02", label: "概念与边界" },
-  { id: "loop", no: "03", label: "昼夜循环" },
-  { id: "cast", no: "04", label: "角色圣经" },
-  { id: "beats", no: "05", label: "整季节拍" },
-  { id: "storyboard", no: "06", label: "冷开场分镜" },
-  { id: "adr", no: "07", label: "决策记录" },
-  { id: "art", no: "08", label: "概念美术" },
+  { id: "world", no: "01", label: "世界设定" },
+  { id: "cast", no: "02", label: "十人阵容" },
+  { id: "story", no: "03", label: "剧情循环" },
+  { id: "art", no: "04", label: "场景美术" },
+  { id: "pipeline", no: "05", label: "开发流程" },
+  { id: "decision", no: "06", label: "确认拍板" },
 ];
 
 type FactionFilter = "all" | CharacterDossier["faction"];
 
 export default function SpecBoard() {
-  const [phaseIdx, setPhaseIdx] = useState(0);
   const [faction, setFaction] = useState<FactionFilter>("all");
   const [shotIdx, setShotIdx] = useState(0);
-  const [showAllShots, setShowAllShots] = useState(false);
+  const [showShots, setShowShots] = useState(false);
+  const [showAdrs, setShowAdrs] = useState(false);
+  const [phaseIdx, setPhaseIdx] = useState(0);
   const [zoomArt, setZoomArt] = useState<ConceptBoard | null>(null);
+
+  const [storyChoice, setStoryChoice] = useState(
+    "采用 v3.0 融合设定（10人AI阵容 + 鲸鱼座集中筹备 + 冷开场接 ACT01 至终章鲸落）",
+  );
+  const [artChoice, setArtChoice] = useState(
+    "采用新版世界概念板，折光展馆选 A 案（冷蓝空间+局部暖光）",
+  );
+  const [milestoneChoice, setMilestoneChoice] = useState(
+    "批准按 M1 路线与 8-Agent 分工启动垂直切片收口（冷开场+鲸鱼座工坊+展馆精修+Godot对照）",
+  );
+  const [notes, setNotes] = useState("");
+  const [copyStatus, setCopyStatus] = useState("");
+  const [manualText, setManualText] = useState("");
 
   useEffect(() => {
     if (!zoomArt) return;
@@ -46,14 +62,44 @@ export default function SpecBoard() {
     return () => window.removeEventListener("keydown", onKey);
   }, [zoomArt]);
 
-  const activePhase = PIPELINE_PHASES[phaseIdx];
-  const filteredCast = faction === "all" ? CHARACTERS : CHARACTERS.filter((c) => c.faction === faction);
+  const filteredCast =
+    faction === "all" ? CHARACTERS : CHARACTERS.filter((c) => c.faction === faction);
   const activeShot = COLD_OPEN_SHOTS[shotIdx];
+  const activePhase = PIPELINE_PHASES[phaseIdx];
+
+  async function handleConfirmSubmit(e: FormEvent) {
+    e.preventDefault();
+    const hold =
+      storyChoice.includes("批注") ||
+      artChoice.includes("批注") ||
+      milestoneChoice.includes("暂只整理");
+    const lines = [
+      "《大肥鱼异闻录 / SHIBUYA NIGHT》v3.0-SPEC 确认单",
+      `1. 设定与整季剧情：${storyChoice}`,
+      `2. 美术基调与展馆方案：${artChoice}`,
+      `3. 下一步开发授权：${milestoneChoice}`,
+    ];
+    if (notes.trim()) lines.push(`补充批注：${notes.trim()}`);
+    lines.push(
+      hold
+        ? "结论：请先按批注更新设定与方案，暂不开工。"
+        : "结论：规格已锁定，请按开发流程分配 Agent 启动实施。",
+    );
+    const out = lines.join("\n");
+    try {
+      await navigator.clipboard.writeText(out);
+      setCopyStatus("确认单已复制到剪贴板，请直接粘贴发回对话。");
+      setManualText("");
+    } catch {
+      setManualText(out);
+      setCopyStatus("确认单已生成，请复制下方内容发回对话。");
+    }
+  }
 
   return (
     <div className="spec-root">
-      {/* Sticky Quick-Jump Nav */}
-      <nav className="spec-toc" aria-label="文档目录">
+      {/* 顶部 6 步导航 */}
+      <nav className="spec-toc" aria-label="六步审阅目录">
         {SECTIONS.map((s) => (
           <a key={s.id} href={`#${s.id}`} className="spec-toc-link">
             <em>{s.no}</em>
@@ -62,69 +108,19 @@ export default function SpecBoard() {
         ))}
       </nav>
 
-      {/* 01 · 设计流程 */}
-      <section id="pipeline" className="spec-sec" data-reveal>
+      {/* STEP 01 · 世界设定与红线 */}
+      <section id="world" className="spec-sec" data-reveal>
         <div className="spec-head">
           <h2>
-            <span className="h-en">01 · NARRATIVE DESIGN PIPELINE</span>
-            大厂级剧情设计流程（5 步工业化交付）
+            <span className="h-en">STEP 01 · WORLD &amp; DESIGN PILLARS</span>
+            世界观、开源隐喻与玩法红线
           </h2>
-          <span className="chip">PRODUCTION WORKFLOW</span>
-        </div>
-        <p className="muted spec-intro">
-          参考互联网大厂 RFC 设计规范与游戏工作室 Narrative Bible 流程：先锁定隐喻边界与系统耦合，再展开角色、季度节拍和可玩分镜，最后用 ADR 追踪决策变更。点击下方各阶段查看交付物标准。
-        </p>
-
-        <div className="spec-pipe-tabs" role="tablist" aria-label="设计流程阶段">
-          {PIPELINE_PHASES.map((p, i) => (
-            <button
-              key={p.step}
-              type="button"
-              role="tab"
-              aria-selected={i === phaseIdx}
-              className={`spec-pipe-tab ${i === phaseIdx ? "on" : ""}`}
-              onClick={() => setPhaseIdx(i)}
-            >
-              <span className="spec-pipe-no">PHASE {p.step}</span>
-              <strong>{p.phase}</strong>
-              <small>{p.en}</small>
-            </button>
-          ))}
-        </div>
-
-        <div className="spec-pipe-detail" role="tabpanel">
-          <div className="spec-pipe-meta">
-            <div>
-              <small>负责人 OWNER</small>
-              <b>{activePhase.owner}</b>
-            </div>
-            <div>
-              <small>核心交付物 DELIVERABLE</small>
-              <b>{activePhase.deliverable}</b>
-            </div>
-          </div>
-          <p className="spec-pipe-summary">{activePhase.summary}</p>
-          <ul className="objectives spec-check">
-            {activePhase.checklist.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 02 · 高概念、隐喻映射与设计边界 */}
-      <section id="onepager" className="spec-sec" data-reveal>
-        <div className="spec-head">
-          <h2>
-            <span className="h-en">02 · ONE-PAGER: GOALS, NON-GOALS & METAPHOR</span>
-            核心隐喻映射与设计边界
-          </h2>
-          <span className="chip">RFC SCOPE</span>
+          <span className="chip">STEP 01</span>
         </div>
 
         <div className="spec-split">
           <div className="spec-box spec-box-go">
-            <div className="spec-box-tag">GOALS · 核心支柱</div>
+            <div className="spec-box-tag">GOALS · 必须做到</div>
             <ul>
               {GOALS_SPEC.map((g) => (
                 <li key={g}>{g}</li>
@@ -141,15 +137,15 @@ export default function SpecBoard() {
           </div>
         </div>
 
-        <h3 className="spec-sub">「开源 vs 闭源」世界观与系统玩法映射表</h3>
+        <h3 className="spec-sub">「开源 vs 闭源」世界观与规则对照</h3>
         <div className="spec-table-wrap">
           <table className="spec-table">
             <thead>
               <tr>
                 <th>维度</th>
-                <th>开源意象 · 怪盗「暗潮」→「鲸落」</th>
-                <th>闭源意象 · 「黑盒信托」</th>
-                <th>实际游戏规则（Gameplay）</th>
+                <th>开源阵营 · 暗潮 → 鲸落</th>
+                <th>闭源阵营 · 黑盒信托</th>
+                <th>游戏内实际规则</th>
               </tr>
             </thead>
             <tbody>
@@ -164,20 +160,105 @@ export default function SpecBoard() {
             </tbody>
           </table>
         </div>
+
+        <div className="spec-adr-bar">
+          <button
+            type="button"
+            className={`spec-pill ${showAdrs ? "on" : ""}`}
+            onClick={() => setShowAdrs((v) => !v)}
+          >
+            {showAdrs ? "收起 10 条架构决策备忘 (ADR)" : "展开工程与设定决策备忘 (ADR-001..010)"}
+          </button>
+        </div>
+
+        {showAdrs ? (
+          <div className="spec-adr-list">
+            {ADRS.map((a) => (
+              <article key={a.id} className="spec-adr-card">
+                <div className="spec-adr-head">
+                  <span className="spec-adr-id">{a.id}</span>
+                  <span className={`spec-adr-status st-${a.status.toLowerCase()}`}>{a.status}</span>
+                  <h3>{a.title}</h3>
+                </div>
+                <div className="spec-adr-grid">
+                  <div><small>背景</small><p>{a.context}</p></div>
+                  <div><small>结论</small><p>{a.decision}</p></div>
+                  <div><small>影响</small><p>{a.consequence}</p></div>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : null}
       </section>
 
-      {/* 03 · 昼夜双线箱庭循环 */}
-      <section id="loop" className="spec-sec" data-reveal>
+      {/* STEP 02 · 10 人 AI 拟人全阵容 */}
+      <section id="cast" className="spec-sec" data-reveal>
         <div className="spec-head">
           <h2>
-            <span className="h-en">03 · CORE LOOP × NARRATIVE COUPLING</span>
-            P5R 式昼夜箱庭双线循环
+            <span className="h-en">STEP 02 · CHARACTER BIBLE (10 CAST)</span>
+            10 人 AI 拟人阵容与玩法机制
           </h2>
-          <span className="chip">SYSTEMS DESIGN</span>
+          <div className="spec-filter" role="group" aria-label="按阵营筛选角色">
+            {(
+              [
+                ["all", "全员 (10)"],
+                ["whalefall", "开源怪盗团 (5)"],
+                ["blackbox", "闭源阵营 (3)"],
+                ["neutral", "中立 (1)"],
+                ["school", "校园 (1)"],
+              ] as const
+            ).map(([k, text]) => (
+              <button
+                key={k}
+                type="button"
+                className={`spec-pill ${faction === k ? "on" : ""}`}
+                onClick={() => setFaction(k)}
+              >
+                {text}
+              </button>
+            ))}
+          </div>
         </div>
         <p className="muted spec-intro">
-          拒绝“跑路模拟器”与割裂的过场剧情。白天在校园与中心街积累资金、身份、人际了解度；夜晚在高密度 3D 黑盒殿堂内以多解法盗回街区记忆；次日直接改变街道与同桌关系。
+          全员中/日/英三语精简命名，每位角色都直接对应一种可组合的玩法机制；Meta（Llama / Muse）暂留第二季观察席位。
         </p>
+
+        <div className="spec-cast-grid">
+          {filteredCast.map((c) => (
+            <article key={c.id} className={`spec-char-card faction-${c.faction}`}>
+              <header className="spec-char-head">
+                <span className="spec-char-faction">{c.factionLabel}</span>
+                <h3>{c.name}</h3>
+                <p className="spec-char-code">{c.codename} · {c.role}</p>
+              </header>
+              <dl className="spec-char-dl">
+                <div>
+                  <dt>视觉锚点</dt>
+                  <dd>{c.visualAnchor}</dd>
+                </div>
+                <div>
+                  <dt>玩法挂钩</dt>
+                  <dd>{c.gameplayHook}</dd>
+                </div>
+              </dl>
+              <blockquote className="spec-char-quote">
+                <span>代表台词</span>
+                {c.quote}
+              </blockquote>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* STEP 03 · 昼夜循环与整季主线 */}
+      <section id="story" className="spec-sec" data-reveal>
+        <div className="spec-head">
+          <h2>
+            <span className="h-en">STEP 03 · CORE LOOP &amp; SEASON TIMELINE</span>
+            昼夜四段循环与整季主线流程
+          </h2>
+          <span className="chip">STEP 03</span>
+        </div>
 
         <div className="spec-loop-grid">
           {DAY_NIGHT_LOOP.map((node, idx) => (
@@ -199,93 +280,10 @@ export default function SpecBoard() {
         </div>
 
         <div className="spec-callout">
-          <b>双向了解度机制（双面走钢丝）</b>：白天与克劳德大小姐喝红茶、聊吐槽提升的「了解度」，能在夜里提前标出她布防的出口；反之，夜里留下的烟雾罐残骸、移动展板或目击线索会累积「身份线索」，第二天在教室里变成她试探你的推理证据。
-        </div>
-      </section>
-
-      {/* 04 · 角色圣经 */}
-      <section id="cast" className="spec-sec" data-reveal>
-        <div className="spec-head">
-          <h2>
-            <span className="h-en">04 · CHARACTER BIBLE & FACTIONS</span>
-            角色圣经与阵营档案
-          </h2>
-          <div className="spec-filter" role="group" aria-label="按阵营筛选角色">
-            {(
-              [
-                ["all", "全员 (10)"],
-                ["whalefall", "开源怪盗团 (5)"],
-                ["blackbox", "闭源阵营 (3)"],
-                ["neutral", "中立阵营 (1)"],
-                ["school", "校园日常 (1)"],
-              ] as const
-            ).map(([k, text]) => (
-              <button
-                key={k}
-                type="button"
-                className={`spec-pill ${faction === k ? "on" : ""}`}
-                onClick={() => setFaction(k)}
-              >
-                {text}
-              </button>
-            ))}
-          </div>
+          <b>双向了解度机制</b>：白天陪克劳德喝红茶/听琴提升的「了解度」，能在夜里预判她的守点与《月光》激光拍子；夜里留下的烟雾罐或目击痕迹会累计「身份线索」，第二天变成她在教室拿来试探你的物证。
         </div>
 
-        <div className="spec-cast-grid">
-          {filteredCast.map((c) => (
-            <article key={c.id} className={`spec-char-card faction-${c.faction}`}>
-              <header className="spec-char-head">
-                <div>
-                  <span className="spec-char-faction">{c.factionLabel}</span>
-                  <h3>{c.name}</h3>
-                  <p className="spec-char-code">{c.codename} · {c.role}</p>
-                </div>
-              </header>
-
-              <dl className="spec-char-dl">
-                <div>
-                  <dt>核心隐喻</dt>
-                  <dd>{c.metaphor}</dd>
-                </div>
-                <div>
-                  <dt>视觉锚点</dt>
-                  <dd>
-                    <ul>
-                      {c.visualAnchors.map((v) => (
-                        <li key={v}>{v}</li>
-                      ))}
-                    </ul>
-                  </dd>
-                </div>
-                <div>
-                  <dt>玩法挂钩</dt>
-                  <dd>{c.gameplayHook}</dd>
-                </div>
-              </dl>
-
-              <blockquote className="spec-char-quote">
-                <span>代表台词</span>
-                {c.quote}
-              </blockquote>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* 05 · 整季节拍表 */}
-      <section id="beats" className="spec-sec" data-reveal>
-        <div className="spec-head">
-          <h2>
-            <span className="h-en">05 · SEASON BEAT SHEET & LEVEL MATRIX</span>
-            整季 5 幕剧情节拍 × 3D 箱庭关卡矩阵
-          </h2>
-          <span className="chip">CAMPAIGN ARC</span>
-        </div>
-        <p className="muted spec-intro">
-          主线围绕「记忆付费墙（黄金归档）」危机展开，每一章对应一个真实涩谷地标与一种闭源封锁机制，情绪弧光从「针锋相对」走向「揭开白嫖黑幕」，最终在圣诞夜并肩点亮全城。
-        </p>
-
+        <h3 className="spec-sub">整季时间线：冷开场 → ACT 01–05 → 终章《鲸落》</h3>
         <div className="spec-beats-list">
           {SEASON_BEATS.map((b) => (
             <div key={b.id} className="spec-beat-row">
@@ -298,166 +296,114 @@ export default function SpecBoard() {
               <div className="spec-beat-body">
                 <div className="spec-beat-cols">
                   <div>
-                    <small>目标信物 TARGET</small>
+                    <small>目标信物</small>
                     <p>{b.target}</p>
                   </div>
                   <div>
-                    <small>闭源封锁机制 CLOSED-SOURCE</small>
+                    <small>闭源障碍</small>
                     <p>{b.closedMechanic}</p>
                   </div>
                   <div>
-                    <small>开源系统解法 OPEN-SOURCE</small>
+                    <small>开源多解与解锁</small>
                     <p>{b.openCounterplay}</p>
                   </div>
                 </div>
                 <div className="spec-beat-arc">
-                  <b>剧情与关系推进：</b>
+                  <b>剧情推进：</b>
                   {b.narrativeArc}
                 </div>
+
+                {b.outcomes ? (
+                  <div className="spec-outcomes">
+                    {b.outcomes.map((o) => (
+                      <div key={o.label}>
+                        <small>{o.label}</small>
+                        <p>{o.line}</p>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+
+                {b.id === "cold-open" ? (
+                  <div className="spec-inline-board">
+                    <button
+                      type="button"
+                      className={`spec-pill ${showShots ? "on" : ""}`}
+                      onClick={() => setShowShots((v) => !v)}
+                    >
+                      {showShots ? "收起 5 镜互动分镜" : "展开冷开场 5 镜分镜脚本（SHOT 01–05）"}
+                    </button>
+
+                    {showShots ? (
+                      <div className="spec-board-player">
+                        <div className="spec-shot-strip">
+                          {COLD_OPEN_SHOTS.map((s, i) => (
+                            <button
+                              key={s.shot}
+                              type="button"
+                              className={`spec-shot-btn ${i === shotIdx ? "on" : ""}`}
+                              onClick={() => setShotIdx(i)}
+                            >
+                              <b>{s.shot}</b>
+                              <span>{s.timecode}</span>
+                            </button>
+                          ))}
+                        </div>
+                        <div className="spec-shot-stage">
+                          <div className="spec-shot-bar">
+                            <span className="spec-shot-id">{activeShot.shot}</span>
+                            <span className="spec-shot-tc">{activeShot.timecode}</span>
+                            <span className="spec-shot-cam">🎥 {activeShot.camera}</span>
+                          </div>
+                          <p className="spec-shot-vis">{activeShot.visual}</p>
+                          <div className="spec-shot-grid">
+                            <div><small>对白 / 字幕</small><p>{activeShot.dialogue}</p></div>
+                            <div><small>音效与音乐</small><p>{activeShot.audio}</p></div>
+                          </div>
+                          <div className="spec-shot-input">
+                            <span>⚡ 玩家输入</span>
+                            <b>{activeShot.inputTrigger}</b>
+                          </div>
+                        </div>
+                      </div>
+                    ) : null}
+                  </div>
+                ) : null}
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* 06 · 冷开场分镜 */}
-      <section id="storyboard" className="spec-sec" data-reveal>
-        <div className="spec-head">
-          <h2>
-            <span className="h-en">06 · PLAYABLE STORYBOARD · COLD OPEN</span>
-            冷开场互动分镜脚本（Shibuya Sky 停机坪）
-          </h2>
-          <button
-            type="button"
-            className="spec-pill on"
-            onClick={() => setShowAllShots((v) => !v)}
-          >
-            {showAllShots ? "切换单镜播放器" : "展开完整 5 镜分镜表"}
-          </button>
-        </div>
-        <p className="muted spec-intro">
-          开局不废话，3 秒直接进入暴雨夜天台逃亡，由玩家亲手按下冲刺与跳跃触发「展开鲸鳍翼俯冲涩谷」的高光名场面，砸屏后倒流回 7 天前。
-        </p>
-
-        {!showAllShots ? (
-          <div className="spec-board-player">
-            <div className="spec-shot-strip">
-              {COLD_OPEN_SHOTS.map((s, i) => (
-                <button
-                  key={s.shot}
-                  type="button"
-                  className={`spec-shot-btn ${i === shotIdx ? "on" : ""}`}
-                  onClick={() => setShotIdx(i)}
-                >
-                  <b>{s.shot}</b>
-                  <span>{s.timecode}</span>
-                </button>
-              ))}
-            </div>
-
-            <div className="spec-shot-stage">
-              <div className="spec-shot-bar">
-                <span className="spec-shot-id">{activeShot.shot}</span>
-                <span className="spec-shot-tc">{activeShot.timecode}</span>
-                <span className="spec-shot-cam">🎥 {activeShot.camera}</span>
-              </div>
-              <p className="spec-shot-vis">{activeShot.visual}</p>
-              <div className="spec-shot-grid">
-                <div>
-                  <small>对白 / 字幕 DIALOGUE</small>
-                  <p>{activeShot.dialogue}</p>
-                </div>
-                <div>
-                  <small>音效与音乐 AUDIO / BGM</small>
-                  <p>{activeShot.audio}</p>
-                </div>
-              </div>
-              <div className="spec-shot-input">
-                <span>⚡ 交互与系统触发</span>
-                <b>{activeShot.inputTrigger}</b>
-              </div>
-            </div>
-          </div>
-        ) : (
-          <div className="spec-table-wrap">
-            <table className="spec-table">
-              <thead>
-                <tr>
-                  <th>镜号 / 时间码</th>
-                  <th>镜头与画面</th>
-                  <th>对白 / 音效</th>
-                  <th>玩家输入与系统触发</th>
-                </tr>
-              </thead>
-              <tbody>
-                {COLD_OPEN_SHOTS.map((s) => (
-                  <tr key={s.shot}>
-                    <td>
-                      <strong>{s.shot}</strong>
-                      <br />
-                      <small className="muted">{s.timecode}</small>
-                      <br />
-                      <small>{s.camera}</small>
-                    </td>
-                    <td>{s.visual}</td>
-                    <td>
-                      <p>{s.dialogue}</p>
-                      <small className="muted">♪ {s.audio}</small>
-                    </td>
-                    <td className="spec-rule-cell">{s.inputTrigger}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </section>
-
-      {/* 07 · 架构决策记录 */}
-      <section id="adr" className="spec-sec" data-reveal>
-        <div className="spec-head">
-          <h2>
-            <span className="h-en">07 · ARCHITECTURE & NARRATIVE DECISION RECORDS</span>
-            决策记录（ADR）与待拍板项
-          </h2>
-          <span className="chip">CHANGE LOG</span>
-        </div>
-
-        <div className="spec-adr-list">
-          {ADRS.map((a) => (
-            <article key={a.id} className="spec-adr-card">
-              <div className="spec-adr-head">
-                <span className="spec-adr-id">{a.id}</span>
-                <span className={`spec-adr-status st-${a.status.toLowerCase()}`}>{a.status}</span>
-                <h3>{a.title}</h3>
-              </div>
-              <div className="spec-adr-grid">
-                <div>
-                  <small>背景 CONTEXT</small>
-                  <p>{a.context}</p>
-                </div>
-                <div>
-                  <small>结论 DECISION</small>
-                  <p>{a.decision}</p>
-                </div>
-                <div>
-                  <small>影响范围 CONSEQUENCE</small>
-                  <p>{a.consequence}</p>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* 08 · 概念美术参考板 */}
+      {/* STEP 04 · 场景清单与概念美术 */}
       <section id="art" className="spec-sec" data-reveal>
         <div className="spec-head">
           <h2>
-            <span className="h-en">08 · CONCEPT ART BOARDS</span>
-            概念美术与场景气氛参考（点击放大）
+            <span className="h-en">STEP 04 · STAGES &amp; CONCEPT ART</span>
+            核心场景收敛与 GPT Image 概念对照
           </h2>
-          <span className="chip">GPT IMAGE CONCEPT</span>
+          <span className="chip">STEP 04</span>
+        </div>
+
+        <div className="spec-table-wrap spec-mb">
+          <table className="spec-table">
+            <thead>
+              <tr>
+                <th>制作阶段</th>
+                <th>核心舞台</th>
+                <th>用途与现有资产情况</th>
+              </tr>
+            </thead>
+            <tbody>
+              {STAGE_SCENES.map((s) => (
+                <tr key={s.place}>
+                  <td><strong>{s.stage}</strong></td>
+                  <td><strong>{s.place}</strong></td>
+                  <td>{s.usage}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
 
         <div className="spec-art-grid">
@@ -471,7 +417,7 @@ export default function SpecBoard() {
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={art.src} alt={art.title} loading="lazy" />
-                <span className="spec-art-zoom">放大查看</span>
+                <span className="spec-art-zoom">点击放大</span>
               </button>
               <figcaption>
                 <span className="spec-art-tag">{art.tag}</span>
@@ -481,6 +427,234 @@ export default function SpecBoard() {
             </figure>
           ))}
         </div>
+      </section>
+
+      {/* STEP 05 · 技术栈、6 步流水线与 8-Agent 分工 */}
+      <section id="pipeline" className="spec-sec" data-reveal>
+        <div className="spec-head">
+          <h2>
+            <span className="h-en">STEP 05 · TECH STACK &amp; MULTI-AGENT PIPELINE</span>
+            大厂门禁 × 8-Agent 工业化开发流程
+          </h2>
+          <span className="chip">STEP 05</span>
+        </div>
+
+        <div className="spec-stack-grid">
+          {TECH_CARDS.map((t) => (
+            <article key={t.title} className="spec-stack-card">
+              <span className="spec-art-tag">{t.kicker}</span>
+              <h3>{t.title}</h3>
+              <p>{t.summary}</p>
+            </article>
+          ))}
+        </div>
+
+        <h3 className="spec-sub">单轮迭代 6 步工作流（点击步骤查看交付标准）</h3>
+        <div className="spec-pipe-tabs spec-pipe-tabs-6" role="tablist" aria-label="开发流水线步骤">
+          {PIPELINE_PHASES.map((p, i) => (
+            <button
+              key={p.step}
+              type="button"
+              role="tab"
+              aria-selected={i === phaseIdx}
+              className={`spec-pipe-tab ${i === phaseIdx ? "on" : ""}`}
+              onClick={() => setPhaseIdx(i)}
+            >
+              <span className="spec-pipe-no">STEP {p.step}</span>
+              <strong>{p.phase}</strong>
+              <small>{p.en}</small>
+            </button>
+          ))}
+        </div>
+
+        <div className="spec-pipe-detail" role="tabpanel">
+          <div className="spec-pipe-meta">
+            <div><small>负责角色 OWNER</small><b>{activePhase.owner}</b></div>
+            <div><small>本步交付物 DELIVERABLE</small><b>{activePhase.deliverable}</b></div>
+          </div>
+          <p className="spec-pipe-summary">{activePhase.summary}</p>
+          <ul className="objectives spec-check">
+            {activePhase.checklist.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+
+        <h3 className="spec-sub">8 个专业 Agent 分工与边界</h3>
+        <div className="spec-table-wrap spec-mb">
+          <table className="spec-table">
+            <thead>
+              <tr>
+                <th>Agent 角色</th>
+                <th>专属负责范围</th>
+                <th>契约与红线</th>
+              </tr>
+            </thead>
+            <tbody>
+              {AGENT_ROLES.map((r) => (
+                <tr key={r.role}>
+                  <td><strong>{r.role}</strong></td>
+                  <td>{r.scope}</td>
+                  <td className="spec-rule-cell">{r.contract}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h3 className="spec-sub">M0 → M4 分期里程碑</h3>
+        <div className="spec-table-wrap">
+          <table className="spec-table">
+            <thead>
+              <tr>
+                <th>里程碑</th>
+                <th>对标阶段</th>
+                <th>核心目标</th>
+                <th>退出门禁（Exit Gate）</th>
+              </tr>
+            </thead>
+            <tbody>
+              {MILESTONES.map((m) => (
+                <tr key={m.id}>
+                  <td><strong>{m.id}</strong></td>
+                  <td>{m.stage}</td>
+                  <td>{m.goal}</td>
+                  <td className="spec-rule-cell">{m.gate}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* STEP 06 · 制作确认单 */}
+      <section id="decision" className="spec-sec" data-reveal>
+        <div className="spec-head">
+          <h2>
+            <span className="h-en">STEP 06 · APPROVAL &amp; KICKOFF</span>
+            制作确认单（选定后发回对话开工）
+          </h2>
+          <span className="chip">STEP 06</span>
+        </div>
+
+        <form className="spec-decision-card" onSubmit={handleConfirmSubmit}>
+          <div className="spec-decision-grid">
+            <fieldset>
+              <legend>1. 设定与整季剧情（Step 01–03）</legend>
+              <label>
+                <input
+                  type="radio"
+                  name="story"
+                  checked={storyChoice.startsWith("采用")}
+                  onChange={() =>
+                    setStoryChoice(
+                      "采用 v3.0 融合设定（10人AI阵容 + 鲸鱼座集中筹备 + 冷开场接 ACT01 至终章鲸落）",
+                    )
+                  }
+                />
+                <span>采用 v3.0 融合设定与整季主线</span>
+              </label>
+              <label>
+                <input
+                  type="radio"
+                  name="story"
+                  checked={storyChoice.includes("批注")}
+                  onChange={() => setStoryChoice("设定/剧情需按下方批注调整后再定稿")}
+                />
+                <span>先按批注修改设定</span>
+              </label>
+            </fieldset>
+
+            <fieldset>
+              <legend>2. 美术基调与展馆方案（Step 04）</legend>
+              <label>
+                <input
+                  type="radio"
+                  name="art"
+                  checked={artChoice.includes("A 案")}
+                  onChange={() =>
+                    setArtChoice("采用新版世界概念板，折光展馆选 A 案（冷蓝空间+局部暖光）")
+                  }
+                />
+                <span>选 A 案：冷蓝潜入感（推荐）</span>
+              </label>
+              <label>
+                <input
+                  type="radio"
+                  name="art"
+                  checked={artChoice.includes("B 案")}
+                  onChange={() =>
+                    setArtChoice("采用新版世界概念板，折光展馆选 B 案（暖灰空间+蓝色强调）")
+                  }
+                />
+                <span>选 B 案：暖灰美术馆感</span>
+              </label>
+              <label>
+                <input
+                  type="radio"
+                  name="art"
+                  checked={artChoice.includes("批注")}
+                  onChange={() => setArtChoice("美术方向需按下方批注重出一轮概念图")}
+                />
+                <span>按批注重出一轮概念</span>
+              </label>
+            </fieldset>
+
+            <fieldset>
+              <legend>3. 下一步开发授权（Step 05）</legend>
+              <label>
+                <input
+                  type="radio"
+                  name="milestone"
+                  checked={milestoneChoice.startsWith("批准")}
+                  onChange={() =>
+                    setMilestoneChoice(
+                      "批准按 M1 路线与 8-Agent 分工启动垂直切片收口（冷开场+鲸鱼座工坊+展馆精修+Godot对照）",
+                    )
+                  }
+                />
+                <span>批准启动 M1 垂直切片收口</span>
+              </label>
+              <label>
+                <input
+                  type="radio"
+                  name="milestone"
+                  checked={milestoneChoice.includes("暂只整理")}
+                  onChange={() =>
+                    setMilestoneChoice("暂仅更新文档与方案，待下一轮确认后再派发写代码任务")
+                  }
+                />
+                <span>暂只整理方案，暂不开工</span>
+              </label>
+            </fieldset>
+          </div>
+
+          <div className="spec-notes-wrap">
+            <label htmlFor="spec-notes">补充批注（可选）</label>
+            <textarea
+              id="spec-notes"
+              rows={3}
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+              placeholder="例如：A 案很稳但胸针高光再强一点；ACT 01 先保留原序章对白节奏。"
+            />
+          </div>
+
+          <div className="spec-decision-actions">
+            <button type="submit" className="btn primary">
+              <span>生成并复制确认单</span>
+              <small>复制后粘贴回对话</small>
+            </button>
+            {copyStatus ? <span className="spec-copy-msg">{copyStatus}</span> : null}
+          </div>
+
+          {manualText ? (
+            <div className="spec-notes-wrap">
+              <label htmlFor="spec-manual">确认单全文（请手动复制）</label>
+              <textarea id="spec-manual" rows={6} readOnly value={manualText} />
+            </div>
+          ) : null}
+        </form>
       </section>
 
       {zoomArt && typeof document !== "undefined"

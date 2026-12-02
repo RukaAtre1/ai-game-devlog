@@ -1169,8 +1169,105 @@ kbd { display: inline-block; min-width: 30px; padding: 2px 8px; text-align: cent
   font-size: 14.5px;
   color: var(--muted);
 }
+/* v3.0-SPEC clean step-by-step additions */
+.spec-mb { margin-bottom: 18px; }
+.spec-adr-bar { margin-top: 16px; }
+.spec-adr-bar + .spec-adr-list { margin-top: 14px; }
+.spec-inline-board { margin-top: 12px; display: grid; gap: 12px; }
+.spec-outcomes {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.spec-outcomes small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+.spec-outcomes p { margin: 0; font-size: 13.5px; color: #dbe5ff; }
+.spec-stack-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.spec-stack-card {
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.spec-stack-card h3 { margin: 4px 0 8px; font-size: 16px; }
+.spec-stack-card p { margin: 0; font-size: 13.8px; color: var(--muted); }
+.spec-pipe-tabs-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.spec-decision-card {
+  padding: 20px 22px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  display: grid;
+  gap: 16px;
+}
+.spec-decision-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.spec-decision-grid fieldset {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(6, 10, 28, .55);
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.spec-decision-grid legend {
+  padding: 0 6px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--cyan);
+}
+.spec-decision-grid label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.spec-decision-grid input { margin-top: 4px; accent-color: var(--gold); }
+.spec-notes-wrap { display: grid; gap: 6px; }
+.spec-notes-wrap label { font-size: 13.5px; color: var(--muted); }
+.spec-notes-wrap textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(5, 9, 26, .8);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+}
+.spec-decision-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.spec-copy-msg { font-size: 14px; color: var(--gold); }
+
 @media (max-width: 860px) {
-  .spec-art-grid {
+  .spec-art-grid,
+  .spec-stack-grid,
+  .spec-decision-grid,
+  .spec-outcomes,
+  .spec-pipe-tabs-6 {
     grid-template-columns: 1fr;
   }
 }
