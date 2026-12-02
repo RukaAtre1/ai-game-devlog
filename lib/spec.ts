@@ -278,17 +278,17 @@ export const CHARACTERS: CharacterDossier[] = [
   },
   {
     id: "doubao",
-    name: "嘚包（豆包）",
-    codename: "Debao · 糊弄型人格闺蜜",
+    name: "嘚包（奶包 / 胖豆包）",
+    codename: "Debao · 奶包形态（胖豆包）",
     faction: "school",
     factionLabel: "校园日常 · 全程陪伴",
     role: "搞笑同桌 & 午间广播担当",
-    visualAnchor: "紫蓝渐变高马尾配青环发圈、白紫青露肩轻机能卫衣与不对称长袜运动鞋，校园挂「已问过请改问芊芊」徽章帆布包。",
+    visualAnchor: "深棕齐肩偏分短发、红围巾、圆滚滚白卫衣胖萌身板（借鉴“胖豆包 / 奶包”梗，正式 3D 建模做原创圆润变体规避原头像与奶龙版权），背包挂「已问过请改问芊芊」徽章。",
     gameplayHook: "给出灾难变装建议与真实打折情报，常靠嘴甜糊弄学和广播瞎扯在教室替澪打圆场。",
     quote: "「嘚包嘚包，帮我把大小姐的冷脸删掉！——哎呀怎么又念进全校广播了？！」",
     portrait: "/spec-content/cast/doubao-portrait.webp",
     sheet: "/spec-content/cast/doubao-sheet.webp",
-    credit: "原设：ZipZipPipe / 三视图：lmy414/ai-chan-sheets（CC BY-NC-SA 4.0 非商用建模参考）",
+    credit: "所有者提供胖豆包/奶包热梗参考；正式 3D 建模采用原创圆润吉祥物变体（规避原版头像与奶龙 IP 版权）",
   },
 ];
 
