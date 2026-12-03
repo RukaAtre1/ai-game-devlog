@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { createPortal } from "react-dom";
+import SpecSceneMethods from "@/components/SpecSceneMethods";
 import {
   ADRS,
   AGENT_ROLES,
@@ -31,6 +32,7 @@ const SECTIONS = [
 ];
 
 type FactionFilter = "all" | CharacterDossier["faction"];
+const HOLD_MILESTONE = "暂仅更新文档与方案，待下一轮确认后再派发写代码任务";
 
 export default function SpecBoard() {
   const [faction, setFaction] = useState<FactionFilter>("all");
@@ -67,12 +69,17 @@ export default function SpecBoard() {
   const activeShot = COLD_OPEN_SHOTS[shotIdx];
   const activePhase = PIPELINE_PHASES[phaseIdx];
 
+  function addSceneReview(stage: string) {
+    const label = `【场景建模 · ${stage}】`;
+    setNotes((current) => current.includes(label) ? current : [current.trimEnd(), label].filter(Boolean).join("\n"));
+  }
+
   async function handleConfirmSubmit(e: FormEvent) {
     e.preventDefault();
     const hold =
       storyChoice.includes("批注") ||
       artChoice.includes("批注") ||
-      milestoneChoice.includes("暂只整理");
+      milestoneChoice === HOLD_MILESTONE;
     const lines = [
       "《大肥鱼异闻录 / SHIBUYA NIGHT》v3.0-SPEC 确认单",
       `1. 设定与整季剧情：${storyChoice}`,
@@ -419,6 +426,7 @@ export default function SpecBoard() {
           <span className="chip">STEP 04</span>
         </div>
 
+        <p className="spec-intro"><a href="#scene-methods">看场景建模方法与实机基线 ↓</a></p>
         <div className="spec-table-wrap spec-mb">
           <table className="spec-table">
             <thead>
@@ -472,6 +480,8 @@ export default function SpecBoard() {
           </h2>
           <span className="chip">STEP 05</span>
         </div>
+
+        <SpecSceneMethods onReview={addSceneReview} />
 
         <div className="spec-stack-grid">
           {TECH_CARDS.map((t) => (
@@ -653,10 +663,8 @@ export default function SpecBoard() {
                 <input
                   type="radio"
                   name="milestone"
-                  checked={milestoneChoice.includes("暂只整理")}
-                  onChange={() =>
-                    setMilestoneChoice("暂仅更新文档与方案，待下一轮确认后再派发写代码任务")
-                  }
+                  checked={milestoneChoice === HOLD_MILESTONE}
+                  onChange={() => setMilestoneChoice(HOLD_MILESTONE)}
                 />
                 <span>暂只整理方案，暂不开工</span>
               </label>

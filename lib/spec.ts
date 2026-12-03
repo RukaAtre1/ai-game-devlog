@@ -101,7 +101,7 @@ export const SPEC_META = {
   docId: "NDD-001",
   version: "v3.0-SPEC",
   status: "ACTIVE REVIEW",
-  updated: "2026-12-02",
+  updated: "2026-12-03",
   project: "《大肥鱼异闻录 / SHIBUYA NIGHT》",
   genre: "P5R 式 3D 箱庭都市怪盗 × 校园日常 × 塞尔达式自由解法",
   logline:

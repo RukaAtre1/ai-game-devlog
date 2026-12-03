@@ -592,6 +592,55 @@ kbd { display: inline-block; min-width: 30px; padding: 2px 8px; text-align: cent
   margin: 0;
 }
 
+.spec-scene-methods, #spec-notes { scroll-margin-top: 158px; }
+.spec-scene-methods {
+  margin: 20px 0 26px;
+  padding: clamp(16px, 3vw, 30px);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: linear-gradient(155deg, var(--panel-solid), var(--bg));
+}
+.spec-scene-methods-heading { margin-bottom: 18px; }
+.spec-scene-methods-heading h3 { margin: 0; font-size: clamp(21px, 3vw, 28px); }
+.spec-scene-methods-heading p { margin: 2px 0 0; color: var(--cyan); font-size: 14px; }
+.spec-scene-methods-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: 22px;
+}
+.spec-scene-baseline { margin: 0; }
+.spec-scene-baseline img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--bg2);
+}
+.spec-scene-baseline figcaption { padding-top: 10px; font-size: 14px; }
+.spec-scene-baseline figcaption strong { color: var(--gold); }
+.spec-scene-baseline p { margin: 4px 0 0; color: var(--muted); }
+.spec-scene-stages details { border-top: 1px solid var(--line); }
+.spec-scene-stages details:last-child { border-bottom: 1px solid var(--line); }
+.spec-scene-stages summary { padding: 10px 4px; cursor: pointer; font-weight: 700; }
+.spec-scene-stages summary::marker { color: var(--cyan); }
+.spec-scene-stages details[open] summary { color: var(--cyan); }
+.spec-scene-stage-body { padding: 0 6px 14px 18px; font-size: 14px; }
+.spec-scene-stage-body p { margin: 0 0 8px; }
+.spec-scene-stage-body p + p { color: var(--muted); }
+.spec-scene-methods a, a[href="#scene-methods"] { color: var(--cyan); text-underline-offset: 3px; }
+.spec-scene-methods :focus-visible, a[href="#scene-methods"]:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+.spec-scene-sources { margin-top: 18px; color: var(--muted); font-size: 13px; }
+.spec-scene-sources p { margin: 0; }
+@media (max-width: 720px) {
+  .spec-scene-methods-grid { grid-template-columns: 1fr; gap: 16px; }
+  .spec-scene-methods, #spec-notes { scroll-margin-top: 190px; }
+}
+
 /* 02 Goals / Non-Goals & Table */
 .spec-split {
   display: grid;
