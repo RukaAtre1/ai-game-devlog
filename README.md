@@ -27,6 +27,10 @@ npm run dev
 
 ## 试玩（游戏构建）
 
+`/play` 首个标签和 `/game/act-01.html` 提供折光展馆长卷试玩。从 `C:\Agents\shibuya-night` 运行 `npm run build`，再运行 `node tools/review/package-vercel-scroll.mjs C:/Agents/ai-game-devlog/public/game`。发布时提交新入口、引用的构建输出、长卷贴图和展馆 GLB。字体、网页 VRM 和许可由现有 `public/game/` 提供。
+
+下方是旧入口的镜像方式。更新旧入口时应保留 ACT 01 的独立入口和运行资源，或在镜像后重新运行上述打包脚本。
+
 `/play` 页面嵌入 `public/game/` 里的游戏静态构建，来自 `RukaAtre1/shibuya-night`（当前版本 0ed59a5；`index.html` 是序章，`classic.html` 是原雨夜小街）。更新方法：
 
 ```bash
