@@ -24,9 +24,9 @@ export default function Home() {
             《大肥鱼怪盗》是一款日式都市怪盗题材的原创游戏。这里公开记录我用 AI 把它从零做出来的全过程：用了什么、怎么问、踩了什么坑、最后得到了什么。
           </p>
           <div className="cta" data-reveal="3">
-            <Link href="/logs" className="btn primary">
-              <span>▶ START</span>
-              <small>读开发日志</small>
+            <Link href="/story" className="btn primary">
+              <span>▶ STORY</span>
+              <small>看第一季分镜</small>
             </Link>
             <Link href="/play" className="btn play-btn">
               <span>◆ PLAY</span>

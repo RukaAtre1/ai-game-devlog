@@ -99,7 +99,7 @@ export type MilestoneRow = {
 
 export const SPEC_META = {
   docId: "NDD-001",
-  version: "v3.1-SPEC",
+  version: "v3.2-SPEC",
   status: "ACTIVE REVIEW",
   updated: "2026-12-15",
   project: "《大肥鱼异闻录 / SHIBUYA NIGHT》",
@@ -473,9 +473,14 @@ export const STAGE_SCENES: StageScene[] = [
 ];
 
 export const HILLSIDE_BOARDS: ConceptBoard[] = [
-  { id: "day", title: "早市与教室列车", tag: "早晨 · 观察", src: "/spec-content/assets/hillside-day.webp",
+  { id: "school", title: "开往昨天的教室 · 校园四格", tag: "校园 · 已选定", src: "/story/reel-1.webp",
+    caption: "日式高中，窗光、薄荷墙面和浅木课桌。记住空座旁的黄书包，再到车窗里找它。" },
+  { id: "chase", title: "回潮街 · 工坊到车厢", tag: "追车 · 分镜", src: "/story/reel-2.webp",
+    caption: "一座红梯串起高低两站。近处留一盏工坊灯，远处留一片海。点开分镜本可以逐格批注。" },
+
+  { id: "day", title: "早市与教室列车", tag: "旧稿 · 早晨", src: "/spec-content/assets/hillside-day.webp",
     caption: "找出天台球场、穿楼列车和红梯。上学路上见过的地标，入夜后就是追车的路标。" },
-  { id: "night", title: "球场起跳，滑向下站", tag: "夜晚 · 追车", src: "/spec-content/assets/hillside-night.webp",
+  { id: "night", title: "球场起跳，滑向下站", tag: "旧稿 · 夜晚", src: "/spec-content/assets/hillside-night.webp",
     caption: "列车进山绕行，鲸井从球场抄近路。雨棚和连廊标出落点，落得太早也能继续跑。" },
 ];
 
@@ -524,7 +529,7 @@ export const PIPELINE_PHASES: PipelinePhase[] = [
     summary: "只在最核心的「剧情定稿」与「美术定调」节点把关，看完本页后勾选确认单发回对话即可授权开工。",
     checklist: [
       "审阅角色关系、季度剧情走向与序章分支对白",
-      "核对山城晨夜概念图，先确认站台和球场的高差",
+      "按校园四格和追车分镜核对机位，旧版晨夜图仅参考高差",
     ],
   },
   {
@@ -601,7 +606,7 @@ export const AGENT_ROLES: AgentRoleRow[] = [
 ];
 
 export const MILESTONES: MilestoneRow[] = [
-  { id: "M0（当前）", stage: "设定与创意定稿", goal: "统一 `v3.1-SPEC` 设定、确定山城双站的路线、锁定 M1 开发授权", gate: "本页确认单签收" },
+  { id: "M0（当前）", stage: "设定与创意定稿", goal: "统一 `v3.2-SPEC` 设定、确定山城双站的路线、锁定 M1 开发授权", gate: "本页确认单签收" },
   { id: "M1（下一步）", stage: "垂直切片收口", goal: "接入 45 秒冷开场、收拢鲸鱼座地下工坊、验证山城双站的截车与撤离", gate: "无调试接口从开场玩至次日 + 桌面 60 / 手机 30 FPS" },
   { id: "M2", stage: "ACT 02 冗余噪声", goal: "道玄坂 520 算力沙龙、清言 AutoGLM 小车、动态付费墙、上下文过载与大小姐初版模型", gate: "灰盒多解全通 + 双向了解度首次昼夜闭环" },
   { id: "M3", stage: "ACT 03 & ACT 04", goal: "日向宅邸声光锁、Kimi 施工暗道、十字路口人海优化、海螺 768p 全息与 Grok 热搜", gate: "4 片区流畅切换 + 拥挤场景手机稳帧" },

@@ -46,10 +46,10 @@ export default function SpecBoard() {
   const [zoomArt, setZoomArt] = useState<ConceptBoard | null>(null);
 
   const [storyChoice, setStoryChoice] = useState(
-    "采用 v3.1 融合设定（10人AI阵容 + 鲸鱼座集中筹备 + 汐见坂高中与山城双站首案）",
+    "采用 v3.2 融合设定（10人AI阵容 + 鲸鱼座集中筹备 + 汐见坂高中与山城双站首案）",
   );
   const [artChoice, setArtChoice] = useState(
-    "采用回潮街晨夜概念，保留球场、双站与红梯",
+    "采用校园四格风格，回潮街保留球场、双站与红梯，减少招牌",
   );
   const [milestoneChoice, setMilestoneChoice] = useState(HOLD_MILESTONE);
   const [notes, setNotes] = useState("");
@@ -82,7 +82,7 @@ export default function SpecBoard() {
       !artChoice.startsWith("采用") ||
       milestoneChoice === HOLD_MILESTONE;
     const lines = [
-      "《大肥鱼异闻录 / SHIBUYA NIGHT》v3.1-SPEC 确认单",
+      "《大肥鱼异闻录 / SHIBUYA NIGHT》v3.2-SPEC 确认单",
       `1. 设定与整季剧情：${storyChoice}`,
       `2. 美术基调与山城方案：${artChoice}`,
       `3. 下一步开发授权：${milestoneChoice}`,
@@ -122,6 +122,7 @@ export default function SpecBoard() {
           <span className="chip">新案草稿</span>
         </div>
         <p className="spec-intro">列车从窗前驶过。车里是昨天的教室，黑板上还留着鲸井没擦干净的值日表。靠窗第三排，挂着嘚包丢的黄书包。</p>
+        <p><a href="/story#cut-05">逐镜查看校园与追车 ↗</a>　旧稿仅供对照地形，建筑密度以新分镜为准。</p>
         <div className="hill-picker" aria-label="山城概念图">
           {HILLSIDE_BOARDS.map((item, i) => <button key={item.id} type="button" aria-pressed={view === i} onClick={() => setView(i)}>{item.tag}</button>)}
         </div>
@@ -146,7 +147,7 @@ export default function SpecBoard() {
           </a>
           <p>球场 24 米，上站 15 米，下站 4 米。红坡代表楼梯，黄色标记取包点，绿色标记撤离口。先试能否追车、换层和撤离。教室剧情、警备反应及街景细节留待后续制作。</p>
         </details>
-        <p className="spec-intro"><a href="#cast">沿用十人阵容 ↓</a>　<a href="#decision">给首案写批注 ↓</a>　<a href="/play">旧版试玩</a></p>
+        <p className="spec-intro"><a href="#cast">沿用十人阵容 ↓</a>　<a href="#decision">给首案写批注 ↓</a>　<a href="/play">旧版试玩</a>　<a href="/game/character-preview.html">查看鲸井模型 ↗</a></p>
       </section>
 
       {/* STEP 01 · 世界设定与红线 */}
@@ -626,11 +627,11 @@ export default function SpecBoard() {
                   checked={storyChoice.startsWith("采用")}
                   onChange={() =>
                     setStoryChoice(
-                      "采用 v3.1 融合设定（10人AI阵容 + 鲸鱼座集中筹备 + 汐见坂高中与山城双站首案）",
+                      "采用 v3.2 融合设定（10人AI阵容 + 鲸鱼座集中筹备 + 汐见坂高中与山城双站首案）",
                     )
                   }
                 />
-                <span>采用 v3.1 融合设定与整季主线</span>
+                <span>采用 v3.2 融合设定与整季主线</span>
               </label>
               <label>
                 <input
@@ -651,10 +652,10 @@ export default function SpecBoard() {
                   name="art"
                   checked={artChoice.startsWith("采用")}
                   onChange={() =>
-                    setArtChoice("采用回潮街晨夜概念，保留球场、双站与红梯")
+                    setArtChoice("采用校园四格风格，回潮街保留球场、双站与红梯，减少招牌")
                   }
                 />
-                <span>保留山城晨夜与红梯地标</span>
+                <span>沿用校园四格的手作质感</span>
               </label>
               <label>
                 <input

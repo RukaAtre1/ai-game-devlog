@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23323d63'/%3E%3Cpath d='M6 14Q14 10 16 20Q18 10 26 14Q23 23 16 25Q9 23 6 14' fill='%23c5ddff'/%3E%3C/svg%3E">
+  <title>大肥鱼 · 模型检查</title>
+  <script type="module" crossorigin src="./assets/character-Oy91oDqW.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/WhaleGirlCharacter-B5ot1Bl0.js">
+  <link rel="modulepreload" crossorigin href="./assets/OrbitControls-BL1SKYoe.js">
+  <link rel="stylesheet" crossorigin href="./assets/character-DSwQmlyY.css">
+</head>
+<body>
+  <header class="workspace-bar">
+    <h1>大肥鱼 <span>模型检查</span></h1>
+    <span id="fps" aria-label="实时帧率">— FPS</span>
+  </header>
+  <main>
+    <section id="stage" aria-label="交互式 3D 模型检查">
+      <canvas id="view" aria-label="拖动旋转模型，滚轮缩放"></canvas>
+      <div class="viewport-hint">拖动旋转 · 滚轮缩放 · 右键平移</div>
+      <div class="view-tools" role="group" aria-label="相机视角">
+        <button data-view="front">正面</button><button data-view="left">左侧</button><button data-view="right">右侧</button><button data-view="back">背面</button>
+        <button data-view="quarter" class="selected">45°</button><button data-view="face">面部</button><button id="turntable" aria-pressed="false">自动环绕</button>
+      </div>
+      <div id="loading" role="status">正在加载模型…</div>
+      <div id="error" hidden role="alert"></div>
+    </section>
+    <aside aria-label="模型检查工具">
+      <section class="control-block model-block">
+        <label for="asset">模型版本</label>
+        <select id="asset"><option value="web">参考配色 · 2K</option></select>
+        <div class="model-specs"><span><strong id="triangles">—</strong> 三角面</span><span>VRM 1.0 · MToon</span></div>
+      </section>
+      <section class="control-block">
+        <h2>动作 <small>程序步态测试</small></h2>
+        <div class="segmented" id="motions"><button data-motion="idle" class="selected">待机</button><button data-motion="walk">走路</button><button data-motion="run">跑步</button><button data-motion="emote">挥手</button></div>
+        <label class="range-label" for="rate">播放速度 <output id="rate-value">1.0×</output></label>
+        <input id="rate" type="range" min="0.2" max="1.8" step="0.1" value="1">
+      </section>
+      <section class="control-block">
+        <h2>表情</h2>
+        <div id="faces" class="face-grid"><button data-face="neutral" class="selected">平静</button><button data-face="happy">微笑</button><button data-face="angry">生气</button><button data-face="surprised">惊讶</button><button data-face="sad">难过</button><button data-face="relaxed">放松</button></div>
+        <label class="range-label" for="face-strength">表情强度 <output id="face-value">100%</output></label>
+        <input id="face-strength" type="range" min="0" max="1" step="0.05" value="1">
+        <div class="toggle-line"><label for="blink">自然眨眼</label><input id="blink" type="checkbox" checked><button id="blink-once">眨一下</button></div>
+      </section>
+      <section class="control-block">
+        <h2>材质与灯光</h2>
+        <div class="segmented" id="lighting"><button data-light="studio" class="selected">柔光</button><button data-light="cel">漫画</button><button data-light="night">霓虹</button></div>
+        <label class="range-label" for="key-light">主光强度 <output id="light-value">2.0</output></label>
+        <input id="key-light" type="range" min="0" max="4" step="0.1" value="2">
+        <label class="range-label" for="outline">轮廓线 <output id="outline-value">1.5 mm</output></label>
+        <input id="outline" type="range" min="0" max="0.004" step="0.0002" value="0.0015">
+        <label class="range-label" for="toony">分级阴影 <output id="toony-value">0.97</output></label>
+        <input id="toony" type="range" min="0" max="1" step="0.01" value="0.97">
+      </section>
+      <section class="control-block physics-block"><div class="toggle-line"><label for="physics">头发、裙摆、鲸尾动态（可选）</label><input id="physics" type="checkbox"></div></section>
+      <details class="model-info">
+        <summary>模型信息与授权</summary>
+        <dl><dt>骨骼</dt><dd>53 个 Humanoid 映射</dd><dt>表情</dt><dd>18 个预设 · 23 个部件</dd><dt>弹簧骨</dt><dd>40 条链 · 11 个碰撞体</dd></dl>
+        <p id="runtime-stats">等待加载</p>
+        <p>3D 模型：ニケ<br>角色：上善无形<br>女仆设计：ZipZipPipe</p>
+        <p>本项目已获商业使用授权（项目所有者确认）</p>
+        <a href="./assets/characters/whale-girl/model-info.html" target="_blank" rel="noopener noreferrer">查看完整模型记录 ↗</a>
+      </details>
+    </aside>
+  </main>
+
+</body>
+</html>

@@ -16,7 +16,7 @@ export default function SpecPage() {
       </p>
       <h1 data-reveal="1">大肥鱼异闻录 · 设定与开发总览</h1>
       <p className="lead" data-reveal="2">
-        <a href="#hillside" style={{color:"var(--cyan)"}}>新提案 · 开往昨天的教室 ↓</a>　从汐见坂高中的午间广播，追到绕山列车的第二站。
+        <a href="/story" style={{color:"var(--cyan)"}}>第一季分镜本 · 36 镜 ↗</a>　校园四格已选定美术方向，剧情仍待逐镜确认。<a href="#hillside">查看首案 ↓</a>
       </p>
 
       <div className="spec-rfc" data-reveal="3">
