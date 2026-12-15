@@ -3,22 +3,31 @@ import { useEffect, useRef, useState } from "react";
 import { cuts, reels, numberOf as num } from "@/lib/story";
 import Making from "./Making";
 
-const pages = ["逐镜看", "整季脉络", "美术与制作"];
+import PromptKit from "./PromptKit";
+
+const hashes=["","#season","#making","#prompts"];
+const pages = ["逐镜看", "整季脉络", "美术与制作", "建模提示词"];
 type Note = { ok?: boolean; note?: string };
 type Notes = Record<number,Note>;
-const key="shibuya:story:v1";
+const key="shibuya:story:v2";
+const ending=cuts.length-4, last=cuts.length-1;
+const actionFrames:Record<string,number>={"0:2":0,"3:3":1,"4:1":2,"5:2":3};
 function Frame({index}:{index:number}){
   const {group,cell,name}=cuts[index];
+  const sheet=reels[group].sheet;
+  const patch=actionFrames[sheet+":"+cell];
+  const tile=patch??cell;
   return <span role="img" aria-label={name} className="st-frame"
-    style={{backgroundImage:"url(/story/reel-"+group+".webp)",backgroundPosition:(cell%2)*100+"% "+Math.floor(cell/2)*100+"%"}}/>;
+    style={{backgroundImage:"url(/story/reel-"+(patch===undefined?sheet:12)+".webp)",backgroundPosition:(tile%2)*100+"% "+Math.floor(tile/2)*100+"%"}}/>;
 }
 
-export default function Board(){
+export default function Board({book}:{book:string}){
   const [tab,setTab]=useState(0);
-  const [idx,setIdx]=useState(4);
+  const [idx,setIdx]=useState(0);
   const [play,setPlay]=useState(false);
-  const [branch,setBranch]=useState(32);
+  const [branch,setBranch]=useState(ending);
   const [notes,setNotes]=useState<Notes>({});
+  const [legacy,setLegacy]=useState("");
   const [saved,setSaved]=useState("仅存当前浏览器");
   const [message,setMessage]=useState("");
   const zoom=useRef<HTMLDialogElement>(null);
@@ -27,7 +36,7 @@ export default function Board(){
   function jump(n:number,auto=false){
     if(n<0 || n>=cuts.length){setPlay(false);return}
     if(!auto)setPlay(false);
-    if(n>=32 && n<=34)setBranch(n);
+    if(n>=ending && n<last)setBranch(n);
     setIdx(n);setTab(0);setMessage("");
     history.replaceState(null,"","#cut-"+num(n));
   }
@@ -43,7 +52,7 @@ export default function Board(){
       if(!e?.ok&&!e?.note?.trim())return [];
       return [num(i)+" "+c.name+"  "+(e.ok?"通过":"待修改")+"  "+(e.note||"")];
     });
-    return ["大肥鱼异闻录 · 第一季分镜 v1",nApproved+" / "+cuts.length+" 镜通过。仅供评审，未授权建模。",...lines].join("\n");
+    return ["大肥鱼异闻录 · 第一季分镜 v2",nApproved+" / "+cuts.length+" 镜通过。仅供评审，未授权建模。",...lines].join("\n");
   }
   function download(){
     const a=document.createElement("a");
@@ -51,14 +60,14 @@ export default function Board(){
     a.download="第一季分镜批注.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   }
   useEffect(()=>{
-    try{setNotes(JSON.parse(localStorage.getItem(key)||"{}")||{})}catch{}
-    const seek=()=>{const m=location.hash.match(/^#cut-(\d+)$/);if(m)jump(+m[1]-1);
-      else if(location.hash==="#season")setTab(1);else if(location.hash==="#making")setTab(2)};
+    try{setLegacy(localStorage.getItem("shibuya:story:v1")||"");setNotes(JSON.parse(localStorage.getItem(key)||"{}")||{})}catch{}
+    const seek=()=>{window.scrollTo(0,0);const m=location.hash.match(/^#cut-(\d+)$/);if(m)jump(+m[1]-1);
+      else {setPlay(false);setTab(Math.max(0,hashes.indexOf(location.hash)))}};
     seek();window.addEventListener("hashchange",seek);return ()=>window.removeEventListener("hashchange",seek);
   },[]);
   useEffect(()=>{
     if(!play)return;
-    const next=idx===31?branch:idx>=32&&idx<35?35:idx+1;
+    const next=idx===ending-1?branch:idx>=ending&&idx<last?last:idx+1;
     const t=setTimeout(()=>jump(next,true),cut.seconds*1000);
     return ()=>clearTimeout(t);
   },[play,idx,branch,cut.seconds]);
@@ -75,10 +84,10 @@ export default function Board(){
   }
   return <article className="st">
     <header className="st-head">
-      <div><small>SHIBUYA NIGHT　 /　 01</small><h1>第一季分镜本</h1></div>
+      <div><small>SHIBUYA NIGHT　 /　 VOL. 01　·　V2</small><h1>第一季分镜本</h1></div>
       <nav aria-label="分镜本视图">{pages.map((label,i)=>
         <button key={label} aria-pressed={tab===i} onClick={()=>{
-          setTab(i);setPlay(false);history.replaceState(null,"",["#cut-"+num(idx),"#season","#making"][i])
+          setTab(i);setPlay(false);history.replaceState(null,"",["#cut-"+num(idx),"#season","#making","#prompts"][i])
         }}>{label}</button>)}</nav>
     </header>
     {tab===0&&<>
@@ -100,8 +109,8 @@ export default function Board(){
           })}</div>
           <div className="st-controls">
             <button disabled={!idx} onClick={()=>jump(idx-1)}>← 上一镜</button>
-            <button className="st-play" onClick={()=>{if(idx===35)jump(0);setPlay(!play)}}>{play?"Ⅱ  暂停":idx===35?"↺  从头播放":"▶  连播"}</button>
-            <button disabled={idx===35} onClick={()=>jump(idx+1)}>下一镜 →</button>
+            <button className="st-play" onClick={()=>{if(idx===last)jump(0);setPlay(!play)}}>{play?"Ⅱ  暂停":idx===last?"↺  从头播放":"▶  连播"}</button>
+            <button disabled={idx===last} onClick={()=>jump(idx+1)}>下一镜 →</button>
           </div>
         </div>
         <section className="st-text" aria-live="polite">
@@ -110,11 +119,13 @@ export default function Board(){
           <p>{cut.action}</p>
           <blockquote>{cut.sound}</blockquote>
           <h3>玩家此刻</h3><p>{cut.player}</p>
-          <button className="st-next" onClick={()=>jump((cut.group+1)*4%cuts.length)}>{cut.group===8?"返回序幕":"下一场　"+reels[cut.group+1].name} ↗</button>
+          <button className="st-next" onClick={()=>jump((cut.group+1)*4%cuts.length)}>{cut.group===reels.length-1?"返回序幕":"下一场　"+reels[cut.group+1].name} ↗</button>
         </section>
       </div>
+      <div className="st-context"><p><b>{reel.name}　</b>{reel.premise}</p>
+        {cut.cell===3&&<p>{reel.payoff}</p>}</div>
       <div className="st-settings"><span>静帧预演 · 图像与声音脚本，时长不含自由操作</span>
-        <label>连播结局 <select value={branch} onChange={e=>setBranch(+e.target.value)}>{["同伴","宿敌","揭穿"].map((b,i)=><option value={32+i} key={b}>{b}</option>)}</select></label>
+        <label>连播结局 <select value={branch} onChange={e=>setBranch(+e.target.value)}>{["同伴","宿敌","揭穿"].map((b,i)=><option value={ending+i} key={b}>{b}</option>)}</select></label>
         <button onClick={()=>{jump(0);setPlay(true)}}>从序幕开始 ▶</button>
       </div>
       <section className="st-review">
@@ -123,14 +134,16 @@ export default function Board(){
           onChange={e=>review({note:e.target.value,ok:false})}/>
         <div><button className="st-mark" aria-pressed={!!note.ok} onClick={()=>{setPlay(false);review({ok:!note.ok})}}>{note.ok?"✓ 本镜已通过":"通过本镜"}</button>
         <button onClick={async()=>{try{await navigator.clipboard.writeText(report());setMessage("已复制全部批注")}catch{download();setMessage("已导出文本")}}}>复制全部批注</button>
+        {legacy&&<a href={"data:application/json;charset=utf-8,"+encodeURIComponent(legacy)} download="分镜旧版批注-v1.json">导出旧版批注</a>}
         <button onClick={download}>导出文本 ↓</button><small role="status">{message||saved}</small></div>
       </section>
       <dialog ref={zoom} onClick={()=>zoom.current?.close()} aria-label="分镜大图"><Frame index={idx}/><button>关闭 ×</button></dialog>
     </>}
     {tab===1&&<section className="st-season">
-      <h2>谁能替我说“同意”？</h2>
-      <p>一名高中生发现，自己的声音被剪掉了一个字。她化身怪盗去追回那段录音，逐渐发现，从一幅画到一座城，都有人替别人签字。偏偏握着最后一把钥匙的人，每天就坐在她身旁。</p>
-      <p><small>剧情草案 V1　 /　 九场 · 三十六镜 · 三个结局　 /　 点击任一画面进入分镜</small></p>
+      <h2>谁替暗潮投了降？</h2>
+      <p>黑盒信托要接管全城广播。你的声音已经在每一座车站宣布投降，而你还站在楼顶。跳上末班车，把那段声音偷回来。</p>
+      <p>鲸井澪（DeepSeek）要让各站能自己改错。克劳德（Claude）坚持所有版本都得有人签字负责。她们各赢了一仗，也都留下了不愿公开的记录。</p>
+      <p><small>剧情草案 V2　 /　 十三场 · 五十二镜 · 三个结局　 /　 点击任一画面进入分镜</small></p>
       {reels.map((r,i)=><section key={r.code}>
         <small>{r.code}　{r.when}　 /　 {r.location}</small><h3>{r.name}</h3>
         <p>{r.premise}</p>
@@ -140,5 +153,6 @@ export default function Board(){
       </section>)}
     </section>}
     {tab===2&&<Making/>}
+    {tab===3&&<PromptKit book={book}/>}
   </article>
 }

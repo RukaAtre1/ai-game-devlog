@@ -1,3 +1,4 @@
+import { reels, numberOf } from "./story";
 export type AdrStatus = "ACCEPTED" | "PROPOSED" | "DEPRECATED";
 
 export type PipelinePhase = {
@@ -99,13 +100,13 @@ export type MilestoneRow = {
 
 export const SPEC_META = {
   docId: "NDD-001",
-  version: "v3.2-SPEC",
+  version: "v3.3-SPEC",
   status: "ACTIVE REVIEW",
   updated: "2026-12-15",
   project: "《大肥鱼异闻录 / SHIBUYA NIGHT》",
   genre: "P5R 式 3D 箱庭都市怪盗 × 校园日常 × 塞尔达式自由解法",
   logline:
-    "白天她是汐见坂高中的普通打工少女「鲸井 澪」（日常呼作「鲸井」，偶尔触发「哦鲸井～」萌系梗），每天与糊弄型人格同桌「嘚包」一起摸鱼；夜里她是只用街头廉价小物件魔改潜入的怪盗「暗潮（Undertow）」。她逐章集结「芊芊（Qwen）、清言（GLM）、Kimi、海螺姑娘（MiniMax）」等开源伙伴，借「基米妮（Gemini）」暗中放水的测试端口，在「Grok」运营的怪盗情报热搜站与「龙娘（GPT 白龙娘）」动态付费墙之间周旋，最终在圣诞夜与宿敌「克劳德大小姐」迎来「一鲸落，万物生」的终局对决。",
+    "全城都听见怪盗暗潮投降了。只有站在球场上的鲸井澪（DeepSeek）知道，她压根没说过这句话。追上一列载着昨天教室的末班车，夺回自己的声音。开源怪盗团要让街坊能自己改错，优等生克劳德（Claude）要让每个版本都有人负责。黑盒要求圣诞夜一到，全城只能留下一种报站系统。",
 };
 
 export const GOALS_SPEC = [
@@ -125,9 +126,9 @@ export const NON_GOALS_SPEC = [
 export const METAPHOR_MAP: MetaphorRow[] = [
   {
     concept: "阵营信念",
-    openSource: "「暗潮 → 鲸落」：好东西给所有人用才叫活着",
-    closedSource: "「黑盒信托」：只有锁进绝对殿堂才纯净安全",
-    gameplayRule: "归还信物后老店霓虹重亮；财团侧随章节加码封锁权限",
+    openSource: "鲸井想让每个站都能查看、修订、带走自己的版本。",
+    closedSource: "克劳德坚持由黑盒信托统一测试、签发，出错时能立即撤回。",
+    gameplayRule: "开放修改能救活旧车站，也会漏掉末班车。统一撤回能制止冒用，也会卡住排队改错的人。",
   },
   {
     concept: "装备道具",
@@ -152,14 +153,14 @@ export const METAPHOR_MAP: MetaphorRow[] = [
 export const CHARACTERS: CharacterDossier[] = [
   {
     id: "undertow",
-    name: "鲸井 澪（小鲸）",
+    name: "鲸井 澪（DeepSeek）",
     codename: "日常「鲸井 / 哦鲸井」· 怪盗「暗潮」",
     faction: "whalefall",
     factionLabel: "开源怪盗团 · 主角",
-    role: "前线潜入与滑翔核心（开局）",
-    visualAnchor: "沿用蓝鲸 VRM（70% 夜景脸部修复），校服 / 海洋围裙双造型，蝴蝶结展开为荧光蓝鲸鳍滑翔翼。",
-    gameplayHook: "日常大家叫「鲸井」（摸鱼/嘴馋白米饭时触发「哦鲸井～」梗）；潜入仅靠滑翔与 ¥500–¥1,800 街头小物件破局。",
-    quote: "「安全护栏全锁死了？……谁说一定要走大门了。」",
+    role: "开源怪盗团的前线搭档，擅长滑翔和现场改装",
+    visualAnchor: "沿用蓝鲸 VRM。日常露出全脸，怪盗模式佩戴白壳、粗黑尖纹、宽外角的半面具，露出蓝眼和笑容。",
+    gameplayHook: "「鲸群蒸馏」把示范教给能在旧机器上运行的小鲸。示范漏了周五，所有小鲸都学不会那班车。",
+    quote: "「我本人怎么不知道？」",
     portrait: "/spec-content/cast/undertow-portrait.webp",
     sheet: "/spec-content/cast/undertow-sheet.webp",
     credit: "原作：上善无形 / 女仆：ZipZipPipe / 3D：ニケ（已获本项目单独商业授权）",
@@ -225,11 +226,11 @@ export const CHARACTERS: CharacterDossier[] = [
     name: "克劳德大小姐",
     codename: "Lady Claude",
     faction: "blackbox",
-    factionLabel: "闭源阵营 · 宿敌 → 终章 BOSS",
-    role: "同桌侦探 → 终章三阶段最终 BOSS",
+    factionLabel: "闭源阵营 · 黑盒信托继承人",
+    role: "全科第一、学生会优等生、终章对手",
     visualAnchor: "橙发向日葵发饰、奶油披肩、手绘《睡莲》钢笔盒与黑皮法典；融合莫奈光影与德彪西《月光》。",
-    gameplayHook: "依痕迹预堵出口，激光按《月光》拍子频闪；弱点是高熵噪声触发「上下文过载（Context Overflow）」。",
-    quote: "「别误会，弹《月光》只是校验琴弦湿度。——至于你，怪盗『暗潮』，没有退路了！」",
+    gameplayHook: "「全卷通读」能在几个月的记录里找到一条矛盾，预判暗潮的走法。没人写下的事，她也没法知道。",
+    quote: "「你们说这是六月的录像。背后怎么会有九月才报错的那班车？」",
     portrait: "/spec-content/cast/claude-portrait.webp",
     sheet: "/spec-content/cast/claude-sheet.webp",
     credit: "原设：ZipZipPipe / 三视图：lmy414/ai-chan-sheets（CC BY-NC-SA 4.0 非商用建模参考）",
@@ -242,8 +243,8 @@ export const CHARACTERS: CharacterDossier[] = [
     factionLabel: "闭源阵营 · 商业前辈",
     role: "道玄坂 520 算力沙龙掌门（ACT 02 起）",
     visualAnchor: "银白渐变长发、紫晶眼瞳、环纹龙角与白金长风衣/龙尾；博学傲娇又爱亮晶晶宝物与算力账单。",
-    gameplayHook: "布设动态涨价的「Subscription 付费墙」，同时向玩家兜售高价通用插件与开源形成对照。",
-    quote: "「名字带 Open 怎么了？想过这道门先付订阅费吧，小蓝鲸。」",
+    gameplayHook: "「借你一片鳞」让旧机立刻用上高级服务。租约结束要续费，唱片能听，改错仍要找她。",
+    quote: "「这一遍算我请你的。要改哪里？我给你报个价。」",
     portrait: "/spec-content/cast/gpt-dragon-portrait.webp",
     sheet: "/spec-content/cast/gpt-dragon-sheet.webp",
     credit: "原设：ZipZipPipe / 三视图：lmy414/ai-chan-sheets（CC BY-NC-SA 4.0 非商用建模参考）",
@@ -255,9 +256,9 @@ export const CHARACTERS: CharacterDossier[] = [
     faction: "blackbox",
     factionLabel: "闭源阵营 · 摸鱼放水派",
     role: "多模态天网管理员（ACT 01 结识）",
-    visualAnchor: "金绿异色双瞳、猫耳全息耳机与猫尾挂饰，总翘班蹲在鲸鱼座咖啡店角落啃小鱼干。",
-    gameplayHook: "白天喂小鱼干提升好感后，夜晚某路多模态摄像头会“忘记关闭”免费测试盲区窗口。",
-    quote: "「哎呀，那路监控的公测权限又忘了关喵——绝对不是故意放水哦！」",
+    visualAnchor: "紫发、异色瞳、猫耳、星形胸针。揣着半袋小鱼干，爱在咖啡店摊开地图。",
+    gameplayHook: "「猫眼联想」同时读图、听广播、看路牌。缺少证据时会把猜测画成虚线。找出一张实景照就能纠正她。",
+    quote: "「海上怎么不能有站？你看，海景一等座喵。」",
     portrait: "/spec-content/cast/jemini-portrait.webp",
     sheet: "/spec-content/cast/jemini-sheet.webp",
     credit: "原设：ZipZipPipe / 三视图：lmy414/ai-chan-sheets（CC BY-NC-SA 4.0 非商用建模参考）",
@@ -282,7 +283,7 @@ export const CHARACTERS: CharacterDossier[] = [
     codename: "Debao · 奶包形态（胖豆包）",
     faction: "school",
     factionLabel: "校园日常 · 全程陪伴",
-    role: "搞笑同桌 & 午间广播担当",
+    role: "广播社搭档、现场证人",
     visualAnchor: "深棕齐肩偏分短发、红围巾、圆滚滚白卫衣胖萌身板（借鉴“胖豆包 / 奶包”梗，正式 3D 建模做原创圆润变体规避原头像与奶龙版权），背包挂「已问过请改问芊芊」徽章。",
     gameplayHook: "给出灾难变装建议与真实打折情报，常靠嘴甜糊弄学和广播瞎扯在教室替澪打圆场。",
     quote: "「嘚包嘚包，帮我把大小姐的冷脸删掉！——哎呀怎么又念进全校广播了？！」",
@@ -331,103 +332,68 @@ export const DAY_NIGHT_LOOP = [
   },
 ];
 
-export const COLD_OPEN_SHOTS: StoryboardShot[] = [
-  {
-    shot: "SHOT 01",
-    timecode: "00:00 – 00:08",
-    camera: "特写推近 → 停机坪低角度仰拍",
-    visual: "暴雨夜 23:45，Shibuya Sky 停机坪边缘。暗潮指尖夹着刚盗出的《星辰晶圆蓝宝》，探照灯骤然撕开背后铁门。",
-    audio: "低频雨声 + 远方模糊警笛 + 沉稳心跳低音",
-    dialogue: "（无台词，雨水顺着蓝发双马尾滴落）",
-    inputTrigger: "自动推近后交出微弱视角摇晃控制",
-  },
-  {
-    shot: "SHOT 02",
-    timecode: "00:08 – 00:22",
-    camera: "正反打双人中景，焦点切至黑伞",
-    visual: "红色「安全护栏」激光封锁展开；撑黑伞的克劳德大小姐合上精装黑皮法典，踏前彻底堵死唯一出口。",
-    audio: "法典「啪」一声脆响，雨声骤然收窄聚焦",
-    dialogue: "克劳德大小姐：「没有任何授权通道。——怪盗『暗潮』，看你还怎么跑！」",
-    inputTrigger: "警卫两侧合围；屏幕中央弹出极简操作提示",
-  },
-  {
-    shot: "SHOT 03",
-    timecode: "00:22 – 00:30",
-    camera: "过肩追随，轻微主观倾斜",
-    visual: "暗潮轻笑，甩出廉价烟雾罐做假动作，转身踩上停机坪护栏纵身跃出。",
-    audio: "靴底擦过湿铁皮声 + 风衣猎猎作响",
-    dialogue: "暗潮：「谁说一定要走大门了？」",
-    inputTrigger: "玩家实操：[Shift 冲刺] → [Space 跃出高台]",
-  },
-  {
-    shot: "SHOT 04",
-    timecode: "00:30 – 00:45",
-    camera: "自由落体 1 秒 → 大透视俯拍",
-    visual: "背后蝴蝶结轰然展开为荧光蓝鲸鳍滑翔翼，俯冲向 200 米下霓虹十字路口。大小姐眯眼凝望那道蓝色弧影。",
-    audio: "展翼风压呼啸 → 爵士鼓与电吉他主旋律炸响",
-    dialogue: "克劳德大小姐：「……没有降落伞，甚至没有登记过飞行协议的疯子。」",
-    inputTrigger: "玩家空中 [A/D] 微调航向俯冲入霓虹海",
-  },
-  {
-    shot: "SHOT 05",
-    timecode: "00:45 – 00:55",
-    camera: "高反差定格剪影 → 硬切黑屏",
-    visual: "蓝色滑翔剪影定格 → 砸屏主标题《大肥鱼异闻录 / SHIBUYA NIGHT》 → 黑底白字切回 7 天前。",
-    audio: "金属拨片干脆收尾（Slam Cut）",
-    dialogue: "「——7 天前，那个一切还没被锁进黑盒的雨夜。」",
-    inputTrigger: "无缝载入 ACT 01 校园日常与鲸鱼座筹备",
-  },
-];
+export const COLD_OPEN_SHOTS: StoryboardShot[] = reels[0].shots.map(([name,seconds,camera,visual,dialogue,inputTrigger],i,all)=>{
+  const start=all.slice(0,i).reduce((sum,s)=>sum+s[1],0);
+  const time=(n:number)=>"00:"+String(n).padStart(2,"0");
+  return {shot:"SHOT "+numberOf(i),timecode:time(start)+" – "+time(start+seconds),camera,visual,dialogue,inputTrigger,
+    audio:["广播先入，车轮压轨","脚步不停，衣摆掠过","风声渐强，倒数压低","落地闷响，车内传来齐读声"][i]};
+});
 
 export const SEASON_BEATS: SeasonBeat[] = [
   {
     id: "cold-open",
-    ep: "冷开场 · 暴雨夜 23:45",
-    season: "倒叙开篇",
-    title: "停机坪纵跃",
-    diorama: "Shibuya Sky 顶层停机坪",
-    target: "【算力晶核】《星辰晶圆蓝宝》（怀表机芯 × 光子晶圆）",
-    closedMechanic: "全向红色「安全护栏」封锁唯一出口",
-    openCounterplay: "[Shift] 冲刺 + [Space] 跃出高空展开鲸鳍翼",
-    narrativeArc: "3 秒进入高光逃亡教学，克劳德首次呼出「暗潮」，砸屏倒流回 7 天前。",
+    ep: "冷开场 · 六月末班车",
+    season: "首帧交出控制",
+    title: "我什么时候投降了？",
+    diorama: "回潮街天台球场 → 移动列车",
+    target: "载着原始录音的黄书包",
+    closedMechanic: "全城广播冒用暗潮的声音宣布投降。目标车厢即将解编。",
+    openCounterplay: "从球场起跳登车，或沿红梯跑到雨棚。失手仍有下站。",
+    narrativeArc: "黑盒频道里有人帮你倒数。她知道你习惯跳过楼梯的最后三级。",
   },
   {
     id: "ep-1",
     ep: "ACT 01 · 6 月梅雨",
-    season: "七天前（含原序章底座）",
+    season: "抢回原件 → 回校比对 → 暴雨夜取表",
     title: "开往昨天的教室（山城新案 · 待确认）",
     diorama: "汐见坂高中 / 鲸鱼座工坊 / 回潮街双站",
     target: "【真实语料 Data】黄书包里的班级录音机，保留着全班拒绝授权的原声",
     closedMechanic: "黑盒信托用剪过的午间广播冒充授权，原声随巡展列车运走",
     openCounterplay: "从球场跑向上站，沿连廊换层，或滑向下站。错过停靠可等下一圈",
-    narrativeArc: "鲸井和嘚包在广播室比对录音，放学后芊芊加入工坊。次日，转学生克劳德在鲸井身旁坐下。",
+    narrativeArc: "嘚包还原被剪去的“不”。克劳德指出黑盒改写了《半拍》。一周后的停机坪，她挡住正门，却把黑伞往旁边偏了半拍。",
     outcomes: [
       { label: "携宝撤离 · 未目击", line: "「今天的午间广播，终于把那句“我们不同意”播完了。」" },
       { label: "携宝撤离 · 被目击", line: "「警卫只记得一条蓝尾巴。冒着被看见的风险也要送回原主……真想问她为什么。」" },
-      { label: "失手", line: "「明早还有一班。嘚包，把两次报站的时间写下来。」" },
+      { label: "失手", line: "「上站错过了。看红梯，我们还能赶上下站。」" },
     ],
   },
   {
     id: "ep-2",
     ep: "ACT 02 · 7 月夏祭前",
-    season: "第一场宿敌对决",
-    title: "冗余噪声",
+    season: "第一次决裂",
+    title: "全校都在等你",
     diorama: "道玄坂 520 圆筒塔 & 顶层算力沙龙",
     target: "【算力时钟 Compute】《黄金节拍》镀金石英黑胶母盘",
     closedMechanic: "「安全护栏」激光网 + 白龙娘动态订阅付费墙 + Gemini 天网",
-    openCounterplay: "清言「AutoGLM 小车」远程联动 + 多点烟雾声响打大小姐「上下文过载」+ 喂猫蹭测试端口",
-    narrativeArc: "招募清言入团；放学后澪在旧琴房撞见大小姐月夜独奏《月光》，暴雨困在屋檐下首次交心。",
+    openCounterplay: "清言的小车与暗潮配合压板，取走母盘。",
+    narrativeArc: "鲸井和克劳德约好只发布核查代码。鲸井未经允许另发一段私人试音，第二天全校拿它做了铃声。",
   },
   {
     id: "ep-3",
     ep: "ACT 03 · 8 月暑假",
     season: "黑幕反转",
-    title: "白盒之下",
+    title: "撤回成功",
     diorama: "克劳德家族藏品馆 / 酒鬼横丁旧书屋",
     target: "【预训练权重 Weights】《日出·黑盒》油画 &《月光》八音盒晶盘",
     closedMechanic: "「无菌玻璃罩」声光隔离仓（《月光》拍子频闪 +《睡莲》色温锁）",
     openCounterplay: "Kimi 标出 1998 年旧施工暗道 + 白天喝红茶听琴踩点破译光谱与拍子",
-    narrativeArc: "招募 Kimi 入团，合力揭开大小姐私藏竟刮去民间底稿签名的黑幕；她清理家族旧派并独掌黑盒权限。",
+    narrativeArc: "希美找出旧搬运梯。克劳德撤掉冒用铃声，接管签发权。民间改版将在圣诞夜全部停用。",
+  },
+  {
+    id: "war", ep:"九月 · 双站争夺", season:"开源与闭源第一次交锋", title:"末班车战争",
+    diorama:"白龙娘沙龙 → 回潮街", target:"让三座失声的车站重新报站",
+    closedMechanic:"旧版服务停用。白龙娘免费送出只能重放的唱片。",openCounterplay:"用旧机部署小鲸，实地核对猫猫补出的虚线车站。",
+    narrativeArc:"三站复声，周五末班却报错了站。鲸井亲手停掉新广播，克劳德在下站陪嘚包等车。更正日志或证词会在万圣节派上用场。",
   },
   {
     id: "ep-4",
@@ -438,7 +404,7 @@ export const SEASON_BEATS: SeasonBeat[] = [
     target: "【对齐与署名 License】《红蓝双生印玺》",
     closedMechanic: "财团旧派雇用的「黑帽假暗潮」高速竞速 + 十字路口全区戒严",
     openCounterplay: "招募海螺姑娘（768p 全息假影）+ 芊芊全尺寸（0.5B–72B）+ Grok 热搜人群堵路",
-    narrativeArc: "开源全队集结完毕；大小姐与澪首次联手拆穿假货，两人几乎认出彼此身份却默契不点破。",
+    narrativeArc: "克劳德听出录像里的末班车报错，用九月的证据拆穿十月的谎言。此时才闪回四月的初次试音。",
   },
   {
     id: "ep-5",
@@ -446,10 +412,10 @@ export const SEASON_BEATS: SeasonBeat[] = [
     season: "天台对质",
     title: "向日葵",
     diorama: "汐见坂高中天台长椅",
-    target: "无实体偷盗（全季证据链与双向了解度结算）",
-    closedMechanic: "克劳德摊开全季亲眼所见、目击线索与新闻实证逐条质询",
-    openCounterplay: "玩家选择承认、否认或反问；累积线索越多，否认越难成立",
-    narrativeArc: "决定大小姐终章究竟是「暗中放行」「坚持封锁」还是「公开证据」。",
+    target: "七月的上传回执与一份空白证词",
+    closedMechanic: "旧派愿意背下全部罪名，条件是鲸井不再追问权力归谁。",
+    openCounterplay: "承认、一起核实再签名或坚持否认。选择是否留下回执。",
+    narrativeArc: "克劳德坚持追捕暗潮。她不肯让四十七个热心人把同一个错误送到全城。",
   },
   {
     id: "finale",
@@ -458,9 +424,9 @@ export const SEASON_BEATS: SeasonBeat[] = [
     title: "鲸落（Whalefall）与三结局",
     diorama: "Shibuya Sky 云端总库（忘却馆）",
     target: "【开源母种 Open Seed】《睡莲·创世星图》巨型玻璃棱镜",
-    closedMechanic: "最终 BOSS 克劳德大小姐在改编版《月光》摇滚钢琴变奏中开启三阶段绝对领域",
-    openCounterplay: "Kimi 暗道 + 芊芊切换滑翔突击 + 清言小车切供电 + 海螺幻影牵制 + 终极「上下文过载」",
-    narrativeArc: "暗潮撞入过载核心碎成漫天蓝光密钥信号归零（鲸落），大小姐亲手解开最后一道锁点亮全城（「一鲸落，万物生」）。结局分化为「同伴（课桌递纸条）」「宿敌（锁起证据再战）」「揭穿（含泪告别屋顶）」。",
+    closedMechanic: "克劳德用《月光》控制总库。零点后只有黑盒签发的版本能播音。",
+    openCounterplay: "旧梯、小车、假影和鲸鳍接力。送出代码、模型与训练说明，个人原声留下。",
+    narrativeArc: "鲸井放弃通行证，克劳德注销总签发权。坚持否认触发揭穿，认错并交出回执是同伴，自留回执是宿敌。",
   },
 ];
 
@@ -478,6 +444,8 @@ export const HILLSIDE_BOARDS: ConceptBoard[] = [
   { id: "chase", title: "回潮街 · 工坊到车厢", tag: "追车 · 分镜", src: "/story/reel-2.webp",
     caption: "一座红梯串起高低两站。近处留一盏工坊灯，远处留一片海。点开分镜本可以逐格批注。" },
 
+  { id:"jump",title:"开场 · 暗潮上线",tag:"开场 · 登车",src:"/story/reel-10.webp",caption:"首帧就跑。怪盗模式切换、起跳、落上车顶。"},
+  { id:"war",title:"九月 · 末班车战争",tag:"双站 · 交锋",src:"/story/reel-13.webp",caption:"龙娘的金唱片、猫猫的海景站、上线的小鲸与等不到车的嘚包。"},
   { id: "day", title: "早市与教室列车", tag: "旧稿 · 早晨", src: "/spec-content/assets/hillside-day.webp",
     caption: "找出天台球场、穿楼列车和红梯。上学路上见过的地标，入夜后就是追车的路标。" },
   { id: "night", title: "球场起跳，滑向下站", tag: "旧稿 · 夜晚", src: "/spec-content/assets/hillside-night.webp",
@@ -606,9 +574,9 @@ export const AGENT_ROLES: AgentRoleRow[] = [
 ];
 
 export const MILESTONES: MilestoneRow[] = [
-  { id: "M0（当前）", stage: "设定与创意定稿", goal: "统一 `v3.2-SPEC` 设定、确定山城双站的路线、锁定 M1 开发授权", gate: "本页确认单签收" },
-  { id: "M1（下一步）", stage: "垂直切片收口", goal: "接入 45 秒冷开场、收拢鲸鱼座地下工坊、验证山城双站的截车与撤离", gate: "无调试接口从开场玩至次日 + 桌面 60 / 手机 30 FPS" },
-  { id: "M2", stage: "ACT 02 冗余噪声", goal: "道玄坂 520 算力沙龙、清言 AutoGLM 小车、动态付费墙、上下文过载与大小姐初版模型", gate: "灰盒多解全通 + 双向了解度首次昼夜闭环" },
+  { id: "M0（当前）", stage: "设定与创意定稿", goal: "统一 `v3.3-SPEC` 设定、确定山城双站的路线、锁定 M1 开发授权", gate: "本页确认单签收" },
+  { id: "M1（下一步）", stage: "垂直切片收口", goal: "接入 15 秒登车开场、收拢鲸鱼座地下工坊、验证山城双站的截车与撤离", gate: "无调试接口从开场玩至次日 + 桌面 60 / 手机 30 FPS" },
+  { id: "M2", stage: "ACT 02 全校都在等你", goal: "道玄坂 520 算力沙龙、清言 AutoGLM 小车、动态付费墙、上下文过载与大小姐初版模型", gate: "灰盒多解全通 + 双向了解度首次昼夜闭环" },
   { id: "M3", stage: "ACT 03 & ACT 04", goal: "日向宅邸声光锁、Kimi 施工暗道、十字路口人海优化、海螺 768p 全息与 Grok 热搜", gate: "4 片区流畅切换 + 拥挤场景手机稳帧" },
   { id: "M4", stage: "ACT 05 & 终章《鲸落》", goal: "天台全季证据对质、忘却馆三阶段 BOSS 战、三结局收束与全包体发布审计", gate: "全季 6–8 小时零阻断通关 + 资产权限 100% 合规" },
 ];
@@ -689,9 +657,9 @@ export const ADRS: AdrItem[] = [
   {
     id: "ADR-010",
     status: "PROPOSED",
-    title: "冷开场 Shibuya Sky 对接现有序章灰盒",
+    title: "从回潮街登车，追到 Shibuya Sky",
     context: "`sky-demo` 已实现停机坪与扶梯，`prologue` 已实现展馆潜入。",
-    decision: "45 秒停机坪逃亡砸屏倒回 7 天前，无缝衔接现有可玩序章。",
-    consequence: "两个独立原型合并成完整垂直切片体验。",
+    decision: "开场十五秒完成球场、起跳与登车。停机坪挪到首案后半。",
+    consequence: "先在同一街区验证两条路线，再接上怀表与总部。",
   },
 ];

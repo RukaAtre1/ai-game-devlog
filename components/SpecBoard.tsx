@@ -38,7 +38,7 @@ const HOLD_MILESTONE = "暂仅更新文档与方案，待下一轮确认后再�
 export default function SpecBoard() {
   const [faction, setFaction] = useState<FactionFilter>("all");
   const [shotIdx, setShotIdx] = useState(0);
-  const [view, setView] = useState(0);
+  const [view, setView] = useState(2);
   const frame = HILLSIDE_BOARDS[view];
   const [showShots, setShowShots] = useState(false);
   const [showAdrs, setShowAdrs] = useState(false);
@@ -46,7 +46,7 @@ export default function SpecBoard() {
   const [zoomArt, setZoomArt] = useState<ConceptBoard | null>(null);
 
   const [storyChoice, setStoryChoice] = useState(
-    "采用 v3.2 融合设定（10人AI阵容 + 鲸鱼座集中筹备 + 汐见坂高中与山城双站首案）",
+    "采用 v3.3 融合设定（10人AI阵容 + 鲸鱼座集中筹备 + 汐见坂高中与山城双站首案）",
   );
   const [artChoice, setArtChoice] = useState(
     "采用校园四格风格，回潮街保留球场、双站与红梯，减少招牌",
@@ -82,7 +82,7 @@ export default function SpecBoard() {
       !artChoice.startsWith("采用") ||
       milestoneChoice === HOLD_MILESTONE;
     const lines = [
-      "《大肥鱼异闻录 / SHIBUYA NIGHT》v3.2-SPEC 确认单",
+      "《大肥鱼异闻录 / SHIBUYA NIGHT》v3.3-SPEC 确认单",
       `1. 设定与整季剧情：${storyChoice}`,
       `2. 美术基调与山城方案：${artChoice}`,
       `3. 下一步开发授权：${milestoneChoice}`,
@@ -118,11 +118,11 @@ export default function SpecBoard() {
 
       <section id="hillside" className="spec-sec hill" aria-labelledby="hill-title">
         <div className="spec-head">
-          <h2 id="hill-title"><span className="h-en">ACT 01 · 汐见坂高中 / 六月梅雨</span>开往昨天的教室</h2>
+          <h2 id="hill-title"><span className="h-en">ACT 01 · 汐见坂高中 / 六月梅雨</span>我什么时候投降了？</h2>
           <span className="chip">新案草稿</span>
         </div>
-        <p className="spec-intro">列车从窗前驶过。车里是昨天的教室，黑板上还留着鲸井没擦干净的值日表。靠窗第三排，挂着嘚包丢的黄书包。</p>
-        <p><a href="/story#cut-05">逐镜查看校园与追车 ↗</a>　旧稿仅供对照地形，建筑密度以新分镜为准。</p>
+        <p className="spec-intro">怪盗暗潮站在楼顶，全城广播正在用她的声音宣布投降。装着原声的黄书包刚从脚下驶过，车里摆着昨天的教室。</p>
+        <p><a href="/story#cut-01">看开场追车 ↗</a>　<a href="/story#cut-29">看末班车战争 ↗</a>　旧稿仅供对照地形，建筑密度以新分镜为准。</p>
         <div className="hill-picker" aria-label="山城概念图">
           {HILLSIDE_BOARDS.map((item, i) => <button key={item.id} type="button" aria-pressed={view === i} onClick={() => setView(i)}>{item.tag}</button>)}
         </div>
@@ -134,10 +134,10 @@ export default function SpecBoard() {
           <figcaption aria-live="polite"><b>GPT Image 概念图 · 非实机</b><p>{frame.caption}</p></figcaption>
         </figure>
         <div className="hill-beats">
-          <div><b>01　午休 · 广播室</b><p>汐见坂高中是一所日式高中。文化祭前，嘚包发现全班在午间广播里“同意”出借声音。鲸井记得，大家当时说的是“不同意”。</p></div>
-          <div><b>02　放学 · 鲸鱼座</b><p>芊芊认出那是黑盒信托的巡展列车。黄书包里有原始录音机。两段报站声之间，响起了同一串下课铃。列车绕山一圈，在同一条街停两次。</p></div>
-          <div><b>03　夜里 · 双站追车</b><p>从球场跑去上站，或趁列车绕山，展开鲸鳍滑到下站。途中能换路，错过能等。只要带着书包撤离就算成功，被看见会留下线索。</p></div>
-          <div><b>04　翌晨 · 新同桌</b><p>嘚包播出完整录音，把声音的使用权交回同学。转学生克劳德在鲸井身旁坐下。昨晚若有人目击，她会推来一张照片。“这条蓝尾巴，你认识吗？”</p></div>
+          <div><b>01　球场 · 假投降</b><p>第一秒就能跑。沿红梯抄近路，或从球场跃上车顶。冲刺时戴上面具。</p></div>
+          <div><b>02　双站 · 截车</b><p>目标车厢即将解编。借鲸鳍切到下站，或从雨棚上车。带黄包撤离，拿到原声。</p></div>
+          <div><b>03　次晨 · 重听</b><p>嘚包发现班会里的“不同意”也被剪了。两次造假都有蓝宝怀表的报时音。</p></div>
+          <div><b>04　屋顶 · 黑伞</b><p>一周后，暗潮取走了记录剪辑指令的怀表。堵住出口的人，正是那晚帮她起跳的克劳德。</p></div>
         </div>
         <details>
           <summary>回潮街 · 查看 Blender 白模和玩法范围</summary>
@@ -356,7 +356,7 @@ export default function SpecBoard() {
         </div>
 
         <div className="spec-callout">
-          <b>双向了解度机制</b>：白天陪克劳德喝红茶/听琴提升的「了解度」，能在夜里预判她的守点与《月光》激光拍子；夜里留下的烟雾罐或目击痕迹会累计「身份线索」，第二天变成她在教室拿来试探你的物证。
+          <b>双方都在学习</b>　听琴让鲸井读懂休止拍。每次夜里走过的捷径，也会让克劳德更早赶到下一个出口。
         </div>
 
         <h3 className="spec-sub">整季时间线：冷开场 → ACT 01–05 → 终章《鲸落》</h3>
@@ -407,7 +407,7 @@ export default function SpecBoard() {
                       className={`spec-pill ${showShots ? "on" : ""}`}
                       onClick={() => setShowShots((v) => !v)}
                     >
-                      {showShots ? "收起 5 镜互动分镜" : "展开冷开场 5 镜分镜脚本（SHOT 01–05）"}
+                      {showShots ? "收起 4 镜互动分镜" : "展开冷开场 4 镜分镜脚本（SHOT 01–04）"}
                     </button>
 
                     {showShots ? (
@@ -627,11 +627,11 @@ export default function SpecBoard() {
                   checked={storyChoice.startsWith("采用")}
                   onChange={() =>
                     setStoryChoice(
-                      "采用 v3.2 融合设定（10人AI阵容 + 鲸鱼座集中筹备 + 汐见坂高中与山城双站首案）",
+                      "采用 v3.3 融合设定（10人AI阵容 + 鲸鱼座集中筹备 + 汐见坂高中与山城双站首案）",
                     )
                   }
                 />
-                <span>采用 v3.2 融合设定与整季主线</span>
+                <span>采用 v3.3 融合设定与整季主线</span>
               </label>
               <label>
                 <input
