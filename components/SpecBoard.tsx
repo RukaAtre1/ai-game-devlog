@@ -11,6 +11,7 @@ import {
   CONCEPT_BOARDS,
   DAY_NIGHT_LOOP,
   GOALS_SPEC,
+  HILLSIDE_BOARDS,
   METAPHOR_MAP,
   MILESTONES,
   NON_GOALS_SPEC,
@@ -37,20 +38,20 @@ const HOLD_MILESTONE = "暂仅更新文档与方案，待下一轮确认后再�
 export default function SpecBoard() {
   const [faction, setFaction] = useState<FactionFilter>("all");
   const [shotIdx, setShotIdx] = useState(0);
+  const [view, setView] = useState(0);
+  const frame = HILLSIDE_BOARDS[view];
   const [showShots, setShowShots] = useState(false);
   const [showAdrs, setShowAdrs] = useState(false);
   const [phaseIdx, setPhaseIdx] = useState(0);
   const [zoomArt, setZoomArt] = useState<ConceptBoard | null>(null);
 
   const [storyChoice, setStoryChoice] = useState(
-    "采用 v3.0 融合设定（10人AI阵容 + 鲸鱼座集中筹备 + 冷开场接 ACT01 至终章鲸落）",
+    "采用 v3.1 融合设定（10人AI阵容 + 鲸鱼座集中筹备 + 汐见坂高中与山城双站首案）",
   );
   const [artChoice, setArtChoice] = useState(
-    "采用新版世界概念板，折光展馆选 A 案（冷蓝空间+局部暖光）",
+    "采用回潮街晨夜概念，保留球场、双站与红梯",
   );
-  const [milestoneChoice, setMilestoneChoice] = useState(
-    "批准按 M1 路线与 8-Agent 分工启动垂直切片收口（冷开场+鲸鱼座工坊+展馆精修+Godot对照）",
-  );
+  const [milestoneChoice, setMilestoneChoice] = useState(HOLD_MILESTONE);
   const [notes, setNotes] = useState("");
   const [copyStatus, setCopyStatus] = useState("");
   const [manualText, setManualText] = useState("");
@@ -78,19 +79,19 @@ export default function SpecBoard() {
     e.preventDefault();
     const hold =
       storyChoice.includes("批注") ||
-      artChoice.includes("批注") ||
+      !artChoice.startsWith("采用") ||
       milestoneChoice === HOLD_MILESTONE;
     const lines = [
-      "《大肥鱼异闻录 / SHIBUYA NIGHT》v3.0-SPEC 确认单",
+      "《大肥鱼异闻录 / SHIBUYA NIGHT》v3.1-SPEC 确认单",
       `1. 设定与整季剧情：${storyChoice}`,
-      `2. 美术基调与展馆方案：${artChoice}`,
+      `2. 美术基调与山城方案：${artChoice}`,
       `3. 下一步开发授权：${milestoneChoice}`,
     ];
     if (notes.trim()) lines.push(`补充批注：${notes.trim()}`);
     lines.push(
       hold
         ? "结论：请先按批注更新设定与方案，暂不开工。"
-        : "结论：规格已锁定，请按开发流程分配 Agent 启动实施。",
+        : "结论：仅启动山城白模验证，暂不精修。",
     );
     const out = lines.join("\n");
     try {
@@ -114,6 +115,39 @@ export default function SpecBoard() {
           </a>
         ))}
       </nav>
+
+      <section id="hillside" className="spec-sec hill" aria-labelledby="hill-title">
+        <div className="spec-head">
+          <h2 id="hill-title"><span className="h-en">ACT 01 · 汐见坂高中 / 六月梅雨</span>开往昨天的教室</h2>
+          <span className="chip">新案草稿</span>
+        </div>
+        <p className="spec-intro">列车从窗前驶过。车里是昨天的教室，黑板上还留着鲸井没擦干净的值日表。靠窗第三排，挂着嘚包丢的黄书包。</p>
+        <div className="hill-picker" aria-label="山城概念图">
+          {HILLSIDE_BOARDS.map((item, i) => <button key={item.id} type="button" aria-pressed={view === i} onClick={() => setView(i)}>{item.tag}</button>)}
+        </div>
+        <figure className="spec-art-card">
+          <button className="spec-art-btn" type="button" onClick={() => setZoomArt(frame)} aria-label={`放大查看${frame.title}`}>
+            <img src={frame.src} alt={frame.title} width={1672} height={941} />
+            <span className="spec-art-zoom">放大概念图</span>
+          </button>
+          <figcaption aria-live="polite"><b>GPT Image 概念图 · 非实机</b><p>{frame.caption}</p></figcaption>
+        </figure>
+        <div className="hill-beats">
+          <div><b>01　午休 · 广播室</b><p>汐见坂高中是一所日式高中。文化祭前，嘚包发现全班在午间广播里“同意”出借声音。鲸井记得，大家当时说的是“不同意”。</p></div>
+          <div><b>02　放学 · 鲸鱼座</b><p>芊芊认出那是黑盒信托的巡展列车。黄书包里有原始录音机。两段报站声之间，响起了同一串下课铃。列车绕山一圈，在同一条街停两次。</p></div>
+          <div><b>03　夜里 · 双站追车</b><p>从球场跑去上站，或趁列车绕山，展开鲸鳍滑到下站。途中能换路，错过能等。只要带着书包撤离就算成功，被看见会留下线索。</p></div>
+          <div><b>04　翌晨 · 新同桌</b><p>嘚包播出完整录音，把声音的使用权交回同学。转学生克劳德在鲸井身旁坐下。昨晚若有人目击，她会推来一张照片。“这条蓝尾巴，你认识吗？”</p></div>
+        </div>
+        <details>
+          <summary>回潮街 · 查看 Blender 白模和玩法范围</summary>
+          <p>虚构的山海街区，学校是日常据点。山坡上叠着早市、连廊和球场。把《鸣潮》的滑翔落差、《异环》的城市生活和 P5R 的放学时间安排用在同一条街上。</p>
+          <a href="/spec-content/assets/hillside-overview.webp" target="_blank" rel="noreferrer">
+            <img loading="lazy" src="/spec-content/assets/hillside-overview.webp" alt="Blender 俯视白模，左侧球场经上站和连廊通向右下站台" />
+          </a>
+          <p>球场 24 米，上站 15 米，下站 4 米。红坡代表楼梯，黄色标记取包点，绿色标记撤离口。先试能否追车、换层和撤离。教室剧情、警备反应及街景细节留待后续制作。</p>
+        </details>
+        <p className="spec-intro"><a href="#cast">沿用十人阵容 ↓</a>　<a href="#decision">给首案写批注 ↓</a>　<a href="/play">旧版试玩</a></p>
+      </section>
 
       {/* STEP 01 · 世界设定与红线 */}
       <section id="world" className="spec-sec" data-reveal>
@@ -592,11 +626,11 @@ export default function SpecBoard() {
                   checked={storyChoice.startsWith("采用")}
                   onChange={() =>
                     setStoryChoice(
-                      "采用 v3.0 融合设定（10人AI阵容 + 鲸鱼座集中筹备 + 冷开场接 ACT01 至终章鲸落）",
+                      "采用 v3.1 融合设定（10人AI阵容 + 鲸鱼座集中筹备 + 汐见坂高中与山城双站首案）",
                     )
                   }
                 />
-                <span>采用 v3.0 融合设定与整季主线</span>
+                <span>采用 v3.1 融合设定与整季主线</span>
               </label>
               <label>
                 <input
@@ -610,28 +644,28 @@ export default function SpecBoard() {
             </fieldset>
 
             <fieldset>
-              <legend>2. 美术基调与展馆方案（Step 04）</legend>
+              <legend>2. 美术基调与山城方案（Step 04）</legend>
               <label>
                 <input
                   type="radio"
                   name="art"
-                  checked={artChoice.includes("A 案")}
+                  checked={artChoice.startsWith("采用")}
                   onChange={() =>
-                    setArtChoice("采用新版世界概念板，折光展馆选 A 案（冷蓝空间+局部暖光）")
+                    setArtChoice("采用回潮街晨夜概念，保留球场、双站与红梯")
                   }
                 />
-                <span>选 A 案：冷蓝潜入感（推荐）</span>
+                <span>保留山城晨夜与红梯地标</span>
               </label>
               <label>
                 <input
                   type="radio"
                   name="art"
-                  checked={artChoice.includes("B 案")}
+                  checked={artChoice.startsWith("只确定")}
                   onChange={() =>
-                    setArtChoice("采用新版世界概念板，折光展馆选 B 案（暖灰空间+蓝色强调）")
+                    setArtChoice("只确定山城高差，街区美术另议")
                   }
                 />
-                <span>选 B 案：暖灰美术馆感</span>
+                <span>只定地形，画风再调整</span>
               </label>
               <label>
                 <input
@@ -653,11 +687,11 @@ export default function SpecBoard() {
                   checked={milestoneChoice.startsWith("批准")}
                   onChange={() =>
                     setMilestoneChoice(
-                      "批准按 M1 路线与 8-Agent 分工启动垂直切片收口（冷开场+鲸鱼座工坊+展馆精修+Godot对照）",
+                      "批准先做 M1 山城白模，验证两站截车、取包与撤离",
                     )
                   }
                 />
-                <span>批准启动 M1 垂直切片收口</span>
+                <span>只做山城白模玩法验证</span>
               </label>
               <label>
                 <input
@@ -678,7 +712,7 @@ export default function SpecBoard() {
               rows={3}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              placeholder="例如：A 案很稳但胸针高光再强一点；ACT 01 先保留原序章对白节奏。"
+              placeholder="例如：保留日式高中，缩短上站到下站的跑动距离。"
             />
           </div>
 

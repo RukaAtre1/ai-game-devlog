@@ -99,9 +99,9 @@ export type MilestoneRow = {
 
 export const SPEC_META = {
   docId: "NDD-001",
-  version: "v3.0-SPEC",
+  version: "v3.1-SPEC",
   status: "ACTIVE REVIEW",
-  updated: "2026-12-03",
+  updated: "2026-12-15",
   project: "《大肥鱼异闻录 / SHIBUYA NIGHT》",
   genre: "P5R 式 3D 箱庭都市怪盗 × 校园日常 × 塞尔达式自由解法",
   logline:
@@ -143,7 +143,7 @@ export const METAPHOR_MAP: MetaphorRow[] = [
   },
   {
     concept: "盗窃信物",
-    openSource: "街坊语料长卷、算力母盘、被刮掉签名的底稿",
+    openSource: "班级原声录音机、算力母盘、被刮掉签名的底稿",
     closedSource: "装裱进天价展柜的「黄金归档」珍宝外壳",
     gameplayRule: "艺术珍宝外壳 × AI 核心资源内核，物理重量与特性影响撤离路线",
   },
@@ -395,16 +395,16 @@ export const SEASON_BEATS: SeasonBeat[] = [
     id: "ep-1",
     ep: "ACT 01 · 6 月梅雨",
     season: "七天前（含原序章底座）",
-    title: "Hello, Undertow",
-    diorama: "汐见坂高中 / 鲸鱼座工坊 / 折光展馆",
-    target: "【真实语料 Data】《中心街百味图》青金石手绘长卷（衔接原序章胸针白模关卡）",
-    closedMechanic: "「付费墙」门禁 & 基础警卫巡逻",
-    openCounterplay: "芊芊基础工坊（工牌伪装 / 推展板挡镜头 / 屋顶滑翔绕后三条等价路线）",
-    narrativeArc: "芊芊入伙看管地下工坊，校内结识嘚包与咖啡店蹭鱼干的基米妮；次日大小姐转学坐到同桌。",
+    title: "开往昨天的教室（山城新案 · 待确认）",
+    diorama: "汐见坂高中 / 鲸鱼座工坊 / 回潮街双站",
+    target: "【真实语料 Data】黄书包里的班级录音机，保留着全班拒绝授权的原声",
+    closedMechanic: "黑盒信托用剪过的午间广播冒充授权，原声随巡展列车运走",
+    openCounterplay: "从球场跑向上站，沿连廊换层，或滑向下站。错过停靠可等下一圈",
+    narrativeArc: "鲸井和嘚包在广播室比对录音，放学后芊芊加入工坊。次日，转学生克劳德在鲸井身旁坐下。",
     outcomes: [
-      { label: "携宝撤离 · 未目击", line: "「展馆说是捐赠，物主说是借展。那位怪盗知道该把东西还给谁。」" },
+      { label: "携宝撤离 · 未目击", line: "「今天的午间广播，终于把那句“我们不同意”播完了。」" },
       { label: "携宝撤离 · 被目击", line: "「警卫只记得一条蓝尾巴。冒着被看见的风险也要送回原主……真想问她为什么。」" },
-      { label: "失手", line: "「车开走了，借条还在。先查是谁签了名。」" },
+      { label: "失手", line: "「明早还有一班。嘚包，把两次报站的时间写下来。」" },
     ],
   },
   {
@@ -467,9 +467,16 @@ export const SEASON_BEATS: SeasonBeat[] = [
 export const STAGE_SCENES: StageScene[] = [
   { stage: "首批 · M1", place: "汐见坂高中（教室/广播室/天台/旧琴房）", usage: "校园日常、天台对质与祭典换装复用（广播室已有 GLB）" },
   { stage: "首批 · M1", place: "鲸鱼座咖啡馆 & 地下工作台", usage: "集中筹备、0.5B–72B 配装、喂猫与次日交付（咖啡馆已有 GLB）" },
-  { stage: "首批 · M1", place: "折光展馆", usage: "ACT 01 立体潜入标杆，已有可玩白模与 8 节点精模契约，待选 A/B 光影" },
+  { stage: "首批 · M1", place: "回潮街 · 双站", usage: "ACT 01 新提案。已有 Blender 体块，先测步行、滑翔、换层与取包撤离" },
   { stage: "中期 · M2–M3", place: "道玄坂 520 · 日向宅邸与横丁 · 十字路口", usage: "依次承载 ACT 02–04 核心戏份，外部地标已在 sky-demo 实景核对" },
   { stage: "终章 & 远景", place: "Shibuya Sky & 忘却馆 + PLATEAU 3.1 万栋远景", usage: "停机坪冷开场、自动露天扶梯与终章总库；其余城区仅作天际线远景" },
+];
+
+export const HILLSIDE_BOARDS: ConceptBoard[] = [
+  { id: "day", title: "早市与教室列车", tag: "早晨 · 观察", src: "/spec-content/assets/hillside-day.webp",
+    caption: "找出天台球场、穿楼列车和红梯。上学路上见过的地标，入夜后就是追车的路标。" },
+  { id: "night", title: "球场起跳，滑向下站", tag: "夜晚 · 追车", src: "/spec-content/assets/hillside-night.webp",
+    caption: "列车进山绕行，鲸井从球场抄近路。雨棚和连廊标出落点，落得太早也能继续跑。" },
 ];
 
 export const CONCEPT_BOARDS: ConceptBoard[] = [
@@ -485,21 +492,7 @@ export const CONCEPT_BOARDS: ConceptBoard[] = [
     title: "世界概念板 02 · 夜晚与高度",
     tag: "NIGHT & HEIGHT",
     src: "/spec-content/assets/night-and-height.webp",
-    caption: "鲸鱼座工作台、展馆后勤通道与 Shibuya Sky 屋顶扶梯冷暖对比气氛参考。",
-  },
-  {
-    id: "gallery-a",
-    title: "折光展馆方案 A · 冷蓝空间局部暖光（推荐）",
-    tag: "OPTION A",
-    src: "/spec-content/assets/gallery-a.webp",
-    caption: "深蓝空间压暗背景，暖光精准引向展柜目标与右侧通路，深夜潜入紧张感最强。",
-  },
-  {
-    id: "gallery-b",
-    title: "折光展馆方案 B · 暖灰空间蓝色展品",
-    tag: "OPTION B",
-    src: "/spec-content/assets/gallery-b.webp",
-    caption: "暖灰墙面与水磨石更接近日常美术馆，靠蓝宝石与蓝轮高纯度冷色突出交互焦点。",
+    caption: "鲸鱼座工作台、旧版通道与 Shibuya Sky 屋顶扶梯冷暖对比气氛参考。",
   },
 ];
 
@@ -531,7 +524,7 @@ export const PIPELINE_PHASES: PipelinePhase[] = [
     summary: "只在最核心的「剧情定稿」与「美术定调」节点把关，看完本页后勾选确认单发回对话即可授权开工。",
     checklist: [
       "审阅角色关系、季度剧情走向与序章分支对白",
-      "在概念对比图中选定光影/材质基调（如展馆 A 案或 B 案）",
+      "核对山城晨夜概念图，先确认站台和球场的高差",
     ],
   },
   {
@@ -608,8 +601,8 @@ export const AGENT_ROLES: AgentRoleRow[] = [
 ];
 
 export const MILESTONES: MilestoneRow[] = [
-  { id: "M0（当前）", stage: "设定与创意定稿", goal: "统一 `v3.0-SPEC` 设定、确定展馆概念方向、锁定 M1 开发授权", gate: "本页确认单签收" },
-  { id: "M1（下一步）", stage: "垂直切片收口", goal: "接入 45 秒冷开场、收拢鲸鱼座地下工坊、精修折光展馆并跑 Godot 4 单场景对照", gate: "无调试接口从开场玩至次日 + 桌面 60 / 手机 30 FPS" },
+  { id: "M0（当前）", stage: "设定与创意定稿", goal: "统一 `v3.1-SPEC` 设定、确定山城双站的路线、锁定 M1 开发授权", gate: "本页确认单签收" },
+  { id: "M1（下一步）", stage: "垂直切片收口", goal: "接入 45 秒冷开场、收拢鲸鱼座地下工坊、验证山城双站的截车与撤离", gate: "无调试接口从开场玩至次日 + 桌面 60 / 手机 30 FPS" },
   { id: "M2", stage: "ACT 02 冗余噪声", goal: "道玄坂 520 算力沙龙、清言 AutoGLM 小车、动态付费墙、上下文过载与大小姐初版模型", gate: "灰盒多解全通 + 双向了解度首次昼夜闭环" },
   { id: "M3", stage: "ACT 03 & ACT 04", goal: "日向宅邸声光锁、Kimi 施工暗道、十字路口人海优化、海螺 768p 全息与 Grok 热搜", gate: "4 片区流畅切换 + 拥挤场景手机稳帧" },
   { id: "M4", stage: "ACT 05 & 终章《鲸落》", goal: "天台全季证据对质、忘却馆三阶段 BOSS 战、三结局收束与全包体发布审计", gate: "全季 6–8 小时零阻断通关 + 资产权限 100% 合规" },
@@ -661,7 +654,7 @@ export const ADRS: AdrItem[] = [
     status: "ACCEPTED",
     title: "目标信物：艺术珍宝外壳 × AI 核心资源内核",
     context: "既要怪盗基德式宝石名画质感，又要紧扣 AI 世界观。",
-    decision: "手绘长卷（Data）、镀金母盘（Compute）、油画底稿（Weights）、印玺（License）、玻璃棱镜（Open Seed）。",
+    decision: "班级原声录音机（Data，新案待定）、镀金母盘（Compute）、油画底稿（Weights）、印玺（License）、玻璃棱镜（Open Seed）。",
     consequence: "每件宝物的重量与光学/声学特性直接影响撤离设计。",
   },
   {

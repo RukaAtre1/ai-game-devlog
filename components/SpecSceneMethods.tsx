@@ -26,7 +26,7 @@ export default function SpecSceneMethods({ onReview }: { onReview: (stage: strin
     <section id="scene-methods" className="spec-scene-methods" aria-labelledby="scene-methods-title">
       <div className="spec-scene-methods-heading">
         <h3 id="scene-methods-title">场景建模方法</h3>
-        <p>ACT 01 折光展馆 · 从雨廊到长卷展柜</p>
+        <p>历史示例 · 旧版折光展馆</p>
       </div>
 
       <div className="spec-scene-methods-grid">
@@ -40,8 +40,8 @@ export default function SpecSceneMethods({ onReview }: { onReview: (stage: strin
             loading="lazy"
           />
           <figcaption>
-            <strong>现有实机 · 可玩基线</strong>
-            <p>长卷可以取走并撤离。门洞与展柜的局部精修、同机位材质对照待制作。</p>
+            <strong>旧版实机 · 保留试玩</strong>
+            <p>此处仅展示旧版制作方法。新版先验证山城高差与追车节奏。</p>
           </figcaption>
         </figure>
 

@@ -5,7 +5,7 @@ import { SPEC_META } from "@/lib/spec";
 
 export const metadata: Metadata = {
   title: "剧情设定 SPEC",
-  description: "《大肥鱼异闻录 / SHIBUYA NIGHT》v3.0-SPEC：精简分步式设定评审与多 Agent 开发流程台。",
+  description: "《大肥鱼异闻录 / SHIBUYA NIGHT》汐见坂高中与山城双站，第一案《开往昨天的教室》的剧情、玩法与概念图。",
 };
 
 export default function SpecPage() {
@@ -16,7 +16,7 @@ export default function SpecPage() {
       </p>
       <h1 data-reveal="1">大肥鱼异闻录 · 设定与开发总览</h1>
       <p className="lead" data-reveal="2">
-        按「01 世界观 → 02 十人阵容 → 03 剧情循环 → 04 美术定调 → 05 技术与 Agent 分工 → 06 确认单」六步顺序整理，一处看完直接拍板。
+        <a href="#hillside" style={{color:"var(--cyan)"}}>新提案 · 开往昨天的教室 ↓</a>　从汐见坂高中的午间广播，追到绕山列车的第二站。
       </p>
 
       <div className="spec-rfc" data-reveal="3">
