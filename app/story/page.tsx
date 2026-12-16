@@ -20,7 +20,7 @@ function Outline() {
           <h1 id="season-title">半拍</h1>
           <p className="season-lead">{premise}</p>
         </div>
-        <div className="season-art" role="img" aria-label="夜色里，金井零仰望无数大肥鱼汇成的蓝鲸" />
+        <div className="season-art" role="img" aria-label="夜色里，鲸鲸仰望无数大肥鱼汇成的蓝鲸" />
       </header>
       <div className="season-loop">
         <a href="/spec#doubao"><img src={doubao.portrait} alt="豆包，穿米色毛衣、系红围巾的广播部搭档" /></a>
