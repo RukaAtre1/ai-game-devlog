@@ -87,3 +87,11 @@ body:has(.st) main.wrap{max-width:1180px}
 .st-kit textarea{display:block;width:100%;height:clamp(300px,48vh,540px);font-size:15px;line-height:1.8;padding:15px;background:#fffef9;border:1px solid var(--edge);margin:16px 0;resize:vertical}
 .st-context{margin:24px 0 0;border-top:1px solid var(--edge);padding-top:14px;color:#46635b;font-size:15px}
 @media(max-width:800px){.st-kit .st-columns{grid-template-columns:minmax(0,1fr)}.st-head nav{gap:12px;flex-wrap:wrap;font-size:14px}}
+.st-frame{position:relative}
+.st-frame>b{position:absolute;left:6px;top:6px;font:600 11px/1 var(--mono,monospace);padding:3px 6px;border-radius:3px;background:#c2410c;color:#fff;letter-spacing:.05em}
+.st-frame>small{position:absolute;left:8px;right:8px;bottom:8px;padding:6px 8px;background:rgba(10,14,30,.78);color:#f2efe6;font-size:13px;line-height:1.5;border-radius:4px}
+.st-redraw{filter:saturate(.55)}
+.st-todo{background:repeating-linear-gradient(135deg,#1b2340 0 14px,#202a4b 14px 28px)}
+.st-todo>b{background:#64748b}
+.st-arc{display:grid;gap:6px;margin:12px 0 18px;padding:0;list-style:none}
+.st-arc li b{display:inline-block;min-width:3.5em;margin-right:8px}

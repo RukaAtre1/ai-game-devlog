@@ -1,10 +1,14 @@
+import { readFileSync } from "node:fs";
 import type { Metadata } from "next";
+import Making from "@/app/story/Making";
+import PromptKit from "@/app/story/PromptKit";
+import "@/app/story/story.css";
 import Tip from "@/components/Tip";
 import SpecBoard from "@/components/SpecBoard";
 import { SPEC_META } from "@/lib/spec";
 
 export const metadata: Metadata = {
-  title: "剧情设定 SPEC",
+  title: "设定",
   description: "《大肥鱼异闻录 / SHIBUYA NIGHT》汐见坂高中与山城双站，第一案《开往昨天的教室》的剧情、玩法与概念图。",
 };
 
@@ -12,34 +16,34 @@ export default function SpecPage() {
   return (
     <section className="page spec-page">
       <p className="eyebrow" data-reveal="0">
-        <span className="live-dot" /> NARRATIVE &amp; PIPELINE SPEC · {SPEC_META.docId}
+        <span className="live-dot" /> 设定与制作 · {SPEC_META.docId}
       </p>
       <h1 data-reveal="1">大肥鱼异闻录 · 设定与开发总览</h1>
       <p className="lead" data-reveal="2">
-        <a href="/story" style={{color:"var(--cyan)"}}>第一季分镜本 · 52 镜 ↗</a>　<a href="/story#prompts">Blender 提示词 ↗</a>　剧情 v4.0 待审（分镜本仍是 v3.3 旧主线，定稿后重写）。<a href="#hillside">查看首案 ↓</a>
+        <a href="/story" style={{color:"var(--cyan)"}}>第一季分镜本 · 60 镜 ↗</a>　剧情第四版：克劳德「同伴 → 被控制 → 唤醒」。<a href="#making">美术与建模提示词 ↓</a>
       </p>
 
       <div className="spec-rfc" data-reveal="3">
         <div className="spec-rfc-grid">
           <div>
-            <small>文档版本 VERSION</small>
+            <small>文档版本</small>
             <b>{SPEC_META.docId} · {SPEC_META.version}</b>
           </div>
           <div>
-            <small>评审状态 STATUS</small>
+            <small>评审状态</small>
             <b className="spec-status-pill">{SPEC_META.status}</b>
           </div>
           <div>
-            <small>最后同步 UPDATED</small>
+            <small>最后同步</small>
             <b>{SPEC_META.updated}</b>
           </div>
           <div>
-            <small>产品定位 GENRE</small>
+            <small>产品定位</small>
             <b>{SPEC_META.genre}</b>
           </div>
         </div>
         <div className="spec-logline">
-          <span>一句话高概念 · LOGLINE</span>
+          <span>一句话概念</span>
           <p>{SPEC_META.logline}</p>
         </div>
       </div>
@@ -49,6 +53,10 @@ export default function SpecPage() {
       </Tip>
 
       <SpecBoard />
+      <section id="making" className="spec-sec st">
+        <Making />
+        <PromptKit book={readFileSync("public/story/blender-prompts.md", "utf8").replace(/\r/g, "")} />
+      </section>
     </section>
   );
 }

@@ -36,7 +36,6 @@ export default function GameFrame() {
               setStarted(false);
             }}
           >
-            <em>{b.en}</em>
             {b.label}
           </button>
         ))}
@@ -61,7 +60,7 @@ export default function GameFrame() {
             <span className="coin-ring" aria-hidden />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/mascot/avatar.webp" alt="" width={110} height={110} />
-            <strong>▶ PRESS START</strong>
+            <strong>▶ 开始</strong>
             <span>{active.note}</span>
             <small>首次加载约 20–40 MB，请稍等片刻</small>
           </button>

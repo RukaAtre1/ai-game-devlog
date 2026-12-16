@@ -31,9 +31,9 @@ export default function Splash() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/mascot/avatar.webp" alt="" className="splash-avatar" width={120} height={120} />
         <div className="splash-title">大肥鱼怪盗</div>
-        <div className="splash-sub">AI GAME DEV LOG</div>
+        <div className="splash-sub">用 AI 做游戏的公开记录</div>
         <div className="splash-bar"><span /></div>
-        <div className="splash-hint">NOW LOADING<span className="dots" /></div>
+        <div className="splash-hint">载入中<span className="dots" /></div>
       </div>
     </div>
   );

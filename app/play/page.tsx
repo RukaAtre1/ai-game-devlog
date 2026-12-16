@@ -22,7 +22,7 @@ export default function PlayPage() {
   return (
     <section className="page play">
       <p className="eyebrow" data-reveal>
-        <span className="live-dot" /> PLAYABLE BUILD · 开发中版本
+        <span className="live-dot" /> 开发中版本
       </p>
       <h1 data-reveal="1">试玩《大肥鱼异闻录》</h1>
       <p className="lead" data-reveal="2">
@@ -35,7 +35,7 @@ export default function PlayPage() {
 
       <div className="play-info">
         <div className="keys" data-reveal>
-          <h2 className="sub"><span className="h-en">CONTROLS</span>操作</h2>
+          <h2 className="sub">操作</h2>
           <dl>
             {keys.map(([k, v]) => (
               <div key={k}>

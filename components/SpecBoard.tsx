@@ -125,7 +125,7 @@ export default function SpecBoard() {
           <span className="chip">新案草稿</span>
         </div>
         <p className="spec-intro">怪盗暗潮站在楼顶，全城广播正在用她的声音宣布投降。装着原声的黄书包刚从脚下驶过，车里摆着昨天的教室。</p>
-        <p><a href="/story#cut-01">看开场追车 ↗</a>　<a href="/story#cut-29">看末班车战争 ↗</a>　旧稿仅供对照地形，建筑密度以新分镜为准。</p>
+        <p><a href="/story#cut-01">看开场追车 ↗</a>　<a href="/story#cut-33">看末班车战争 ↗</a>　旧稿仅供对照地形，建筑密度以新分镜为准。</p>
         <div className="hill-picker" aria-label="山城概念图">
           {HILLSIDE_BOARDS.map((item, i) => <button key={item.id} type="button" aria-pressed={view === i} onClick={() => setView(i)}>{item.tag}</button>)}
         </div>

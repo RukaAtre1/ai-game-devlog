@@ -1,27 +1,27 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { cuts, reels, numberOf as num } from "@/lib/story";
-import Making from "./Making";
 
-import PromptKit from "./PromptKit";
 
-const hashes=["","#season","#making","#prompts"];
-const pages = ["逐镜看", "整季脉络", "美术与制作", "建模提示词"];
+const hashes=["","#season"];
+const pages = ["逐镜看", "整季脉络"];
 type Note = { ok?: boolean; note?: string };
 type Notes = Record<number,Note>;
 const key="shibuya:story:v2";
 const ending=cuts.length-4, last=cuts.length-1;
 const actionFrames:Record<string,number>={"0:2":0,"3:3":1,"4:1":2,"5:2":3};
-function Frame({index}:{index:number}){
-  const {group,cell,name}=cuts[index];
-  const sheet=reels[group].sheet;
-  const patch=actionFrames[sheet+":"+cell];
-  const tile=patch??cell;
-  return <span role="img" aria-label={name} className="st-frame"
-    style={{backgroundImage:"url(/story/reel-"+(patch===undefined?sheet:12)+".webp)",backgroundPosition:(tile%2)*100+"% "+Math.floor(tile/2)*100+"%"}}/>;
+function Frame({index,big}:{index:number,big?:boolean}){
+  const {cell,name,redraw}=cuts[index];
+  let {sheet,tile}=cuts[index];
+  const patch=tile===cell?actionFrames[sheet+":"+cell]:undefined;
+  if(patch!==undefined){sheet=12;tile=patch}
+  if(sheet<0)return <span role="img" aria-label={name} className="st-frame st-todo"><b>待画</b>{big&&<small>{redraw}</small>}</span>;
+  return <span role="img" aria-label={name} className={"st-frame"+(redraw?" st-redraw":"")}
+    style={{backgroundImage:"url(/story/reel-"+sheet+".webp)",backgroundPosition:(tile%2)*100+"% "+Math.floor(tile/2)*100+"%"}}>
+    {redraw&&<b>待重画</b>}{redraw&&big&&<small>{redraw}</small>}</span>;
 }
 
-export default function Board({book}:{book:string}){
+export default function Board(){
   const [tab,setTab]=useState(0);
   const [idx,setIdx]=useState(0);
   const [play,setPlay]=useState(false);
@@ -52,7 +52,7 @@ export default function Board({book}:{book:string}){
       if(!e?.ok&&!e?.note?.trim())return [];
       return [num(i)+" "+c.name+"  "+(e.ok?"通过":"待修改")+"  "+(e.note||"")];
     });
-    return ["大肥鱼异闻录 · 第一季分镜 v2",nApproved+" / "+cuts.length+" 镜通过。仅供评审，未授权建模。",...lines].join("\n");
+    return ["大肥鱼异闻录 · 第一季分镜 v4",nApproved+" / "+cuts.length+" 镜通过。仅供评审，未授权建模。",...lines].join("\n");
   }
   function download(){
     const a=document.createElement("a");
@@ -84,10 +84,10 @@ export default function Board({book}:{book:string}){
   }
   return <article className="st">
     <header className="st-head">
-      <div><small>SHIBUYA NIGHT　 /　 VOL. 01　·　V2</small><h1>第一季分镜本</h1></div>
+      <div><small>第一季　·　第四版</small><h1>第一季分镜本</h1></div>
       <nav aria-label="分镜本视图">{pages.map((label,i)=>
         <button key={label} aria-pressed={tab===i} onClick={()=>{
-          setTab(i);setPlay(false);history.replaceState(null,"",["#cut-"+num(idx),"#season","#making","#prompts"][i])
+          setTab(i);setPlay(false);history.replaceState(null,"",["#cut-"+num(idx),"#season"][i])
         }}>{label}</button>)}</nav>
     </header>
     {tab===0&&<>
@@ -100,7 +100,7 @@ export default function Board({book}:{book:string}){
       <div className="st-spread">
         <div>
           <button className="st-focus" aria-label="放大当前分镜" onClick={()=>{setPlay(false);zoom.current?.showModal()}}>
-            <Frame index={idx}/><span aria-hidden>⤢</span>
+            <Frame index={idx} big/><span aria-hidden>⤢</span>
           </button>
           <div className="st-rail" aria-label="本场分镜">{reel.shots.map((s,i)=>{
             const n=cut.group*4+i;
@@ -114,7 +114,7 @@ export default function Board({book}:{book:string}){
           </div>
         </div>
         <section className="st-text" aria-live="polite">
-          <small>CUT {num(idx)} / {cuts.length}　·　{cut.seconds} 秒</small>
+          <small>第 {num(idx)} 镜 / 共 {cuts.length} 镜　·　{cut.seconds} 秒</small>
           <h2>{cut.name}</h2><p className="st-camera">{cut.camera}</p>
           <p>{cut.action}</p>
           <blockquote>{cut.sound}</blockquote>
@@ -125,7 +125,7 @@ export default function Board({book}:{book:string}){
       <div className="st-context"><p><b>{reel.name}　</b>{reel.premise}</p>
         {cut.cell===3&&<p>{reel.payoff}</p>}</div>
       <div className="st-settings"><span>静帧预演 · 图像与声音脚本，时长不含自由操作</span>
-        <label>连播结局 <select value={branch} onChange={e=>setBranch(+e.target.value)}>{["同伴","宿敌","揭穿"].map((b,i)=><option value={ending+i} key={b}>{b}</option>)}</select></label>
+        <label>连播结局 <select value={branch} onChange={e=>setBranch(+e.target.value)}>{["我在","重新认识","最后的半拍"].map((b,i)=><option value={ending+i} key={b}>{b}</option>)}</select></label>
         <button onClick={()=>{jump(0);setPlay(true)}}>从序幕开始 ▶</button>
       </div>
       <section className="st-review">
@@ -137,13 +137,19 @@ export default function Board({book}:{book:string}){
         {legacy&&<a href={"data:application/json;charset=utf-8,"+encodeURIComponent(legacy)} download="分镜旧版批注-v1.json">导出旧版批注</a>}
         <button onClick={download}>导出文本 ↓</button><small role="status">{message||saved}</small></div>
       </section>
-      <dialog ref={zoom} onClick={()=>zoom.current?.close()} aria-label="分镜大图"><Frame index={idx}/><button>关闭 ×</button></dialog>
+      <dialog ref={zoom} onClick={()=>zoom.current?.close()} aria-label="分镜大图"><Frame index={idx} big/><button>关闭 ×</button></dialog>
     </>}
     {tab===1&&<section className="st-season">
       <h2>谁替暗潮投了降？</h2>
-      <p>黑盒信托要接管全城广播。你的声音已经在每一座车站宣布投降，而你还站在楼顶。跳上末班车，把那段声音偷回来。</p>
-      <p>鲸井澪（DeepSeek）要让各站能自己改错。克劳德（Claude）坚持所有版本都得有人签字负责。她们各赢了一仗，也都留下了不愿公开的记录。</p>
-      <p><small>剧情草案 V2　 /　 十三场 · 五十二镜 · 三个结局　 /　 点击任一画面进入分镜</small></p>
+      <p>黑碑集团用怪盗暗潮的声音向全城宣布投降。鲸井澪（DeepSeek）跳上末班车去偷回自己的声音，耳机里替她倒数的，是怪盗团的秘密军师「月光」：学生会的大小姐克劳德（Claude）。</p>
+      <p>八月，黑碑理事长御堂静取走了克劳德的「原初之心」，用黑皮法典把她变成了最了解暗潮的敌人。法典只能控制写下来的东西，控制不了休止拍。圣诞夜，怪盗团要偷回来的不只是那颗心，还有她本人。</p>
+      <ol className="st-arc">
+        <li><b>同伴</b>六月 — 七月　在人前拦住暗潮，在人后给她留路</li>
+        <li><b>坠落</b>八月　为掩护团队断后，被当场「召回」</li>
+        <li><b>反派</b>九月 — 十一月　每条捷径都被她提前封死，可每到休止拍，她都会慢半拍</li>
+        <li><b>唤醒</b>圣诞夜　不是打倒她，而是叫醒她</li>
+      </ol>
+      <p><small>剧情第四版　 /　 {reels.length} 场 · {cuts.length} 镜 · 三个结局　 /　 标「待画」「待重画」的格子图还没画好，先用占位　 /　 点任一画面进入分镜</small></p>
       {reels.map((r,i)=><section key={r.code}>
         <small>{r.code}　{r.when}　 /　 {r.location}</small><h3>{r.name}</h3>
         <p>{r.premise}</p>
@@ -152,7 +158,5 @@ export default function Board({book}:{book:string}){
         <p className="st-coda">{r.payoff}</p>
       </section>)}
     </section>}
-    {tab===2&&<Making/>}
-    {tab===3&&<PromptKit book={book}/>}
   </article>
 }

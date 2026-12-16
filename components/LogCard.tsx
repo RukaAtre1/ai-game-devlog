@@ -8,9 +8,8 @@ export default function LogCard({ log, index = 0 }: { log: LogMeta; index?: numb
     <Link href={`/logs/${log.slug}`} className="quest" data-reveal={index} data-tilt>
       <span className="quest-shine" aria-hidden />
       <div className="quest-meta">
-        <span className="quest-type">QUEST LOG</span>
         <time dateTime={log.date}>{log.date}</time>
-        {ch && <span className="chip">STAGE {ch.no} · {ch.title}</span>}
+        {ch && <span className="chip">{ch.no} · {ch.title}</span>}
       </div>
       <h3>{log.title}</h3>
       {log.summary && <p>{log.summary}</p>}

@@ -25,24 +25,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/mascot/avatar.webp" alt="" width={34} height={34} className="brand-avatar" />
               <span className="brand-text">
-                大肥鱼怪盗<small>AI GAME DEV LOG</small>
+                大肥鱼异闻录<small>用 AI 做游戏的公开记录</small>
               </span>
             </Link>
             <nav className="nav" aria-label="主导航">
-              <Link href="/story"><span>分镜</span><em>STORY</em></Link>
-              <Link href="/play" className="nav-play"><span>试玩</span><em>PLAY</em></Link>
-              <Link href="/logs"><span>日志</span><em>LOG</em></Link>
-              <Link href="/chapters"><span>关卡</span><em>STAGE</em></Link>
-              <Link href="/spec"><span>设定</span><em>SPEC</em></Link>
-              <Link href="/mascot"><span>看板娘</span><em>CAST</em></Link>
+              <Link href="/story"><span>故事</span></Link>
+              <Link href="/play" className="nav-play"><span>试玩</span></Link>
+              <Link href="/spec"><span>设定</span></Link>
+              <Link href="/logs"><span>日志</span></Link>
             </nav>
           </div>
         </header>
         <main className="wrap">{children}</main>
         <footer className="site-footer">
           <div className="wrap footer-inner">
-            <span>Learning in public · 一边做，一边记录</span>
-            <span className="press">PRESS START TO CONTINUE<span className="blink">_</span></span>
+            <span>一边做，一边记录</span>
+            <span>看板娘「大肥鱼」立绘由站长提供，原作者如需署名或调整请联系站长。</span>
           </div>
         </footer>
       </body>
