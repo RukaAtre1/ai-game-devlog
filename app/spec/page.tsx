@@ -25,7 +25,7 @@ export default function SpecPage() {
         <h1>设定集</h1>
         <p className="sp-lead">先看人物与世界规则，或去 <a href="/story#outline">故事页</a> 对照每一章的剧情和玩法。</p>
         <nav className="sp-nav" aria-label="设定目录">
-          <a href="#cast">人物</a><a href="#world">世界观</a><a href="#outline">剧情大纲</a><a href="#making">制作资料</a>
+          <a href="#cast">人物</a><a href="#world">世界观</a><a href="#outline">剧情大纲</a><a href="#making">制作资料</a><a href="/spec/models">3D 模型</a>
         </nav>
       </header>
 
