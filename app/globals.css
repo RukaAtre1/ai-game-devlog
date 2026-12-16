@@ -6,7 +6,7 @@
   --line: rgba(140, 170, 255, 0.18);
   --line-strong: rgba(140, 190, 255, 0.45);
   --text: #eaf0ff;
-  --muted: #93a0cc;
+  --muted: #aab6e0;
   --cyan: #5cc8ff;
   --blue: #4f7dff;
   --gold: #f2c46b;
@@ -91,7 +91,7 @@ main.wrap { min-height: 70vh; }
 .lead { color: var(--muted); font-size: 17px; max-width: 620px; }
 .muted { color: var(--muted); }
 .small { font-size: 13px; }
-.h-en { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .3em; color: var(--cyan); font-weight: 500; margin-bottom: 4px; }
+.h-en { display: none; font-family: var(--mono); font-size: 11px; letter-spacing: .3em; color: var(--cyan); font-weight: 500; margin-bottom: 4px; }
 
 .btn { position: relative; display: inline-flex; flex-direction: column; align-items: flex-start; padding: 12px 26px 10px 22px; text-decoration: none; border: 1px solid var(--line-strong); background: rgba(16, 26, 66, .6); clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px)); transition: transform .25s var(--ease), background .25s, box-shadow .25s; overflow: hidden; line-height: 1.25; }
 .btn span { font-family: var(--mono); font-weight: 700; letter-spacing: .14em; font-size: 15px; }

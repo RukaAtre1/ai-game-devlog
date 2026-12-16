@@ -42,7 +42,7 @@ export default async function LogPage({ params }: Props) {
       </div>
       <div className="post-end">
         <Avatar size={56} mood="happy" />
-        <p><b>QUEST CLEAR!</b> 读完啦，下一篇见～ <Link href="/logs">看看其他日志 →</Link></p>
+        <p>读完啦，下一篇见～ <Link href="/logs">看看其他日志 →</Link></p>
       </div>
     </article>
   );

@@ -1,13 +1,64 @@
-import { readFileSync } from "node:fs";
 import type { Metadata } from "next";
-import Board from "./Board";
-import "./story.css";
+import { readNovel, type Side } from "@/lib/novel";
+import "./novel.css";
 
 export const metadata: Metadata = {
-  title: "第一季分镜本",
-  description: "全城都听见你投降了。你却刚刚登上末班车。逐镜查看《大肥鱼异闻录》的故事、画面、声音和操作。",
+  title: "故事",
+  description: "全城都听见你投降了，你却刚刚登上末班车。《大肥鱼异闻录》第一季，从头读到尾。",
 };
 
+function SideItem({ s }: { s: Side }) {
+  if (s.kind === "play") {
+    return (
+      <div className="nv-note">
+        <span className="nv-tag">玩法</span>
+        <b>{s.who}{s.skill && s.skill !== "无" ? ` · ${s.skill}` : ""}</b>
+        <p>{s.how}</p>
+      </div>
+    );
+  }
+  return (
+    <figure className="nv-fig">
+      {s.sheet === null
+        ? <div className="nv-pic nv-todo"><span>待画</span></div>
+        : <div className="nv-pic" role="img" aria-label={s.caption}
+            style={{ backgroundImage: `url(/story/reel-${s.sheet}.webp)`, backgroundPosition: `${(s.tile % 2) * 100}% ${Math.floor(s.tile / 2) * 100}%` }} />}
+      <figcaption>{s.caption}</figcaption>
+    </figure>
+  );
+}
+
 export default function Story() {
-  return <Board book={readFileSync("public/story/blender-prompts.md","utf8").replace(/\r/g,"")} />;
+  const chapters = readNovel();
+  const words = chapters.reduce((n, c) => n + c.blocks.reduce((m, b) => m + b.text.length, 0), 0);
+  return (
+    <article className="nv">
+      <header className="nv-head">
+        <p className="nv-kicker">第一季 · 审阅稿 · 约 {Math.round(words / 1000)} 千字</p>
+        <h1>半拍</h1>
+        <p className="nv-sub">大肥鱼异闻录　第一季</p>
+        <nav className="nv-toc" aria-label="目录">
+          {chapters.map((c) => <a key={c.id} href={`#${c.id}`}>{c.title}</a>)}
+        </nav>
+        <p className="nv-legend">正文是剧情本身。右侧的插图只是示意，之后会按剧情重画；蓝框 <span className="nv-tag">玩法</span> 标的是这一段在游戏里怎么玩。</p>
+      </header>
+
+      {chapters.map((c) => (
+        <section key={c.id} id={c.id} className="nv-ch">
+          <p className="nv-when">{c.when}</p>
+          <h2>{c.title}</h2>
+          {c.blocks.map((b, i) => (
+            <div key={i} className="nv-row">
+              {b.side.length > 0 && <aside className="nv-side">{b.side.map((s, j) => <SideItem key={j} s={s} />)}</aside>}
+              <p>{b.text}</p>
+            </div>
+          ))}
+        </section>
+      ))}
+      <footer className="nv-end">
+        <p>（第一季　完）</p>
+        <p>人物、技能和世界观见 <a href="/spec">设定</a>。</p>
+      </footer>
+    </article>
+  );
 }

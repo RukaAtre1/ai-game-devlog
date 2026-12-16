@@ -1,66 +1,58 @@
-body:has(.st){background:#f7f6f0;color:#203938;color-scheme:light}
-body:has(.st) :is(.ocean,.splash,.hud:after){display:none}
-body:has(.st) .hud{background:#f7f6f0ed;border-color:#d7dcd4;--cyan:#297267;--muted:#617873;--gold:#986124}
-body:has(.st) .brand-avatar{box-shadow:none}
-body:has(.st) .nav-play span{text-shadow:none}
-body:has(.st) .site-footer{color:#617873;--muted:#617873;--cyan:#297267}
-body:has(.st) .nav a[href="/story"]{background:#dfeae4}
-body:has(.st) main.wrap{max-width:1180px}
-.st{--ink:#203938;--twig:#226b62;--pale:#dce7df;--edge:#c9d3ca;padding:34px 0 64px;font-size:16px;color:var(--ink)}
+.st{--ink:var(--text);--twig:var(--cyan);--pale:rgba(92,200,255,.12);--edge:var(--line);padding:34px 0 64px;font-size:16px;color:var(--ink)}
 .st :is(h1,h2,h3,p,blockquote){margin:0;line-height:1.75;letter-spacing:normal;font-family:inherit;color:inherit}
 .st :is(h1,h2){font-family:"Songti SC","Noto Serif CJK SC",SimSun,serif;font-weight:700;line-height:1.28;letter-spacing:.01em}
 .st h1{font-size:clamp(28px,3vw,40px);margin-top:4px}
 .st h2{font-size:clamp(26px,2.6vw,34px);margin:10px 0}
 .st h3{font-size:17px}
-.st small,.st-settings{font:500 13px/1.65 Consolas,"Microsoft YaHei",sans-serif;color:#506a63;letter-spacing:.03em}
+.st small,.st-settings{font:500 13px/1.65 Consolas,"Microsoft YaHei",sans-serif;color:#b4c0e6;letter-spacing:.03em}
 .st a{color:var(--twig);text-underline-offset:4px}
 .st button,.st select,.st textarea{color:inherit;font:inherit;background:none;border:0;padding:0;border-radius:0}
 .st button,.st select{cursor:pointer}
 .st button:disabled{opacity:.4;cursor:default}
-.st button:focus-visible,.st select:focus-visible,.st textarea:focus-visible{outline:2px solid #c37426;outline-offset:3px}
+.st button:focus-visible,.st select:focus-visible,.st textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .st-head,.st-line,.st-controls,.st-settings,.st-review>div,.st-head nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .st-head{border-bottom:1px solid var(--edge);padding-bottom:22px;align-items:end}
 .st-head nav{gap:26px;font-size:15px}
 .st-head button{padding:6px 0;border-bottom:2px solid transparent}
-.st-head [aria-pressed=true],.st-head button:hover{border-color:var(--twig);color:var(--twig);font-weight:bold}
+.st-head [aria-pressed=true],.st-head button:hover{border-color:var(--cyan);color:var(--cyan);font-weight:bold}
 .st-line{padding:20px 0;gap:3px 18px}
 .st select{font-weight:600;padding-right:5px;max-width:100%}
 .st-line select{font-size:18px}
 .st-spread{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(270px,1fr);gap:clamp(25px,4vw,58px)}
 .st-focus{display:block;width:100%;position:relative;cursor:zoom-in!important}
-.st-focus span:last-child,.st dialog button,.st-rail small{position:absolute;bottom:9px;right:9px;padding:1px 8px;color:white;background:#102820a8;font-size:19px}
-.st-frame{display:block;aspect-ratio:16/9;background-size:201% 201%;background-color:#d3dfda;background-repeat:no-repeat}
+.st-focus span:last-child,.st dialog button,.st-rail small{position:absolute;bottom:9px;right:9px;padding:1px 8px;color:white;background:#060a1cc0;font-size:19px}
+.st-frame{display:block;aspect-ratio:16/9;background-size:201% 201%;background-color:#101a42;background-repeat:no-repeat}
 .st-rail{display:grid;gap:11px;grid-template-columns:repeat(4,1fr);margin:15px 0 18px}
 .st-rail button{position:relative;text-align:left}
 .st-rail button:hover .st-frame,.st-rail button[aria-pressed=true] .st-frame{outline:2px solid var(--twig);outline-offset:3px}
 .st-rail small{font-size:12px;bottom:3px;right:3px;padding:0 5px}
 .st-controls,.st-review>div{font-size:14px}
-.st .st-play,.st .st-mark{color:white;background:var(--twig);padding:9px 23px;border-radius:4px}
-.st .st-play:hover,.st .st-mark:hover{background:#104d47}
+.st .st-play,.st .st-mark{color:#04122a;font-weight:700;background:var(--cyan);padding:9px 23px;border-radius:4px}
+.st .st-play:hover,.st .st-mark:hover{background:#8fdcff}
 .st-text{padding:5px 0}
 .st-text small{color:var(--twig);font-weight:700;letter-spacing:.1em}
-.st-text .st-camera{font-size:14px;color:#5f7167;margin:0 0 19px}
-.st-text blockquote{margin:20px 0;border-left:3px solid #dba74d;padding:7px 0 7px 16px;font-family:serif;font-size:18px}
+.st-text .st-camera{font-size:14px;color:#b4c0e6;margin:0 0 19px}
+.st-text blockquote{margin:20px 0;border-left:3px solid var(--gold);padding:7px 0 7px 16px;font-family:serif;font-size:18px}
 .st-text h3{color:var(--twig);font-size:14px;margin-bottom:6px}
 .st .st-next{margin-top:24px;color:var(--twig);border-bottom:1px solid var(--edge);font-size:14px}
 .st-settings{margin:24px 0;padding:15px 0;border-block:1px solid var(--edge)}
 .st-settings span{margin-right:auto}
-.st-review textarea{width:100%;background:#fffef9;margin:12px 0;padding:12px 16px;border:1px solid var(--edge);min-height:80px;resize:vertical}
+.st-review textarea{width:100%;background:var(--panel-solid);margin:12px 0;padding:12px 16px;border:1px solid var(--edge);min-height:80px;resize:vertical}
 .st-review>div{justify-content:flex-start;gap:8px 24px}
 .st-review small{margin-left:auto}
 .st dialog{position:fixed;width:min(96vw,155vh);padding:0;border:0;background:transparent}
-.st dialog::backdrop{background:#07100eef}
+.st dialog::backdrop{background:#03061aee}
 .st-season,.st-making{padding:25px 0;max-width:960px;margin:auto}
 .st-season section{margin-top:32px;border-top:1px solid var(--edge);padding-top:24px;break-inside:avoid}
 .st-season h3{font-size:24px;margin:4px 0}
 .st-season .st-rail button{align-self:start;font-size:14px;line-height:1.6}
 .st-season .st-frame{margin-bottom:6px}
-.st-season .st-coda{font-size:15px;color:#46635b}
+.st-season .st-coda{font-size:15px;color:#c4cdee}
 .st-making img{display:block;width:100%;margin:24px 0}
 .st-making p{max-width:50em;margin-bottom:14px}
 .st-making ol{padding-left:22px}
 .st-columns,.st-model{display:grid;grid-template-columns:1fr 1fr;gap:32px}
-.st-model{grid-template-columns:1fr 1.55fr;background:#e4ece3;align-items:center;padding:10px 28px 10px 0;margin:20px 0 32px}
+.st-model{grid-template-columns:1fr 1.55fr;background:var(--panel-solid);border:1px solid var(--line);border-radius:12px;align-items:center;padding:10px 28px 10px 0;margin:20px 0 32px}
 .st-model p{margin:12px 0}
 @media(max-width:800px){
 .st{padding:16px 0 50px}
@@ -84,6 +76,19 @@ body:has(.st) main.wrap{max-width:1180px}
 .st-kit .st-columns{margin-top:25px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .st-kit img{display:block;width:100%;margin:16px 0}
 .st-kit label{display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:var(--twig)}
-.st-kit textarea{display:block;width:100%;height:clamp(300px,48vh,540px);font-size:15px;line-height:1.8;padding:15px;background:#fffef9;border:1px solid var(--edge);margin:16px 0;resize:vertical}
-.st-context{margin:24px 0 0;border-top:1px solid var(--edge);padding-top:14px;color:#46635b;font-size:15px}
+.st-kit textarea{display:block;width:100%;height:clamp(300px,48vh,540px);font-size:15px;line-height:1.8;padding:15px;background:var(--panel-solid);border:1px solid var(--edge);margin:16px 0;resize:vertical}
+.st-context{margin:24px 0 0;border-top:1px solid var(--edge);padding-top:14px;color:#c4cdee;font-size:15px}
 @media(max-width:800px){.st-kit .st-columns{grid-template-columns:minmax(0,1fr)}.st-head nav{gap:12px;flex-wrap:wrap;font-size:14px}}
+.st-frame{position:relative}
+.st-frame>b{position:absolute;left:6px;top:6px;font:600 11px/1 var(--mono,monospace);padding:3px 6px;border-radius:3px;background:#c2410c;color:#fff;letter-spacing:.05em}
+.st-frame>small{position:absolute;left:8px;right:8px;bottom:8px;padding:6px 8px;background:rgba(10,14,30,.78);color:#f2efe6;font-size:13px;line-height:1.5;border-radius:4px}
+.st-redraw{filter:saturate(.55)}
+.st-todo{background:repeating-linear-gradient(135deg,#1b2340 0 14px,#202a4b 14px 28px)}
+.st-todo>b{background:#64748b}
+.st-arc{display:grid;gap:6px;margin:12px 0 18px;padding:0;list-style:none}
+.st-arc li b{display:inline-block;min-width:3.5em;margin-right:8px}
+
+.st option{background:var(--panel-solid);color:var(--text)}
+.st-text p,.st-season p,.st-making p{color:#dbe3ff}
+#making.st{padding-top:40px}
+body:has(.st-head) main.wrap{max-width:1180px}
