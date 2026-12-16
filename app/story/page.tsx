@@ -20,19 +20,19 @@ function Outline() {
           <h1 id="season-title">半拍</h1>
           <p className="season-lead">{premise}</p>
         </div>
-        <div className="season-art" role="img" aria-label="夜色里，金井零仰望无数小纸鱼汇成的蓝鲸" />
+        <div className="season-art" role="img" aria-label="夜色里，金井零仰望无数大肥鱼汇成的蓝鲸" />
       </header>
       <div className="season-loop">
         <a href="/spec#doubao"><img src={doubao.portrait} alt="豆包，穿米色毛衣、系红围巾的广播部搭档" /></a>
         <div>
           <h2>一章怎么玩？</h2>
-          <p><b>白天</b>跟豆包听录音、问同学，找出今晚该偷的东西。<b>黄昏</b>在工坊折道具、选路线。<b>夜里</b>换上面具，潜入、滑翔、传火。第二天回到同一条街，看看谁搭上了你救回来的车。</p>
+          <p><b>白天</b>在回潮街跑腿、上学、躲同桌侦探，从闲话里找出今晚的目标。<b>黄昏</b>在大屏上发预告状，回工坊挑套件、定路线。<b>夜里</b>闯进对手的宫殿，用每个人的技能配合偷到手。脑子里的月光会一路吐槽和报答案，画面角落的「融合度」每章都在涨。</p>
         </div>
       </div>
       <div className="season-index">
         <h2>章节大纲与玩法</h2>
         <span>{acts.length} 幕 · {episodes.length} 章 · 含结局</span>
-        <a href="#manuscript">旧版正文 ↓</a>
+        <a href="#manuscript">读全文 ↓</a>
       </div>
       <nav className="season-nav" aria-label="按幕跳转">
         {acts.map((a, i) => <a key={a.name} href={`#act-${i+1}`}>
@@ -92,11 +92,10 @@ export default function Story() {
   return (
     <article className="nv">
       <Outline />
-      <details id="manuscript" className="nv-archive">
-        <summary>旧版小说《半拍》　·　约 {Math.round(words / 1000)} 千字</summary>
+      <section id="manuscript" className="nv-archive">
+        <h2 className="nv-full">全文　·　约 {Math.round(words / 1000)} 千字</h2>
         <header className="nv-head">
-          <p className="nv-legend">以下保留上一版的角色名、设定和插图，方便对照。新剧情与玩法见<a href="#outline">第一季总览</a>。</p>
-          <nav className="nv-toc" aria-label="目录">
+                    <nav className="nv-toc" aria-label="目录">
             {chapters.map((c) => <a key={c.id} href={`#${c.id}`}>{c.title}</a>)}
           </nav>
           <p className="nv-legend">正文是剧情本身。右侧的插图只是示意，之后会按剧情重画；蓝框 <span className="nv-tag">玩法</span> 标的是这一段在游戏里怎么玩。</p>
@@ -118,7 +117,7 @@ export default function Story() {
           <p>（第一季　完）</p>
           <p>人物、技能和世界观见 <a href="/spec">设定</a>。</p>
         </footer>
-      </details>
+      </section>
     </article>
   );
 }
