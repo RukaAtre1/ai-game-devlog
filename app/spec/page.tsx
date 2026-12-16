@@ -16,7 +16,7 @@ export default function SpecPage() {
       </p>
       <h1 data-reveal="1">大肥鱼异闻录 · 设定与开发总览</h1>
       <p className="lead" data-reveal="2">
-        <a href="/story" style={{color:"var(--cyan)"}}>第一季分镜本 · 52 镜 ↗</a>　<a href="/story#prompts">Blender 提示词 ↗</a>　剧情待审。<a href="#hillside">查看首案 ↓</a>
+        <a href="/story" style={{color:"var(--cyan)"}}>第一季分镜本 · 52 镜 ↗</a>　<a href="/story#prompts">Blender 提示词 ↗</a>　剧情 v4.0 待审（分镜本仍是 v3.3 旧主线，定稿后重写）。<a href="#hillside">查看首案 ↓</a>
       </p>
 
       <div className="spec-rfc" data-reveal="3">

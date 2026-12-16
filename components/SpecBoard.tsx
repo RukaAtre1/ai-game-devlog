@@ -7,6 +7,7 @@ import {
   ADRS,
   AGENT_ROLES,
   CHARACTERS,
+  CLAUDE_ARC,
   COLD_OPEN_SHOTS,
   CONCEPT_BOARDS,
   DAY_NIGHT_LOOP,
@@ -17,8 +18,10 @@ import {
   NON_GOALS_SPEC,
   PIPELINE_PHASES,
   SEASON_BEATS,
+  SPEC_META,
   STAGE_SCENES,
   TECH_CARDS,
+  VILLAIN,
   type CharacterDossier,
   type ConceptBoard,
 } from "@/lib/spec";
@@ -46,7 +49,7 @@ export default function SpecBoard() {
   const [zoomArt, setZoomArt] = useState<ConceptBoard | null>(null);
 
   const [storyChoice, setStoryChoice] = useState(
-    "采用 v3.3 融合设定（10人AI阵容 + 鲸鱼座集中筹备 + 汐见坂高中与山城双站首案）",
+    `采用 ${SPEC_META.version} 设定（克劳德「同伴 → 被控制 → 唤醒」主线 + 黑碑集团 + 三结局）`,
   );
   const [artChoice, setArtChoice] = useState(
     "采用校园四格风格，回潮街保留球场、双站与红梯，减少招牌",
@@ -82,7 +85,7 @@ export default function SpecBoard() {
       !artChoice.startsWith("采用") ||
       milestoneChoice === HOLD_MILESTONE;
     const lines = [
-      "《大肥鱼异闻录 / SHIBUYA NIGHT》v3.3-SPEC 确认单",
+      `《大肥鱼异闻录 / SHIBUYA NIGHT》${SPEC_META.version} 确认单`,
       `1. 设定与整季剧情：${storyChoice}`,
       `2. 美术基调与山城方案：${artChoice}`,
       `3. 下一步开发授权：${milestoneChoice}`,
@@ -209,7 +212,7 @@ export default function SpecBoard() {
             className={`spec-pill ${showAdrs ? "on" : ""}`}
             onClick={() => setShowAdrs((v) => !v)}
           >
-            {showAdrs ? "收起 10 条架构决策备忘 (ADR)" : "展开工程与设定决策备忘 (ADR-001..010)"}
+            {showAdrs ? `收起 ${ADRS.length} 条架构决策备忘 (ADR)` : `展开工程与设定决策备忘 (${ADRS[0].id}..${ADRS[ADRS.length - 1].id.replace("ADR-", "")})`}
           </button>
         </div>
 
@@ -356,7 +359,27 @@ export default function SpecBoard() {
         </div>
 
         <div className="spec-callout">
-          <b>双方都在学习</b>　听琴让鲸井读懂休止拍。每次夜里走过的捷径，也会让克劳德更早赶到下一个出口。
+          <b>双方都在学习</b>　听琴让鲸井读懂休止拍，那是终章唤醒她的钥匙。ACT 03 之后，你在夜里走过的每条捷径，被控制的克劳德都会更早封死。
+        </div>
+
+        <h3 className="spec-sub">幕后黑手与克劳德弧线（v4.0）</h3>
+        <div className="spec-split">
+          <div className="spec-box spec-box-no">
+            <div className="spec-box-tag">{VILLAIN.corp}</div>
+            <ul>
+              <li>{VILLAIN.corpLine}</li>
+              <li><b>{VILLAIN.boss}</b>：{VILLAIN.bossLine}</li>
+              <li><b>{VILLAIN.device}</b>：{VILLAIN.deviceLine}</li>
+            </ul>
+          </div>
+          <div className="spec-box spec-box-go">
+            <div className="spec-box-tag">克劳德 · 同伴 → 反派 → 唤醒</div>
+            <ul>
+              {CLAUDE_ARC.map((a) => (
+                <li key={a.phase}><b>{a.phase} · {a.when}</b>　{a.line}</li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         <h3 className="spec-sub">整季时间线：冷开场 → ACT 01–05 → 终章《鲸落》</h3>
@@ -627,11 +650,11 @@ export default function SpecBoard() {
                   checked={storyChoice.startsWith("采用")}
                   onChange={() =>
                     setStoryChoice(
-                      "采用 v3.3 融合设定（10人AI阵容 + 鲸鱼座集中筹备 + 汐见坂高中与山城双站首案）",
+                      `采用 ${SPEC_META.version} 设定（克劳德「同伴 → 被控制 → 唤醒」主线 + 黑碑集团 + 三结局）`,
                     )
                   }
                 />
-                <span>采用 v3.3 融合设定与整季主线</span>
+                <span>采用 {SPEC_META.version} 新主线（克劳德弧线 + 黑碑集团 + 三结局）</span>
               </label>
               <label>
                 <input
