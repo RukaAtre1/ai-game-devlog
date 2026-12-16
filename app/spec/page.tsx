@@ -4,7 +4,8 @@ import Making from "@/app/story/Making";
 import PromptKit from "@/app/story/PromptKit";
 import SpecSceneMethods from "@/components/SpecSceneMethods";
 import { CHARACTERS, VILLAIN, ADRS, CONCEPT_BOARDS, STAGE_SCENES } from "@/lib/spec";
-import { KITS, WORLD, EPISODES, VILLAIN_ARC } from "@/lib/canon";
+import { KITS, WORLD, VILLAIN_ARC } from "@/lib/canon";
+import { readNovel } from "@/lib/novel";
 import "@/app/story/story.css";
 import "./spec.css";
 
@@ -20,7 +21,7 @@ export default function SpecPage() {
   return (
     <article className="sp">
       <header className="sp-head">
-        <p className="sp-kicker">设定 · 剧情第五版 · 2026-12-16</p>
+        <p className="sp-kicker">设定 · 第一季《半拍》 · 2026-12-16</p>
         <h1>设定集</h1>
         <p className="sp-lead">这里是剧情和制作的正本，改动都先落在这里，再到 <a href="/story">故事</a> 页通读审阅。</p>
         <nav className="sp-nav" aria-label="设定目录">
@@ -75,10 +76,10 @@ export default function SpecPage() {
 
       <section id="outline" className="sp-sec">
         <h2>剧情大纲</h2>
-        <p>完整正文在 <a href="/story">故事</a> 页。这里只列每集的位置和钩子。</p>
+        <p>完整正文在 <a href="/story">故事</a> 页。这里每章一句话，方便对照。</p>
         <ol className="sp-eps">
-          {EPISODES.map((e) => (
-            <li key={e.no}><a href={`/story#ep-${e.no}`}><span>{e.no === "尾声" ? "尾声" : `第 ${e.no} 集`}</span><b>{e.title}</b><small>{e.part} · {e.when}</small><em>{e.hook}</em></a></li>
+          {readNovel().map((c) => (
+            <li key={c.id}><a href={`/story#${c.id}`}><span>{c.title.split("　")[0]}</span><b>{c.title.split("　")[1] ?? ""}</b><small>{c.when}</small><em>{c.gist}</em></a></li>
           ))}
         </ol>
       </section>

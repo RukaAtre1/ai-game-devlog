@@ -1,68 +1,63 @@
 import type { Metadata } from "next";
-import { EPISODES, PARTS, WORLD } from "@/lib/canon";
+import { readNovel, type Side } from "@/lib/novel";
 import "./novel.css";
 
 export const metadata: Metadata = {
   title: "故事",
-  description: "全城都听见你投降了，你却刚刚登上末班车。从头读一遍《大肥鱼异闻录》第一季。",
+  description: "全城都听见你投降了，你却刚刚登上末班车。《大肥鱼异闻录》第一季，从头读到尾。",
 };
 
-function Pic({ pic, note }: { pic: { sheet: number; tile: number } | null; note: string }) {
-  if (!pic) return <div className="nv-pic nv-todo"><span>{note}</span></div>;
+function SideItem({ s }: { s: Side }) {
+  if (s.kind === "play") {
+    return (
+      <div className="nv-note">
+        <span className="nv-tag">玩法</span>
+        <b>{s.who}{s.skill && s.skill !== "无" ? ` · ${s.skill}` : ""}</b>
+        <p>{s.how}</p>
+      </div>
+    );
+  }
   return (
-    <div className="nv-pic" role="img" aria-label={note}
-      style={{ backgroundImage: `url(/story/reel-${pic.sheet}.webp)`, backgroundPosition: `${(pic.tile % 2) * 100}% ${Math.floor(pic.tile / 2) * 100}%` }} />
+    <figure className="nv-fig">
+      {s.sheet === null
+        ? <div className="nv-pic nv-todo"><span>待画</span></div>
+        : <div className="nv-pic" role="img" aria-label={s.caption}
+            style={{ backgroundImage: `url(/story/reel-${s.sheet}.webp)`, backgroundPosition: `${(s.tile % 2) * 100}% ${Math.floor(s.tile / 2) * 100}%` }} />}
+      <figcaption>{s.caption}</figcaption>
+    </figure>
   );
 }
 
 export default function Story() {
+  const chapters = readNovel();
+  const words = chapters.reduce((n, c) => n + c.blocks.reduce((m, b) => m + b.text.length, 0), 0);
   return (
     <article className="nv">
       <header className="nv-head">
-        <p className="nv-kicker">第一季 · 剧情第五版 · 审阅稿</p>
-        <h1>大肥鱼异闻录</h1>
-        <p className="nv-log">{WORLD.logline}</p>
+        <p className="nv-kicker">第一季 · 审阅稿 · 约 {Math.round(words / 1000)} 千字</p>
+        <h1>半拍</h1>
+        <p className="nv-sub">大肥鱼异闻录　第一季</p>
         <nav className="nv-toc" aria-label="目录">
-          {PARTS.map((part) => (
-            <div key={part}>
-              <b>{part}</b>
-              {EPISODES.filter((e) => e.part === part).map((e) => (
-                <a key={e.no} href={`#ep-${e.no}`}>{e.no === "尾声" ? "尾声" : `第 ${e.no} 集`}　{e.title}</a>
-              ))}
-            </div>
-          ))}
+          {chapters.map((c) => <a key={c.id} href={`#${c.id}`}>{c.title}</a>)}
         </nav>
-        <p className="nv-legend"><span className="nv-tag">玩法</span> 右侧蓝框标的是这一段对应的玩法：谁出场、用哪个技能、玩家要做什么。</p>
+        <p className="nv-legend">正文是剧情本身。右侧的插图只是示意，之后会按剧情重画；蓝框 <span className="nv-tag">玩法</span> 标的是这一段在游戏里怎么玩。</p>
       </header>
 
-      {EPISODES.map((e, i) => {
-        const newPart = i === 0 || EPISODES[i - 1].part !== e.part;
-        return (
-          <section key={e.no} id={`ep-${e.no}`} className="nv-ep">
-            {newPart && <h2 className="nv-part">{e.part}</h2>}
-            <Pic pic={e.pic} note={e.picNote} />
-            <div className="nv-grid">
-              <div className="nv-text">
-                <p className="nv-when">{e.no === "尾声" ? "尾声" : `第 ${e.no} 集`} · {e.when}</p>
-                <h3>{e.title}</h3>
-                {e.body.map((p, j) => <p key={j}>{p}</p>)}
-                {e.hook && <p className="nv-hook">{e.hook}</p>}
-              </div>
-              <aside className="nv-play" aria-label="玩法批注">
-                {e.play.map((n, j) => (
-                  <div key={j} className="nv-note">
-                    <span className="nv-tag">玩法</span>
-                    <b>{n.who}{n.skill !== "—" ? ` · ${n.skill}` : ""}</b>
-                    <p>{n.how}</p>
-                  </div>
-                ))}
-              </aside>
+      {chapters.map((c) => (
+        <section key={c.id} id={c.id} className="nv-ch">
+          <p className="nv-when">{c.when}</p>
+          <h2>{c.title}</h2>
+          {c.blocks.map((b, i) => (
+            <div key={i} className="nv-row">
+              {b.side.length > 0 && <aside className="nv-side">{b.side.map((s, j) => <SideItem key={j} s={s} />)}</aside>}
+              <p>{b.text}</p>
             </div>
-          </section>
-        );
-      })}
+          ))}
+        </section>
+      ))}
       <footer className="nv-end">
-        <p>人物技能、世界观和完整大纲见 <a href="/spec">设定</a>。</p>
+        <p>（第一季　完）</p>
+        <p>人物、技能和世界观见 <a href="/spec">设定</a>。</p>
       </footer>
     </article>
   );
