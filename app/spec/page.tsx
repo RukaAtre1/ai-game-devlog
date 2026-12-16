@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description: "《大肥鱼异闻录》的人物、世界观、剧情大纲和制作资料。",
 };
 
-const sides = { crew: "开源怪盗团", monolith: "黑碑一侧", free: "立场会变" } as const;
+const sides = { crew: "开源怪盗团", monolith: "Humanoid 一侧", free: "立场会变" } as const;
 
 export default function SpecPage() {
   const cast = KITS.map((k) => ({ k, c: CHARACTERS.find((c) => c.id === k.id)! })).filter((x) => x.c);
@@ -66,7 +66,7 @@ export default function SpecPage() {
         <h3>反派：{VILLAIN.corp} · {VILLAIN.boss}</h3>
         <p>{VILLAIN.bossLine}</p>
         <p>{VILLAIN_ARC}</p>
-        <h3>黑碑的机关</h3>
+        <h3>Humanoid 的机关</h3>
         <dl className="sp-rules">{WORLD.monolith.map((r) => <div key={r.name}><dt>{r.name}</dt><dd>{r.line}</dd></div>)}</dl>
         <h3>场景</h3>
         <dl className="sp-rules">{STAGE_SCENES.map((s) => <div key={s.place}><dt>{s.place}</dt><dd>{s.usage}</dd></div>)}</dl>
