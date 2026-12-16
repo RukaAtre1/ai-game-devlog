@@ -70,3 +70,5 @@
 @media (max-width: 360px) {
   .season-nav { grid-template-columns: repeat(2, 1fr); }
 }
+
+.nv-full { padding-block: 24px 0; font-size: 26px; color: var(--gold); margin: 0; }
