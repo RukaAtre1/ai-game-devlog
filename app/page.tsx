@@ -23,7 +23,7 @@ export default function Home() {
           <div className="cta" data-reveal="3">
             <Link href="/story" className="btn primary">
               <span>▶ 看故事</span>
-              <small>第一季分镜</small>
+              <small>读第一季剧情</small>
             </Link>
             <Link href="/play" className="btn play-btn">
               <span>◆ 试玩</span>

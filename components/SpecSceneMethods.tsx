@@ -21,7 +21,7 @@ const stages = [
   },
 ];
 
-export default function SpecSceneMethods({ onReview }: { onReview: (stage: string) => void }) {
+export default function SpecSceneMethods() {
   return (
     <section id="scene-methods" className="spec-scene-methods" aria-labelledby="scene-methods-title">
       <div className="spec-scene-methods-heading">
@@ -52,7 +52,7 @@ export default function SpecSceneMethods({ onReview }: { onReview: (stage: strin
               <div className="spec-scene-stage-body">
                 <p>{method}</p>
                 <p>{review}</p>
-                <a href="#spec-notes" onClick={() => onReview(title)}>给这一步留批注</a>
+                
               </div>
             </details>
           ))}

@@ -16,11 +16,11 @@ export default function Making(){
    <p><small>角色原作　上善无形　 /　 女仆设计　ZipZipPipe　 /　 建模　ニケ</small></p></div>
   </div>
   <h2>起跑就切换怪盗模式</h2>
-  <p>白色硬壳包住眉骨和上颧骨，黑色尖纹环绕眼孔。切换只占冲刺中的一拍，日常隐藏。<a href="/story#cut-02">看开场 ↗</a></p>
+  <p>白色硬壳包住眉骨和上颧骨，黑色尖纹环绕眼孔。切换只占冲刺中的一拍，日常隐藏。<a href="/spec/storyboard#cut-02">看开场 ↗</a></p>
   <a href="/story/reel-10.webp" target="_blank" rel="noreferrer"><img loading="lazy" src="/story/reel-10.webp" alt="鲸井从球场跃上列车，珍珠白大半面具造型"/></a>
   <h2>一张唱片，能听，能改吗？</h2>
   <p>龙娘愿意免费送唱片，改错还得回她店里。这个关卡借用了<a href="https://opensource.org/ai/open-source-ai-definition">开放源代码促进会对模型、代码和训练资料的区分</a>，以及<a href="https://developers.openai.com/api/docs/deprecations">旧服务下线与迁移</a>的现实问题。车站之争、事故和人物脾气均为虚构。</p>
-  <a href="/story#cut-33"><img loading="lazy" src="/story/reel-13.webp" alt="白龙娘、基米妮、开源小鲸和错过末班车的嘚包"/></a>
+  <a href="/spec/storyboard#cut-33"><img loading="lazy" src="/story/reel-13.webp" alt="白龙娘、基米妮、开源小鲸和错过末班车的嘚包"/></a>
   <div className="st-columns">
     <div><h3>鲸井 · 鲸群蒸馏</h3><p>把大模型的示范教给小鲸，旧机器也能跑。漏教一班车，整条街一起报错。灵感来自<a href="https://github.com/deepseek-ai/DeepSeek-R1">DeepSeek-R1 蒸馏模型</a>。</p>
     <h3>克劳德 · 全卷通读</h3><p>功课、钢琴、学生会都拿第一。她能从几个月的记录里抓住一句穿帮的台词。没人记下来的事，她也读不到。参考<a href="https://www.anthropic.com/news/100k-context-windows">长上下文阅读</a>。</p></div>

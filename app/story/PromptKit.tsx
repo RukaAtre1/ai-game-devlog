@@ -26,7 +26,7 @@ export default function PromptKit({book}:{book:string}){
       <div>
         <label>选择任务　<select value={task} onChange={e=>{setTask(+e.target.value);setStatus("")}}>
           {tasks.map((t,i)=><option key={t} value={i}>{t}</option>)}</select></label>
-        {task<4?<a href={"/story/reel-"+sheets[task]+".webp"} target="_blank" rel="noreferrer"><img src={"/story/reel-"+sheets[task]+".webp"} alt={tasks[task]+"四格参考图"}/></a>:<p>从<a href="/story#season">整季脉络</a>选镜，补上镜号、图片、动作和下一镜去向。</p>}
+        {task<4?<a href={"/story/reel-"+sheets[task]+".webp"} target="_blank" rel="noreferrer"><img src={"/story/reel-"+sheets[task]+".webp"} alt={tasks[task]+"四格参考图"}/></a>:<p>从<a href="/spec/storyboard#season">整季脉络</a>选镜，补上镜号、图片、动作和下一镜去向。</p>}
         <p>首轮含通用要求和一张任务卡。盲审另附匿名预览，返修只带上轮记录。最多改两轮，默认停在关键静帧。</p>
         <a href="/story/blender-prompts.md" download>下载完整提示词 .md ↓</a>
       </div>
