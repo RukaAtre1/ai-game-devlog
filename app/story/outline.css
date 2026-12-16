@@ -1,0 +1,72 @@
+.season, .season-act, .season-ep, .nv-archive { scroll-margin-top: 88px; }
+.season p, .season h2, .season h3, .season h4, .season h5 { margin: 0; }
+.season a { text-decoration: none; }
+.season a:hover, .season a:focus-visible, .nv-archive a { color: var(--cyan); }
+.season-cover { position: relative; isolation: isolate; padding-block: 14px 28px; }
+.season-art {
+  position: absolute; inset: 0 0 auto auto; z-index: -1; width: 55%; aspect-ratio: 16 / 9;
+  background: url(/story/reel-7.webp) left bottom / 201% 201% no-repeat;
+  mask-image: linear-gradient(90deg, transparent, black 28%);
+  border-radius: 0 18px 18px 0;
+}
+.season .season-lead { width: 50%; color: #e1eaff; font-size: 17px; line-height: 1.9; }
+.season h1 { line-height: 1.24; margin: 12px 0 18px; }
+.season-loop { display: flex; align-items: center; gap: 22px; margin: 18px 0 40px; padding: 16px 22px; background: #101c3fbc; border-block: 1px solid var(--line); }
+.season-loop img { display: block; width: 82px; height: 94px; object-fit: cover; border-radius: 6px; transform: rotate(-3deg); }
+.season-loop h2 { font-size: 18px; margin-bottom: 4px; }
+.season-loop p, .season-task p { font-size: 15px; line-height: 1.85; color: #ccd9fc; }
+.season-loop b { color: var(--gold); margin-right: .4em; }
+.season-index { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; }
+.season-index h2 { font-size: 26px; }
+.season-index span, .season-index a, .season-back { color: var(--muted); font-size: 14px; }
+.season-index a { margin-left: auto; }
+.season-nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
+.season-nav a { display: flex; gap: 12px; align-items: center; border-top: 2px solid var(--line-strong); padding-block: 10px; font-size: 17px; }
+.season-nav a:hover { border-color: var(--cyan); }
+.season-nav small, .season-synopsis span { font: 14px var(--mono); color: var(--cyan); }
+.season-act { margin-top: 36px; }
+.season-act header { display: flex; gap: 6px 20px; align-items: baseline; flex-wrap: wrap; padding-bottom: 12px; }
+.season-act h3 { font-size: 23px; }
+.season-act h3 span { font-size: 14px; letter-spacing: .1em; color: var(--gold); margin-right: 14px; }
+.season-act header p, .season-synopsis small { font-size: 14px; color: var(--muted); }
+.season-ep { display: grid; grid-template-columns: 1.52fr 1fr; gap: 38px; border-top: 1px solid var(--line); padding: 24px 0; }
+.season-ep:target { border-color: var(--cyan); }
+.season-synopsis h4 { font-size: 20px; display: inline; }
+.season-synopsis span { font-size: 20px; margin-right: 12px; }
+.season-synopsis small { display: inline-block; margin-left: 12px; }
+.season-synopsis p { margin-top: 8px; line-height: 1.95; }
+.season-task { border-left: 2px solid #5cc8ff55; padding-left: 20px; align-self: center; }
+.season-task h5 { font-size: 16px; margin: 0 0 7px; color: #bde6ff; }
+.season-task h5 span { color: var(--cyan); font-size: 13px; margin-right: 12px; letter-spacing: .08em; }
+.season-back { display: block; width: fit-content; margin-left: auto; }
+.nv-archive { margin-top: 52px; border-top: 1px solid var(--line-strong); }
+.nv-archive summary { padding-block: 24px; font-size: 19px; color: var(--cyan); cursor: pointer; }
+@media (max-width: 1100px) {
+  .nv:has(.season) { max-width: 100%; }
+  .nv-archive { max-width: var(--col); margin-inline: auto; }
+}
+@media (max-width: 900px) {
+  .season-cover { padding-bottom: 0; }
+  .season .season-lead { width: 100%; margin-top: 10.5vw; }
+  .season-art { width: 47%; }
+  .season-nav a { flex-direction: column; align-items: start; gap: 4px; }
+  .season-ep { grid-template-columns: 1fr; gap: 16px; }
+  .season-task { padding-left: 14px; }
+}
+@media (max-width: 650px) {
+  .nv:has(.season) { padding-top: 24px; }
+  .season-cover { display: flex; flex-direction: column-reverse; }
+  .season-art { position: static; width: 100%; max-height: none; background-size: 201% 201%; mask-image: none; border-radius: 10px; margin-bottom: 16px; }
+  .season h1 { margin: 6px 0 10px; }
+  .season .season-lead { margin-top: 0; font-size: 16px; }
+  .season-loop { display: block; padding: 14px; margin-bottom: 24px; }
+  .season-loop img { float: left; width: 64px; height: 80px; margin: 4px 16px 6px 0; }
+  .season-index h2 { width: 100%; font-size: 23px; }
+  .season-nav { gap: 6px; }
+  .season-nav small { font-size: 12px; }
+  .season-nav a { font-size: 15px; }
+  .season-synopsis small { display: block; margin: 4px 0 0 36px; }
+}
+@media (max-width: 360px) {
+  .season-nav { grid-template-columns: repeat(2, 1fr); }
+}

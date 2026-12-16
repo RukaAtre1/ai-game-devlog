@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-/** 故事正本：content/story/season-1.md。故事页和设定页的大纲都从这里读。 */
+/** 旧版小说存档。当前章节和玩法提案由 lib/season.ts 提供。 */
 
 export type Side =
   | { kind: "pic"; sheet: number | null; tile: number; caption: string }

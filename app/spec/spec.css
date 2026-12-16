@@ -13,6 +13,9 @@
 .sp-cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:20px}
 .sp-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
 .sp-card img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;background:var(--panel-solid)}
+.sp-card{scroll-margin-top:88px;min-width:0}
+.sp-card#doubao img{object-fit:contain;background:linear-gradient(90deg,#33282a,#766053,#33282a)}
+@media(max-width:410px){.sp-cast{grid-template-columns:1fr}}
 .sp-card-body{padding:16px 18px 18px}
 .sp-card h3{color:#fff;margin:8px 0 2px;font-size:20px}
 .sp-code{font-size:13px;color:var(--muted)!important;margin:0}
