@@ -2,54 +2,33 @@ export type ModelEntry = {
   id: string;
   name: string;
   role: string;
-  status: "done" | "wip" | "queued";
-  vrm?: string;
+  vrm: string;
+  detail: string;
+  specs: string;
   accessory?: { src: string; node: string; label: string };
-  shots: { src: string; caption: string }[];
-  concepts?: { src: string; caption: string }[];
-  notes: string[];
 };
 
-const WHALE_VRM = "/game/assets/characters/whale-girl/DeepSeek-chan.web.vrm";
-
 export const MODELS: ModelEntry[] = [
-  {
-    id: "jingjing",
-    name: "鲸鲸 · 怪盗形态",
-    role: "主角",
-    status: "done",
-    vrm: WHALE_VRM,
+  { id: "gpt-dragon", name: "白龙娘", role: "订阅沙龙主人", vrm: "/characters/gpt-dragon.web.vrm",
+    detail: "白金长裙与紫晶瞳。转到背面看扇形翼膜和鳞尾，侧面可以看清龙角的环纹。",
+    specs: "53,140 三角面 · 6.3 MB · 21 条弹簧骨链" },
+  { id: "jemini", name: "基米妮", role: "车站巡查员", vrm: "/characters/jemini.web.vrm",
+    detail: "留意一红一金的眼睛、耳边的四角星，以及从蓝紫过渡到粉紫的发尾和猫尾。",
+    specs: "32,548 三角面 · 5.6 MB · 21 条弹簧骨链" },
+  { id: "claude", name: "克劳德大小姐", role: "名侦探", vrm: "/characters/claude.web.vrm",
+    detail: "新版加大了橘色卷发，后脑重新编成三股辫。奶油色裙片下有黑色底裙和橘色滚边。",
+    specs: "44,164 三角面 · 6.0 MB · 20 条弹簧骨链" },
+  { id: "doubao", name: "豆包", role: "汐见坂高中广播部", vrm: "/characters/doubao.web.vrm",
+    detail: "圆脸、偏分短发和宽袖毛衣。试试惊讶表情，再转到背面看红围巾的两端。",
+    specs: "37,665 三角面 · 5.1 MB · 11 条弹簧骨链" },
+  { id: "jingjing", name: "鲸鲸", role: "怪盗「大肥鱼」", vrm: "/game/assets/characters/whale-girl/DeepSeek-chan.web.vrm",
     accessory: { src: "/characters/mask-phantom.glb", node: "mask_phantom", label: "怪盗面具" },
-    shots: [
-      { src: "/characters/shots/jingjing-phantom/01-front.webp", caption: "正面" },
-      { src: "/characters/shots/jingjing-phantom/02-expression.webp", caption: "表情测试" },
-      { src: "/characters/shots/jingjing-phantom/03-shoulder.webp", caption: "游戏肩后视角" },
-    ],
-    concepts: [
-      { src: "/characters/shots/jingjing-phantom/concepts/A-cape.webp", caption: "A 潮汐短披风" },
-      { src: "/characters/shots/jingjing-phantom/concepts/B-jacket.webp", caption: "B 立领短外套" },
-      { src: "/characters/shots/jingjing-phantom/concepts/C-glider.webp", caption: "C 折叠鲸鳍翼" },
-    ],
-    notes: ["面具 1,952 三角面、51 KB，游戏里按 V 切换", "原有 VRM 未改动", "外套还在概念阶段，选定后再建模"],
-  },
-  {
-    id: "claude",
-    name: "克劳德大小姐",
-    role: "核心对手",
-    status: "done",
-    vrm: "/characters/claude.web.vrm",
-    shots: [
-      { src: "/characters/shots/claude/01-front.webp", caption: "正面、手机宽度、表情" },
-      { src: "/characters/shots/claude/02-motion.webp", caption: "行走、转身、背面" },
-      { src: "/characters/shots/claude/03-shoulder.webp", caption: "与鲸鲸同框（霓虹灯光）" },
-    ],
-    notes: [
-      "VRoid CC0 底模 AvatarSample_D，重做发型、服装和瞳色",
-      "66,198 三角面、6.2 MB、21 条弹簧骨链",
-      "待返修：卷发不够大、后脑编发不明显、着色比鲸鲸平",
-    ],
-  },
-  { id: "doubao", name: "豆包", role: "伙伴", status: "wip", shots: [], notes: ["制作中：Codex 额度用完，额度恢复后继续"] },
-  { id: "gpt-dragon", name: "白龙娘", role: "核心对手", status: "queued", shots: [], notes: [] },
-  { id: "jemini", name: "Gemini 猫猫", role: "伙伴 / 对手", status: "queued", shots: [], notes: [] },
+    detail: "保留原版鲸鲸。白壳半面具随头部运动，可以单独开关。外套仍在选稿。",
+    specs: "面具 1,952 三角面 · 51 KB" },
+];
+
+export const ARCHIVE = [
+  ["jingjing-phantom/01-front", "鲸鲸正面"], ["jingjing-phantom/02-expression", "面具表情测试"], ["jingjing-phantom/03-shoulder", "游戏肩后视角"],
+  ["jingjing-phantom/concepts/A-cape", "外套概念 A · 潮汐短披风"], ["jingjing-phantom/concepts/B-jacket", "外套概念 B · 立领短外套"], ["jingjing-phantom/concepts/C-glider", "外套概念 C · 折叠鲸鳍翼"],
+  ["claude/01-front", "克劳德旧版正面"], ["claude/02-motion", "旧版行走与转身"], ["claude/03-shoulder", "旧版霓虹灯光"],
 ];

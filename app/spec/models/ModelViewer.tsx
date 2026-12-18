@@ -1,147 +1,219 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { MODELS, type ModelEntry } from "@/lib/models";
 
-type Props = { vrm: string; accessory?: { src: string; node: string; label: string } };
+const views = { front: "正面", side: "侧面", back: "背面", face: "面部" };
+type View = keyof typeof views;
+const faces = { neutral: "平静", happy: "微笑", surprised: "惊讶", angry: "生气" };
+type Face = keyof typeof faces;
 
-export default function ModelViewer({ vrm, accessory }: Props) {
+export default function ModelViewer() {
+  const [model, select] = useState(MODELS[0]);
+  const [linked, setLinked] = useState(false);
+  useEffect(() => {
+    const sync = () => {
+      const id = window.location.hash.slice(1);
+      select(MODELS.find(m => m.id === id) ?? MODELS[0]);
+      setLinked(true);
+    };
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+  return <>
+    <nav className="mv-list" aria-label="选择角色">
+      {MODELS.map((m) => <a key={m.id} href={"#" + m.id} aria-current={m === model ? "true" : undefined}>{m.name}</a>)}
+    </nav>
+    {linked && <Stage model={model} key={model.id} />}
+  </>;
+}
+
+function Stage({ model }: { model: ModelEntry }) {
   const host = useRef<HTMLDivElement>(null);
-  const [state, setState] = useState<"idle" | "loading" | "ready" | "error">("idle");
+  const [state, setState] = useState<"loading" | "ready" | "error">("loading");
   const [progress, setProgress] = useState(0);
-  const [started, setStarted] = useState(false);
-  const [showAcc, setShowAcc] = useState(true);
-  const accRef = useRef<{ visible: boolean } | null>(null);
-
-  const showAccRef = useRef(true);
+  const [attempt, setAttempt] = useState(0);
+  const [face, setFace] = useState<Face>("neutral");
+  const [view, setView] = useState<View | null>("front");
+  const [spin, setSpin] = useState(false);
+  const [show, setShow] = useState(true);
+  const [walk, setWalk] = useState(false);
+  const values = useRef({face, spin, show, walk});
+  const position = useRef<(view: View) => void>(() => {});
+  useEffect(() => { values.current = { face, spin, show, walk }; }, [face, spin, show, walk]);
   useEffect(() => {
-    showAccRef.current = showAcc;
-    if (accRef.current) accRef.current.visible = showAcc;
-  }, [showAcc]);
-
-  useEffect(() => {
-    if (!started || !host.current) return;
     let disposed = false;
-    let cleanup = () => {};
-    (async () => {
-      const THREE = await import("three");
-      const { GLTFLoader } = await import("three/examples/jsm/loaders/GLTFLoader.js");
-      const { OrbitControls } = await import("three/examples/jsm/controls/OrbitControls.js");
-      const { MeshoptDecoder } = await import("three/examples/jsm/libs/meshopt_decoder.module.js");
-      const { VRMLoaderPlugin, VRMUtils, MToonMaterial } = await import("@pixiv/three-vrm");
-      if (disposed || !host.current) return;
+    const cleanups: (() => void)[] = [];
+    setState("loading");
+    setProgress(0);
+    async function start() {
+      const [THREE, { GLTFLoader }, { OrbitControls }, { VRMLoaderPlugin, VRMUtils, MToonMaterial }] = await Promise.all([
+        import("three"), import("three/examples/jsm/loaders/GLTFLoader.js"),
+        import("three/examples/jsm/controls/OrbitControls.js"), import("@pixiv/three-vrm"),
+      ]);
       const el = host.current;
+      if (!el || disposed) return;
       const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      renderer.setSize(el.clientWidth, el.clientHeight);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       el.appendChild(renderer.domElement);
+      cleanups.push(() => { renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); });
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(28, el.clientWidth / el.clientHeight, 0.05, 50);
-      camera.position.set(0, 1.0, 4.3);
+      const camera = new THREE.PerspectiveCamera(28, 1, 0.02, 60);
       const controls = new OrbitControls(camera, renderer.domElement);
-      controls.target.set(0, 0.8, 0);
+      cleanups.push(() => controls.dispose());
       controls.enableDamping = true;
-      controls.minDistance = 0.6;
-      controls.maxDistance = 6;
-      scene.add(new THREE.HemisphereLight(0xffffff, 0x8899bb, 1.6));
-      const key = new THREE.DirectionalLight(0xfff2e0, 2.2);
-      key.position.set(1.5, 2.5, 2);
-      scene.add(key);
-
+      controls.autoRotateSpeed = 1.55;
+      controls.minDistance = 0.53;
+      controls.maxDistance = 9;
+      controls.maxPolarAngle = Math.PI * 0.69;
+      controls.addEventListener("start", () => { setSpin(false); setView(null); });
+      scene.add(new THREE.HemisphereLight(0xfffaff, 0xc6c1ed, 1.22));
+      const key = new THREE.DirectionalLight(0xfff4ea, 1.95);
+      key.position.set(-2, 3, 4);
+      const rim = new THREE.DirectionalLight(0xbad4ff, .82);
+      rim.position.set(3, 1, -3);
+      scene.add(key, rim);
       const loader = new GLTFLoader();
-      loader.setMeshoptDecoder(MeshoptDecoder);
       loader.register((p) => new VRMLoaderPlugin(p));
-      try {
-        const gltf = await loader.loadAsync(vrm, (e) => e.total && setProgress(e.loaded / e.total));
-        if (disposed) return;
-        const v = gltf.userData.vrm;
-        VRMUtils.rotateVRM0(v);
-        scene.add(v.scene);
-        // Relaxed standing pose instead of the bind T-pose.
-        const bone = (n: string) => v.humanoid.getNormalizedBoneNode(n);
-        bone("leftUpperArm")?.rotation.set(0, 0, -1.2);
-        bone("rightUpperArm")?.rotation.set(0, 0, 1.2);
-        bone("leftLowerArm")?.rotation.set(0, -0.15, 0);
-        bone("rightLowerArm")?.rotation.set(0, 0.15, 0);
-        if (accessory) {
-          // Same as the game: the GLB node is authored in the raw head bone's bind space, so parent it as-is.
-          const acc = await loader.loadAsync(accessory.src).catch(() => null);
-          const node = acc?.scene.getObjectByName(accessory.node);
-          const head = v.humanoid.getRawBoneNode("head");
-          if (node && head) {
-            node.traverse((o) => {
-              const mesh = o as import("three").Mesh;
-              if (!mesh.isMesh) return;
-              const src = mesh.material as import("three").MeshStandardMaterial;
-              const ink = src.name === "Ink";
-              mesh.material = new MToonMaterial({
-                color: src.color.clone(),
-                shadeColorFactor: new THREE.Color(ink ? "#090716" : "#bdb7d1"),
-                shadingToonyFactor: 0.72,
-                shadingShiftFactor: 0.05,
-                parametricRimColorFactor: new THREE.Color(ink ? "#050411" : "#817f99"),
-                parametricRimFresnelPowerFactor: 4,
-              });
-              src.dispose();
-            });
-            head.add(node);
-            node.visible = showAccRef.current;
-            accRef.current = node;
-          }
+      const gltf = await loader.loadAsync(model.vrm, (e) => {
+        if (!disposed && e.total) setProgress(e.loaded / e.total);
+      });
+      const v = gltf.userData.vrm as import("@pixiv/three-vrm").VRM;
+      if (disposed) { VRMUtils.deepDispose(v.scene); return; }
+      cleanups.push(() => VRMUtils.deepDispose(v.scene));
+      scene.add(v.scene);
+      const bone = (n: import("@pixiv/three-vrm").VRMHumanBoneName) => v.humanoid.getNormalizedBoneNode(n);
+      for (const mat of v.materials ?? []) {
+        if (!(mat instanceof MToonMaterial)) continue;
+        if (/skin|head|mouth/i.test(mat.name)) {
+          const marker = "col += totalEmissiveRadiance;";
+          mat.fragmentShader = mat.fragmentShader.replace(marker,
+            "#ifndef OUTLINE\ncol=mix(col,diffuseColor.rgb,0.70);\n#endif\n"+marker);
         }
-        setState("ready");
-        const clock = new THREE.Clock();
-        let raf = 0;
-        const tick = () => {
-          raf = requestAnimationFrame(tick);
-          const dt = clock.getDelta();
-          controls.update();
-          const t = clock.elapsedTime;
-          const chest = v.humanoid.getNormalizedBoneNode("chest");
-          if (chest) chest.rotation.x = Math.sin(t * 1.6) * 0.015;
-          v.expressionManager?.setValue("blink", Math.max(0, Math.sin(t * 1.3) ** 64));
-          v.update(dt);
-          renderer.render(scene, camera);
-        };
-        tick();
-        const onResize = () => {
-          camera.aspect = el.clientWidth / el.clientHeight;
-          camera.updateProjectionMatrix();
-          renderer.setSize(el.clientWidth, el.clientHeight);
-        };
-        window.addEventListener("resize", onResize);
-        cleanup = () => {
-          cancelAnimationFrame(raf);
-          window.removeEventListener("resize", onResize);
-          renderer.dispose();
-          el.removeChild(renderer.domElement);
-        };
-      } catch {
-        setState("error");
       }
-    })();
-    return () => {
-      disposed = true;
-      cleanup();
-    };
-  }, [started, vrm, accessory]);
+      let mask: import("three").Object3D | undefined;
+      const accessory = model.accessory;
+      if (accessory) {
+        const acc = await loader.loadAsync(accessory.src);
+        if (disposed) { VRMUtils.deepDispose(acc.scene); return; }
+        mask = acc.scene.getObjectByName(accessory.node);
+        const head = v.humanoid.getRawBoneNode("head");
+        if (!mask || !head) throw new Error("找不到面具挂点");
+        mask.traverse(o => {
+          const mesh = o as import("three").Mesh;
+          if (!mesh.isMesh) return;
+          const src = mesh.material as import("three").MeshStandardMaterial;
+          const ink = src.name === "Ink";
+          mesh.material = new MToonMaterial({
+            color: src.color.clone(), shadeColorFactor: new THREE.Color(ink ? "#090716" : "#bdb7d1"),
+            shadingToonyFactor: .72, shadingShiftFactor: .05,
+            parametricRimColorFactor: new THREE.Color(ink ? "#050411" : "#817f99"),
+            parametricRimFresnelPowerFactor: 4,
+          });
+          src.dispose();
+        });
+        head.add(mask);
+      }
+      bone("leftUpperArm")?.rotation.set(0, 0, -1.22);
+      bone("rightUpperArm")?.rotation.set(0, 0, 1.22);
+      bone("leftLowerArm")?.rotation.set(0, -.15, 0);
+      bone("rightLowerArm")?.rotation.set(0, .15, 0);
+      v.humanoid.update();
+      v.scene.updateMatrixWorld(true);
+      v.springBoneManager?.reset();
+      v.update(0);
+      const bounds = new THREE.Box3().setFromObject(v.scene, true);
+      const height = bounds.max.y - bounds.min.y;
+      const eyes = bone("leftEye")?.getWorldPosition(new THREE.Vector3()).y ?? height * .87;
+      let current: View = "front";
+      function frame(mode: View) {
+        current = mode;
+        const face = mode === "face";
+        const half = Math.tan(camera.fov * Math.PI / 360);
+        const width = model.id === "gpt-dragon" ? 1.47 : 1.1;
+        const distance = face ? Math.max(.51, .43 / camera.aspect) / (2 * half)
+          : Math.max(1.12 * height, width / camera.aspect) / (2 * half);
+        const y = face ? eyes + .027 : bounds.min.y + height * .51;
+        controls.target.set(0, y, 0);
+        camera.position.set(mode === "side" ? distance : 0, y + (face ? .01 : .14),
+          mode === "side" ? 0 : mode === "back" ? -distance : distance);
+        controls.update();
+      }
+      position.current = frame;
+      function fit() {
+        if (!el || !el.clientHeight) return;
+        camera.aspect = el.clientWidth / el.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(el.clientWidth, el.clientHeight);
+        frame(current);
+      }
+      const observer = new ResizeObserver(fit);
+      observer.observe(el);
+      cleanups.push(() => observer.disconnect());
+      fit();
+      setState("ready");
+      const clock = new THREE.Clock();
+      let raf = 0, time = 0, motion = 0;
+      function tick() {
+        if (disposed) return;
+        const dt = Math.min(clock.getDelta(), .04);
+        time += dt;
+        const options = values.current;
+        motion = THREE.MathUtils.damp(motion, options.walk ? 1 : 0, 9, dt);
+        controls.autoRotate = options.spin;
+        controls.update();
+        if (mask) mask.visible = options.show;
+        const gait = Math.sin(time * 6.7) * motion;
+        bone("chest")!.rotation.x = Math.sin(time * 1.6) * .013;
+        bone("leftUpperArm")!.rotation.x = .24 * gait;
+        bone("rightUpperArm")!.rotation.x = -.24 * gait;
+        bone("leftUpperLeg")!.rotation.x = -.25 * gait;
+        bone("rightUpperLeg")!.rotation.x = .25 * gait;
+        bone("leftLowerLeg")!.rotation.x = Math.max(0, Math.cos(time*6.7)) * .36 * motion;
+        bone("rightLowerLeg")!.rotation.x = Math.max(0, -Math.cos(time*6.7)) * .36 * motion;
+        for (const f of Object.keys(faces)) v.expressionManager?.setValue(f, options.face === f ? 1 : 0);
+        v.expressionManager?.setValue("blink", Math.max(0, Math.sin(time * 1.38)) ** 72);
+        v.update(dt);
+        renderer.render(scene, camera);
+        raf = requestAnimationFrame(tick);
+      }
+      cleanups.push(() => cancelAnimationFrame(raf));
+      tick();
+    }
+    start().catch((error) => {
+      if (!disposed) { console.error(error); setState("error"); }
+    });
+    return () => { disposed = true; cleanups.reverse().forEach(fn => fn()); };
+  }, [model, attempt]);
 
-  return (
-    <div className="mv">
-      <div ref={host} className="mv-stage">
-        {state === "idle" && (
-          <button className="mv-load" onClick={() => { setState("loading"); setStarted(true); }}>
-            加载 3D 模型 · 可拖动旋转
-          </button>
-        )}
-        {state === "loading" && <p className="mv-msg">加载中 {Math.round(progress * 100)}%</p>}
-        {state === "error" && <p className="mv-msg">模型加载失败，请刷新重试</p>}
-      </div>
-      {state === "ready" && accessory && (
-        <label className="mv-toggle">
-          <input type="checkbox" checked={showAcc} onChange={(e) => setShowAcc(e.target.checked)} /> {accessory.label}
-        </label>
-      )}
+  return <section className="mv" aria-label={model.name + "模型"}>
+    <div ref={host} className="mv-stage" data-state={state}>
+      {state === "loading" && <span role="status">正在载入{model.name} {Math.round(progress * 100)}%</span>}
+      {state === "error" && <button onClick={() => setAttempt(n => n + 1)}>加载失败，点击重试</button>}
     </div>
-  );
+    <div className="mv-tools">
+      <div className="mv-role">{model.role}　/　待审</div>
+      <h2>{model.name}</h2>
+      <p>{model.detail}</p>
+      <fieldset disabled={state !== "ready"}>
+        <legend>视角</legend>
+        {(Object.keys(views) as View[]).map(v => <button key={v} aria-pressed={view===v} onClick={() => {
+          setSpin(false); setView(v); position.current(v);
+        }}>{views[v]}</button>)}
+      </fieldset>
+      <fieldset disabled={state !== "ready"}>
+        <legend>表情</legend>
+        {(Object.keys(faces) as Face[]).map(f => <button key={f} aria-pressed={face===f} onClick={() => setFace(f)}>{faces[f]}</button>)}
+      </fieldset>
+      <fieldset disabled={state !== "ready"}>
+        <legend>动态</legend>
+        <button aria-pressed={walk} onClick={() => setWalk(!walk)}>走路</button>
+        <button aria-pressed={spin} onClick={() => { setSpin(!spin); setView(null); }}>自动旋转</button>
+        {model.accessory && <button aria-pressed={show} onClick={() => setShow(!show)}>{model.accessory.label}</button>}
+      </fieldset>
+      <small>{model.specs}</small>
+    </div>
+  </section>;
 }
