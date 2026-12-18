@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description: "《大肥鱼异闻录》的人物、世界观、剧情大纲和制作资料。",
 };
 
-const sides = { crew: "鲸鱼座怪盗团", monolith: "Humanoid 集团", free: "独立行动" } as const;
+const sides = { crew: "鲸天魔盗团", monolith: "Humanoid 集团", free: "独立行动" } as const;
 
 export default function SpecPage() {
   const cast = KITS.map((k) => ({ k, c: CHARACTERS.find((c) => c.id === k.id)! })).filter((x) => x.c);

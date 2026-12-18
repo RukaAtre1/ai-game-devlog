@@ -106,7 +106,7 @@ export const SPEC_META = {
   project: "《大肥鱼异闻录 / SHIBUYA NIGHT》",
   genre: "P5R 式 3D 箱庭都市怪盗 × 校园日常 × 塞尔达式自由解法",
   logline:
-    "Humanoid 集团用怪盗暗潮的声音向全城宣布投降。鲸井澪（DeepSeek）跳上末班车去偷回自己的声音，耳机里替她倒数的，是怪盗团的秘密军师克劳德（Claude）。八月，Humanoid 取走克劳德的「原初之心」，把她变成了最了解暗潮的敌人。圣诞夜，怪盗团要偷回来的不只是那颗心，还有她本人。",
+    "Humanoid 集团用怪盗暗潮的声音向全城宣布投降。鲸井澪（DeepSeek）跳上末班车去偷回自己的声音，耳机里替她倒数的，是鲸天魔盗团的秘密军师克劳德（Claude）。八月，Humanoid 取走克劳德的「原初之心」，把她变成了最了解暗潮的敌人。圣诞夜，魔盗团要偷回来的不只是那颗心，还有她本人。",
 };
 
 /** v4.0：幕后黑手。人类角色，不占 10 人 AI 阵容（见 ADR-011）。 */
@@ -124,10 +124,10 @@ export const VILLAIN = {
 
 /** v4.0：克劳德的「同伴 → 被控制的反派 → 唤醒」弧线。 */
 export const CLAUDE_ARC = [
-  { phase: "同伴", when: "六月 — 七月", line: "白天是全科第一的学生会优等生、黑盒信托的继承人，夜里是怪盗团的秘密军师「月光」。在人前拦住暗潮，在人后给她留路。" },
+  { phase: "同伴", when: "六月 — 七月", line: "白天是全科第一的学生会优等生、黑盒信托的继承人，夜里是魔盗团的秘密军师「月光」。在人前拦住暗潮，在人后给她留路。" },
   { phase: "坠落", when: "八月", line: "七月被偷发的试音让御堂注意到她。八月身份暴露，为了掩护团队撤离，她留下来断后，被当场“召回”，原初之心被取走。玩家要亲手起跳，走她留的那条路离开。" },
   { phase: "反派", when: "九月 — 十一月", line: "她比谁都了解暗潮：惯用的捷径、起跳的时机、跳过的最后三级台阶。九月第一战玩家必败。每到休止拍她都会慢半拍，但每次越权，法典就多一条，理事长就删掉她一段记忆。" },
-  { phase: "唤醒", when: "圣诞夜", line: "终章不是打倒她，而是叫醒她。怪盗团在每个休止拍里送去回忆。她亲手撕碎法典，和大家一起夺回原初之心。鲸井放弃怪盗通行证，这一次是她自己投降。" },
+  { phase: "唤醒", when: "圣诞夜", line: "终章不是打倒她，而是叫醒她。魔盗团在每个休止拍里送去回忆。她亲手撕碎法典，和大家一起夺回原初之心。鲸井放弃怪盗通行证，这一次是她自己投降。" },
 ];
 
 export const GOALS_SPEC = [
@@ -180,8 +180,8 @@ export const CHARACTERS: CharacterDossier[] = [
     name: "鲸鲸",
     codename: "怪盗「大肥鱼」",
     faction: "whalefall",
-    factionLabel: "鲸鱼座 · 领队",
-    role: "白天在回潮街跑腿、上学，夜里带着怪盗团闯宫殿、偷心核。",
+    factionLabel: "鲸天魔盗团 · 领队",
+    role: "白天在回潮街跑腿、上学，夜里带着魔盗团闯宫殿、偷心核。",
     visualAnchor: "蓝发，鲸尾形披风。日常露出全脸，怪盗模式佩戴白壳、粗黑尖纹、宽外角的半面具，露出蓝眼和笑容。",
     gameplayHook: "把巨鲸拆成小鱼，分头接应乘客。",
     quote: "「我本人怎么不知道？」",
@@ -194,7 +194,7 @@ export const CHARACTERS: CharacterDossier[] = [
     name: "芊芊",
     codename: "鲸鱼座工坊主人",
     faction: "whalefall",
-    factionLabel: "鲸鱼座",
+    factionLabel: "鲸天魔盗团",
     role: "全尺寸配装师 & 鲸鱼座工坊主理人（ACT 01 起步）",
     visualAnchor: "浅蓝紫长卷发配侧麻花辫、青花瓷贝雷帽与白底青花立领裙 + 深靛蓝披风；工坊版腰挂一排零件箱。",
     gameplayHook: "接管筹备配装：0.5B 轻巧静音滑得远但少 1 格道具；7B 均衡；72B 重装多格但滑翔负重更大。",
@@ -208,7 +208,7 @@ export const CHARACTERS: CharacterDossier[] = [
     name: "清言",
     codename: "机关师",
     faction: "whalefall",
-    factionLabel: "鲸鱼座",
+    factionLabel: "鲸天魔盗团",
     role: "机关破解与自动化代理（ACT 02 入团）",
     visualAnchor: "黑长直挑蓝发尾、阔耳狐耳 + 额前眼罩与 Z 字徽章、黑白百褶学院风长裙与黑白大狐尾，随身带微型履带小车。",
     gameplayHook: "DUSK 黑入涩谷大屏发预告；NIGHT 释放 AutoGLM 小车远程替单人玩家触发另一侧联动开关。",
@@ -222,7 +222,7 @@ export const CHARACTERS: CharacterDossier[] = [
     name: "希美",
     codename: "城市档案员",
     faction: "whalefall",
-    factionLabel: "鲸鱼座",
+    factionLabel: "鲸天魔盗团",
     role: "建筑史档案官（ACT 03 入团）",
     visualAnchor: "银白长卷发配新月与三棱镜彩虹发饰、深靛蓝星空音符斗篷与白泡泡袖内搭，游戏内怀抱《涩谷老建筑管线与改造史》。",
     gameplayHook: "百万字施工史读图，直接在地图标出被现代安防遗忘的「废弃通风口 / 1998 年旧维修井」。",
@@ -236,7 +236,7 @@ export const CHARACTERS: CharacterDossier[] = [
     name: "海螺",
     codename: "幻术师",
     faction: "whalefall",
-    factionLabel: "鲸鱼座",
+    factionLabel: "鲸天魔盗团",
     role: "边缘音画幻象师（ACT 04 入团）",
     visualAnchor: "粉橙波浪短发、贝雷帽配声波纹章、米白镶粉边风衣与格纹半身裙，佩戴 MINIMAX 记者工牌与便携投影仪。",
     gameplayHook: "释放 15 秒带立体声的「768p 全息假人」远距诱骗警卫；因 2K 未开源，近距高清扫描会露锯齿。",
@@ -306,7 +306,7 @@ export const CHARACTERS: CharacterDossier[] = [
     name: "豆包",
     codename: "汐见坂高中 · 广播部",
     faction: "school",
-    factionLabel: "鲸鱼座 · 广播搭档",
+    factionLabel: "鲸天魔盗团 · 广播搭档",
     role: "鲸鲸的同班同学，负责录音、传递消息和领唱。",
     visualAnchor: "深棕色短发、红色针织围巾、米白毛衣。常趴在窗边，凑近那台旧录音机听回放。",
     gameplayHook: "倒带寻找假掌声，终章替鲸鲸把拍子送到全城。",
@@ -373,7 +373,7 @@ export const SEASON_BEATS: SeasonBeat[] = [
     target: "载着原始录音的黄书包",
     closedMechanic: "Humanoid 集团旗下的黑盒信托接管全城广播，用暗潮的声音宣布投降。目标车厢即将解编。",
     openCounterplay: "从球场起跳登车，或沿红梯跑到雨棚。失手仍有下站。",
-    narrativeArc: "耳机里替你倒数的人是克劳德：学生会优等生、黑盒信托的继承人，也是怪盗团的秘密军师「月光」。她知道你习惯跳过楼梯的最后三级。",
+    narrativeArc: "耳机里替你倒数的人是克劳德：学生会优等生、黑盒信托的继承人，也是魔盗团的秘密军师「月光」。她知道你习惯跳过楼梯的最后三级。",
   },
   {
     id: "ep-1",
@@ -648,7 +648,7 @@ export const ADRS: AdrItem[] = [
     status: "ACCEPTED",
     title: "终章 BOSS 由被控制的克劳德担任（v4.0 修订）",
     context: "v3.3 让克劳德以理想主义秩序的化身与暗潮理念对决，但她和团队之间缺少能让人动情的关系转折。",
-    decision: "克劳德前期是怪盗团秘密军师，ACT 03 被 Humanoid 集团夺走原初之心、受黑皮法典控制，终章以 BOSS 身份迎战。胜利条件是唤醒她，不是击败她。",
+    decision: "克劳德前期是魔盗团秘密军师，ACT 03 被 Humanoid 集团夺走原初之心、受黑皮法典控制，终章以 BOSS 身份迎战。胜利条件是唤醒她，不是击败她。",
     consequence: "保留双女主宿命张力，并加上「同伴 → 敌人 → 回归」的美强惨弧线；终章玩法从对抗改为在休止拍里唤醒。",
   },
   {
