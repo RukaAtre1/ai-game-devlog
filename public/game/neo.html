@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#05061a">
+<link rel="icon" href="data:,">
+<title>霓虹涩谷 · 怪盗鲸鲸</title>
+  <script type="module" crossorigin src="./assets/neo-BRIH_XXW.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/WhaleGirlCharacter-B3trchOa.js">
+  <link rel="modulepreload" crossorigin href="./assets/hero-Dchh8-5E.js">
+  <link rel="stylesheet" crossorigin href="./assets/neo-Byxhkn4l.css">
+</head>
+<body data-phase="load">
+<canvas id="gl" aria-label="霓虹涩谷游戏画面"></canvas>
+<section id="load"><b>霓虹涩谷</b><div><i id="load-bar"></i></div><span id="load-text">载入中</span></section>
+<section id="title">
+  <h1>霓虹<br>涩谷</h1>
+  <p>五个人的声音被锁在天台上。<br>戴上面具，把它们还给这座城。</p>
+  <button id="start">今晚开工</button><small id="start-note">鲸鲸正在换装</small>
+  <dl><dt>WASD</dt><dd>移动</dd><dt>左键</dt><dd>钩索</dd><dt>空格</dt><dd>跳，按住滑翔</dd><dt>Shift</dt><dd>冲刺，空中俯冲</dd><dt>E</dt><dd>取走</dd><dt>Q</dt><dd>黑潮停电</dd></dl>
+  <footer>楼体轮廓：国土交通省 Project PLATEAU 加工 · 路口尺寸 © OpenStreetMap contributors</footer>
+</section>
+<div id="hud">
+  <div id="task"><b><span id="count">0</span><em>/5</em></b><span id="goal">从天台取回被锁住的声音</span></div>
+  <div id="stars" aria-label="警戒星级"></div>
+  <div id="marks"></div>
+  <div id="reticle"><i></i></div>
+  <div id="see"><i></i></div>
+  <div id="prompt"><kbd>E</kbd>取走声音</div>
+  <div id="sub"></div>
+  <div id="toast" role="status"></div>
+  <div id="self"><div id="hp"></div><div id="cool"><kbd>Q</kbd><i></i></div></div>
+  <div id="fly"><em id="mode"></em><b id="alt">0</b><span>米高</span><b id="spd">0</b><span>km/h</span></div>
+  <div id="keys">左键 钩索　空格 滑翔　Shift 俯冲　R 回到屋顶　M 静音　H 隐藏界面</div>
+</div>
+<section id="end"><small>声音归还完毕</small><h2 id="r-title"></h2><ul><li><b id="r-time"></b><span>用时</span></li><li><b id="r-best"></b><span>最快</span></li><li><b id="r-seen"></b><span>次被发现</span></li></ul><div><button id="again">再来一晚</button><button id="roam">留在城里逛逛</button></div></section>
+<noscript>需要开启 JavaScript 才能运行。</noscript>
+</body>
+</html>
