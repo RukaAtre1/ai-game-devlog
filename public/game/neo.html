@@ -6,23 +6,25 @@
 <meta name="theme-color" content="#05061a">
 <link rel="icon" href="data:,">
 <title>霓虹涩谷 · 怪盗鲸鲸</title>
-  <script type="module" crossorigin src="./assets/neo-BRIH_XXW.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/WhaleGirlCharacter-B3trchOa.js">
-  <link rel="modulepreload" crossorigin href="./assets/hero-Dchh8-5E.js">
-  <link rel="stylesheet" crossorigin href="./assets/neo-Byxhkn4l.css">
+  <script type="module" crossorigin src="./assets/neo-xq0xUy1u.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/WhaleGirlCharacter-BVZa6pUT.js">
+  <link rel="modulepreload" crossorigin href="./assets/hero-CJaJL3h3.js">
+  <link rel="stylesheet" crossorigin href="./assets/neo-DQpkAYGk.css">
 </head>
 <body data-phase="load">
 <canvas id="gl" aria-label="霓虹涩谷游戏画面"></canvas>
 <section id="load"><b>霓虹涩谷</b><div><i id="load-bar"></i></div><span id="load-text">载入中</span></section>
 <section id="title">
-  <h1>霓虹<br>涩谷</h1>
-  <p>五个人的声音被锁在天台上。<br>戴上面具，把它们还给这座城。</p>
-  <button id="start">今晚开工</button><small id="start-note">鲸鲸正在换装</small>
-  <dl><dt>WASD</dt><dd>移动</dd><dt>左键</dt><dd>钩索</dd><dt>空格</dt><dd>跳，按住滑翔</dd><dt>Shift</dt><dd>冲刺，空中俯冲</dd><dt>E</dt><dd>取走</dd><dt>Q</dt><dd>黑潮停电</dd></dl>
-  <footer>楼体轮廓：国土交通省 Project PLATEAU 加工 · 路口尺寸 © OpenStreetMap contributors</footer>
+  <h1>霓虹涩谷</h1>
+  <div id="intro">
+    <p>五个人的声音被锁在天台上。戴上面具，把它们还给这座城。</p>
+    <button id="start"><span>今晚开工</span></button><small id="start-note">鲸鲸正在换装</small>
+  </div>
+  <dl><div><dt>WASD</dt><dd>移动</dd></div><div><dt>左键</dt><dd>钩索</dd></div><div><dt>空格</dt><dd>跳，按住滑翔</dd></div><div><dt>Shift</dt><dd>冲刺，空中俯冲</dd></div><div><dt>E</dt><dd>取走</dd></div><div><dt>Q</dt><dd>停电</dd></div></dl>
+  <footer>楼体轮廓：国土交通省 Project PLATEAU 加工　路口尺寸 © OpenStreetMap contributors</footer>
 </section>
 <div id="hud">
-  <div id="task"><b><span id="count">0</span><em>/5</em></b><span id="goal">从天台取回被锁住的声音</span></div>
+  <div id="task"><div id="wave" role="img" aria-label="已取回的声音"><i></i><i></i><i></i><i></i><i></i></div><p><span id="goal">从天台取回被锁住的声音</span><b><span id="count">0</span> / 5</b></p></div>
   <div id="stars" aria-label="警戒星级"></div>
   <div id="marks"></div>
   <div id="reticle"><i></i></div>
