@@ -8,6 +8,24 @@ type View = keyof typeof views;
 const faces = { neutral: "平静", happy: "微笑", surprised: "惊讶", angry: "生气" };
 type Face = keyof typeof faces;
 
+/** The stage's gradient and floor shadow, painted inside the canvas so hair edges blend with it. */
+function paintBackdrop() {
+  const size = 512;
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext("2d")!;
+  const ellipse = (x: number, y: number, rx: number, ry: number, stops: [number, string][]) => {
+    ctx.setTransform(rx * size, 0, 0, ry * size, x * size, y * size);
+    const fill = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+    for (const [at, color] of stops) fill.addColorStop(at, color);
+    ctx.fillStyle = fill;
+    ctx.fillRect(-x / rx, -y / ry, 1 / rx, 1 / ry);
+  };
+  ellipse(.5, .74, .707, 1.047, [[0, "#f8f7fe"], [.75, "#d3def0"], [1, "#b2c3e2"]]);
+  ellipse(.5, .95, .28, .046, [[0, "rgba(32,55,114,.22)"], [1, "rgba(32,55,114,0)"]]);
+  return canvas;
+}
+
 export default function ModelViewer() {
   const [model, select] = useState(MODELS[0]);
   const [linked, setLinked] = useState(false);
@@ -60,6 +78,10 @@ function Stage({ model }: { model: ModelEntry }) {
       el.appendChild(renderer.domElement);
       cleanups.push(() => { renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); });
       const scene = new THREE.Scene();
+      const backdrop = new THREE.CanvasTexture(paintBackdrop());
+      backdrop.colorSpace = THREE.SRGBColorSpace;
+      scene.background = backdrop;
+      cleanups.push(() => backdrop.dispose());
       const camera = new THREE.PerspectiveCamera(28, 1, 0.02, 60);
       const controls = new OrbitControls(camera, renderer.domElement);
       cleanups.push(() => controls.dispose());
@@ -87,6 +109,26 @@ function Stage({ model }: { model: ModelEntry }) {
       const bone = (n: import("@pixiv/three-vrm").VRMHumanBoneName) => v.humanoid.getNormalizedBoneNode(n);
       for (const mat of v.materials ?? []) {
         if (!(mat instanceof MToonMaterial)) continue;
+        if (mat.name.startsWith("Cast_hair")) {
+          // Strand tips are cut out of flat cards. Alpha to coverage smooths the cut edges, and the
+          // canvas keeps its own alpha so those edges never let the page show through. Centroid
+          // sampling stops a card seen edge-on from reading past its strip of the texture.
+          mat.alphaToCoverage = true;
+          mat.blending = THREE.CustomBlending;
+          mat.blendSrc = THREE.OneFactor;
+          mat.blendDst = THREE.ZeroFactor;
+          mat.blendSrcAlpha = THREE.ZeroFactor;
+          mat.blendDstAlpha = THREE.OneFactor;
+          const centroid = (code: string) => code.replace(
+            /\bvarying (vec[23]) (vUv|vNormal|vViewPosition);/g, "centroid varying $1 $2;");
+          mat.vertexShader = centroid(mat.vertexShader);
+          mat.fragmentShader = centroid(mat.fragmentShader);
+          for (const tex of [mat.map, mat.shadeMultiplyTexture]) {
+            if (!tex) continue;
+            tex.anisotropy = 8;
+            tex.needsUpdate = true;
+          }
+        }
         if (/skin|head|mouth/i.test(mat.name)) {
           const marker = "col += totalEmissiveRadiance;";
           mat.fragmentShader = mat.fragmentShader.replace(marker,
