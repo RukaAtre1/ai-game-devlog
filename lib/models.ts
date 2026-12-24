@@ -10,24 +10,24 @@ export type ModelEntry = {
 };
 
 const stills = (id: string) => [["three", "全身"], ["bust", "半身"], ["face", "面部"], ["back", "背面"]]
-  .map(([view, label]) => ({ src: `/characters/shots/${id}/v4-${view}.webp`, label }));
+  .map(([view, label]) => ({ src: `/characters/shots/${id}/v5-${view}.webp`, label }));
 
 export const MODELS: ModelEntry[] = [
   { id: "gpt-dragon", name: "白龙娘", role: "订阅沙龙主人", vrm: "/characters/gpt-dragon.web.vrm",
-    detail: "第四版重做了服装和头发。开衩长裙外罩拖地长袍，裙边层层垂落，腰间系银链、玫瑰与流苏，龙尾鳞片和翼骨也重新塑形。",
-    specs: "107,390 三角面 · 9.2 MB · 27 条弹簧骨链",
+    detail: "第五版重做了头发。发丝逐缕分明，发梢自然散开，去掉了塑料般的反光。开衩长裙外罩拖地长袍，裙边层层垂落，腰间系银链、玫瑰与流苏，龙尾鳞片和翼骨也重新塑形。",
+    specs: "113,510 三角面 · 9.8 MB · 27 条弹簧骨链",
     stills: stills("gpt-dragon") },
   { id: "jemini", name: "基米妮", role: "车站巡查员", vrm: "/characters/jemini.web.vrm",
-    detail: "第四版重做了服装和头发。三层荷边白裙外裹藏青金边短裙，尖角衣摆坠着四角星，搭配堆堆袜和从蓝过渡到粉紫的长发。",
-    specs: "97,038 三角面 · 9.9 MB · 27 条弹簧骨链",
+    detail: "第五版重做了头发。发丝逐缕分明，发梢自然散开，去掉了塑料般的反光。三层荷边白裙外裹藏青金边短裙，尖角衣摆坠着四角星，搭配堆堆袜和从蓝过渡到粉紫的长发。",
+    specs: "105,270 三角面 · 10.5 MB · 27 条弹簧骨链",
     stills: stills("jemini") },
   { id: "claude", name: "克劳德大小姐", role: "名侦探", vrm: "/characters/claude.web.vrm",
-    detail: "第四版重做了服装和头发。百褶衬裙、蕾丝边、黑色裙片与垂坠罩裙层层相叠，长发加入细发丝，发间别一朵菊花。",
-    specs: "89,772 三角面 · 9.3 MB · 25 条弹簧骨链",
+    detail: "第五版重做了头发。发丝逐缕分明，发梢自然散开，去掉了塑料般的反光。百褶衬裙、蕾丝边、黑色裙片与垂坠罩裙层层相叠，长发加入细发丝，发间别一朵菊花。",
+    specs: "97,416 三角面 · 10.0 MB · 25 条弹簧骨链",
     stills: stills("claude") },
   { id: "doubao", name: "豆包", role: "汐见坂高中广播部", vrm: "/characters/doubao.web.vrm",
-    detail: "第四版重做了发型和衣服。侧分短发从额前斜扫而过，麻花纹毛衣、罗纹红围巾和车线牛仔裤都有了细节，个子依旧圆圆矮矮。",
-    specs: "43,897 三角面 · 5.8 MB · 2 条弹簧骨链",
+    detail: "第五版重做了头发。侧分短发从额前斜扫而过，发丝细密哑光，麻花纹毛衣、罗纹红围巾和车线牛仔裤都有了细节，个子依旧圆圆矮矮。",
+    specs: "43,897 三角面 · 6.1 MB · 2 条弹簧骨链",
     stills: stills("doubao") },
   { id: "jingjing", name: "鲸鲸", role: "怪盗「大肥鱼」", vrm: "/game/assets/characters/whale-girl/DeepSeek-chan.web.vrm",
     accessory: { src: "/characters/mask-phantom.glb", node: "mask_phantom", label: "怪盗面具" },
