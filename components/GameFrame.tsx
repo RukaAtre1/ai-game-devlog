@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 
 const builds = [
-  { id: "neo", label: "霓虹涩谷", en: "NEON SHIBUYA", src: "/game/neo.html", note: "一万五千栋楼的赛博涩谷。左键钩索，空格滑翔，从五个天台取回被锁住的声音，再飞进鲸鱼的歌里。" },
+  { id: "neo", label: "霓虹涩谷", en: "NEON SHIBUYA", src: "/game/neo.html", note: "一万五千栋楼的赛博涩谷。点一下楼就能钩过去，跳起来能滑翔。从五个天台取回被锁住的声音，再飞进鲸鱼的歌里。" },
   { id: "opening", label: "序 · 天台球场", en: "OPENING", src: "/game/opening.html", note: "回潮街蓝调时刻：从天台跃上高架电车，或走红色螺旋梯进站。鲸鲸的第一夜。" },
   { id: "act-01", label: "折光展馆《中心街百味图》", en: "ACT 01", src: "/game/act-01.html", note: "从雨廊进入折光展馆，带走长卷，再从雨廊或员工通道撤离。" },
   { id: "prologue", label: "序章《潮汐之眼》", en: "PROLOGUE", src: "/game/index.html", note: "灰盒试玩版：深夜电波、咖啡馆的委托、中心街筹备，23:00 潜入折光展馆取回蓝宝石胸针。" },
