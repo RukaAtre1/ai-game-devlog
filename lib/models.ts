@@ -9,25 +9,26 @@ export type ModelEntry = {
   accessory?: { src: string; node: string; label: string };
 };
 
+const stills = (id: string) => [["three", "全身"], ["bust", "半身"], ["face", "面部"], ["back", "背面"]]
+  .map(([view, label]) => ({ src: `/characters/shots/${id}/v4-${view}.webp`, label }));
+
 export const MODELS: ModelEntry[] = [
   { id: "gpt-dragon", name: "白龙娘", role: "订阅沙龙主人", vrm: "/characters/gpt-dragon.web.vrm",
-    detail: "第三版改用鲸鲸的脸和骨骼重做。银白长发和开襟长裙，转到背面看翼膜和鳞尾，侧面可以看清龙角的环纹。",
-    specs: "80,599 三角面 · 8.0 MB · 27 条弹簧骨链" },
+    detail: "第四版重做了服装和头发。开衩长裙外罩拖地长袍，裙边层层垂落，腰间系银链、玫瑰与流苏，龙尾鳞片和翼骨也重新塑形。",
+    specs: "107,390 三角面 · 9.2 MB · 27 条弹簧骨链",
+    stills: stills("gpt-dragon") },
   { id: "jemini", name: "基米妮", role: "车站巡查员", vrm: "/characters/jemini.web.vrm",
-    detail: "第三版改用鲸鲸的脸和骨骼重做。留意一红一金的眼睛、发间的四角星，以及从蓝过渡到粉紫的长发和猫尾。",
-    specs: "72,114 三角面 · 8.7 MB · 27 条弹簧骨链" },
+    detail: "第四版重做了服装和头发。三层荷边白裙外裹藏青金边短裙，尖角衣摆坠着四角星，搭配堆堆袜和从蓝过渡到粉紫的长发。",
+    specs: "97,038 三角面 · 9.9 MB · 27 条弹簧骨链",
+    stills: stills("jemini") },
   { id: "claude", name: "克劳德大小姐", role: "名侦探", vrm: "/characters/claude.web.vrm",
     detail: "第四版重做了服装和头发。百褶衬裙、蕾丝边、黑色裙片与垂坠罩裙层层相叠，长发加入细发丝，发间别一朵菊花。",
     specs: "89,772 三角面 · 9.3 MB · 25 条弹簧骨链",
-    stills: [
-      { src: "/characters/shots/claude/v4-three.webp", label: "全身" },
-      { src: "/characters/shots/claude/v4-bust.webp", label: "半身" },
-      { src: "/characters/shots/claude/v4-face.webp", label: "面部" },
-      { src: "/characters/shots/claude/v4-back.webp", label: "背面" },
-    ] },
+    stills: stills("claude") },
   { id: "doubao", name: "豆包", role: "汐见坂高中广播部", vrm: "/characters/doubao.web.vrm",
-    detail: "第三版改用鲸鲸的脸和骨骼重做，个子更矮。齐颌短发、宽袖毛衣、卷边长裤，红围巾的两端会随走路摆动。",
-    specs: "33,407 三角面 · 6.0 MB · 8 条弹簧骨链" },
+    detail: "第四版重做了发型和衣服。侧分短发从额前斜扫而过，麻花纹毛衣、罗纹红围巾和车线牛仔裤都有了细节，个子依旧圆圆矮矮。",
+    specs: "43,897 三角面 · 5.8 MB · 2 条弹簧骨链",
+    stills: stills("doubao") },
   { id: "jingjing", name: "鲸鲸", role: "怪盗「大肥鱼」", vrm: "/game/assets/characters/whale-girl/DeepSeek-chan.web.vrm",
     accessory: { src: "/characters/mask-phantom.glb", node: "mask_phantom", label: "怪盗面具" },
     detail: "保留原版鲸鲸。白壳半面具随头部运动，可以单独开关。外套仍在选稿。",
