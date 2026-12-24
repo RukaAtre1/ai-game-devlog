@@ -188,7 +188,7 @@ function Stage({ model }: { model: ModelEntry }) {
     return () => { disposed = true; cleanups.reverse().forEach(fn => fn()); };
   }, [model, attempt]);
 
-  return <section className="mv" aria-label={model.name + "模型"}>
+  return <><section className="mv" aria-label={model.name + "模型"}>
     <div ref={host} className="mv-stage" data-state={state}>
       {state === "loading" && <span role="status">正在载入{model.name} {Math.round(progress * 100)}%</span>}
       {state === "error" && <button onClick={() => setAttempt(n => n + 1)}>加载失败，点击重试</button>}
@@ -215,5 +215,14 @@ function Stage({ model }: { model: ModelEntry }) {
       </fieldset>
       <small>{model.specs}</small>
     </div>
-  </section>;
+  </section>
+  {model.stills && <section className="mv-stills" aria-label={model.name + "渲染图"}>
+    <h3>Blender 渲染图</h3>
+    <div>
+      {model.stills.map(s => <figure key={s.src}>
+        <a href={s.src}><img src={s.src} alt={model.name + s.label} loading="lazy" /></a>
+        <figcaption>{s.label}</figcaption>
+      </figure>)}
+    </div>
+  </section>}</>;
 }
