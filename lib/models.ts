@@ -5,6 +5,7 @@ export type ModelEntry = {
   vrm: string;
   detail: string;
   specs: string;
+  stills?: { src: string; label: string }[];
   accessory?: { src: string; node: string; label: string };
 };
 
@@ -16,8 +17,14 @@ export const MODELS: ModelEntry[] = [
     detail: "第三版改用鲸鲸的脸和骨骼重做。留意一红一金的眼睛、发间的四角星，以及从蓝过渡到粉紫的长发和猫尾。",
     specs: "72,114 三角面 · 8.7 MB · 27 条弹簧骨链" },
   { id: "claude", name: "克劳德大小姐", role: "名侦探", vrm: "/characters/claude.web.vrm",
-    detail: "第三版改用鲸鲸的脸和骨骼重做。及膝长发分成几十束，后脑编成一圈发辫，白色披肩和罩裙下露出黑、橘两层。",
-    specs: "78,904 三角面 · 8.9 MB · 32 条弹簧骨链" },
+    detail: "第四版重做了服装和头发。百褶衬裙、蕾丝边、黑色裙片与垂坠罩裙层层相叠，长发加入细发丝，发间别一朵菊花。",
+    specs: "89,772 三角面 · 9.3 MB · 25 条弹簧骨链",
+    stills: [
+      { src: "/characters/shots/claude/v4-three.webp", label: "全身" },
+      { src: "/characters/shots/claude/v4-bust.webp", label: "半身" },
+      { src: "/characters/shots/claude/v4-face.webp", label: "面部" },
+      { src: "/characters/shots/claude/v4-back.webp", label: "背面" },
+    ] },
   { id: "doubao", name: "豆包", role: "汐见坂高中广播部", vrm: "/characters/doubao.web.vrm",
     detail: "第三版改用鲸鲸的脸和骨骼重做，个子更矮。齐颌短发、宽袖毛衣、卷边长裤，红围巾的两端会随走路摆动。",
     specs: "33,407 三角面 · 6.0 MB · 8 条弹簧骨链" },

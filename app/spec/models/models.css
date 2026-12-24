@@ -21,6 +21,12 @@
 .mv button:hover {border-color:var(--cyan)}
 .mv button[aria-pressed="true"] {background:#a9e7ff;color:#061837;font-weight:600}
 .mv-tools small {color:#aab6e0;font-size:12px}
+.mv-stills {margin-top:30px}
+.mv-stills h3 {font-size:20px;margin:0 0 12px}
+.mv-stills div {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.mv-stills figure {margin:0}
+.mv-stills img {display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:12px}
+.mv-stills figcaption {font-size:13px;color:var(--muted);margin-top:6px}
 .mdl-archive {margin-top:26px;border-top:1px solid var(--line);padding:14px 0}
 .mdl-archive summary {cursor:pointer;color:var(--cyan)}
 .mdl-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
@@ -32,6 +38,7 @@
  .mv-list {gap:0 15px;margin-bottom:12px}
  .mv-list a {font-size:14px;padding:6px 0}
  .mv {display:block}
+ .mv-stills div {grid-template-columns:repeat(2,minmax(0,1fr))}
  .mv-stage {height:min(51dvh,510px);min-height:315px}
  .mv-stage:after {font-size:10px;left:10px;top:6px}
  .mv-tools {margin:12px auto}
