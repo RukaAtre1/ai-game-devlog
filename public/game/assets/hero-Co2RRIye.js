@@ -1,4 +1,4 @@
-import{d as O,am as Le,a0 as ye,a3 as ue,Z as A,_ as Y,V as E,r as W,Y as ee,aL as xe,t as Oe,C as N,b as D,v as Te,f as ie,ah as Me,g as te,$ as pe,aM as ze,j as ve,k as Ge,m as $,L as $e,T as le,p as we,B as Ke,n as V,l as Z,o as Ce,a2 as Ve,ae as Ye,M as fe,c as Re,h as je,D as Qe}from"./WhaleGirlCharacter-DYU-3YK8.js";const ke={name:"CopyShader",uniforms:{tDiffuse:{value:null},opacity:{value:1}},vertexShader:`
+import{d as O,am as Le,a0 as ye,a3 as ue,Z as A,_ as Y,V as E,r as W,Y as ee,aM as xe,t as Oe,C as N,b as D,v as Te,f as ie,ah as Me,g as te,$ as pe,aN as ze,j as ve,k as Ge,m as $,L as $e,T as le,p as we,B as Ke,n as V,l as Z,o as Ce,a2 as Ve,ae as Ye,M as fe,c as Re,h as je,D as Qe}from"./WhaleGirlCharacter-BK0wblle.js";const ke={name:"CopyShader",uniforms:{tDiffuse:{value:null},opacity:{value:1}},vertexShader:`
 
 		varying vec2 vUv;
 
