@@ -7,8 +7,10 @@
 .mv-list a:hover,.mv-list a[aria-current] {color:var(--cyan);border-bottom-color:currentColor}
 .mv {display:grid;grid-template-columns:minmax(0,1fr) 318px;gap:32px;align-items:center}
 .mv-stage {isolation:isolate;position:relative;display:grid;place-items:center;overflow:hidden;min-width:0;height:clamp(510px,68dvh,810px);border-radius:18px;background:radial-gradient(ellipse at 50% 74%,#f8f7fe,#d3def0 75%,#b2c3e2);color:#263858}
-.mv-stage:before {content:"";position:absolute;inset:90% 20% 0;background:radial-gradient(ellipse at center,rgba(32,55,114,.22),transparent 65%);z-index:-1}
 .mv-stage:after {content:"拖动旋转　·　滚轮或双指缩放";pointer-events:none;position:absolute;top:12px;left:16px;font-size:12px;color:#43537c}
+.mv-stage:not([data-state="ready"]):after {content:none}
+.mv-poster {position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.mv-open,.mv button.mv-open {position:absolute;top:12px;right:12px;margin:0;padding:10px 18px;border-radius:999px;background:#111e46;color:#f5f7ff;font-size:15px;white-space:nowrap}
 .mv-stage canvas {position:absolute;inset:0;width:100%!important;height:100%!important;cursor:grab;touch-action:none}
 .mv-stage canvas:active {cursor:grabbing}
 .mv-role {color:var(--gold);font-size:14px;letter-spacing:.08em}
@@ -27,6 +29,8 @@
 .mv-stills figure {margin:0}
 .mv-stills img {display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:12px}
 .mv-stills figcaption {font-size:13px;color:var(--muted);margin-top:6px}
+.mv-stills .mv-sheet {margin-top:18px}
+.mv-stills .mv-sheet img {aspect-ratio:auto}
 .mdl-archive {margin-top:26px;border-top:1px solid var(--line);padding:14px 0}
 .mdl-archive summary {cursor:pointer;color:var(--cyan)}
 .mdl-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
