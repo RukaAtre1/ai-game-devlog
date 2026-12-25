@@ -27,17 +27,8 @@ npm run dev
 
 ## 试玩（游戏构建）
 
-`/play` 首个标签和 `/game/act-01.html` 提供折光展馆长卷试玩。从 `C:\Agents\shibuya-night` 运行 `npm run build`，再运行 `node tools/review/package-vercel-scroll.mjs C:/Agents/ai-game-devlog/public/game`。发布时提交新入口、引用的构建输出、长卷贴图和展馆 GLB。字体、网页 VRM 和许可由现有 `public/game/` 提供。
+`/play` 只嵌入一个游戏：晴空涩谷（`public/game/city.html`），来自 `RukaAtre1/shibuya-night` 的 `neo-shibuya` 分支。更新方法：在游戏仓库 `npm run build`，把 `dist/` 里的 `city.html`、`assets/city*`、`assets/city/`、`fonts/city-*` 拷进 `public/game/`，删掉旧的 `assets/city-*`。
 
-下方是旧入口的镜像方式。更新旧入口时应保留 ACT 01 的独立入口和运行资源，或在镜像后重新运行上述打包脚本。
+`character-preview.html` 和 `assets/characters/whale-girl/` 是角色页在用的，不要动。
 
-`/play` 页面嵌入 `public/game/` 里的游戏静态构建，来自 `RukaAtre1/shibuya-night`（当前版本 0ed59a5；`index.html` 是序章，`classic.html` 是原雨夜小街）。更新方法：
-
-```bash
-cd shibuya-night && npm ci && npm run build
-rm -rf ../ai-game-devlog/public/game && cp -r dist ../ai-game-devlog/public/game
-# 不放模型工作台和 4K 原模型
-rm -f ../ai-game-devlog/public/game/character-preview.html ../ai-game-devlog/public/game/assets/characters/whale-girl/DeepSeek-chan.vrm ../ai-game-devlog/public/game/assets/character-*
-# 也不放街区样板预览
-rm -rf ../ai-game-devlog/public/game/block-preview.html ../ai-game-devlog/public/game/assets/environment ../ai-game-devlog/public/game/assets/block-*.js
-```
+更早的试玩（霓虹涩谷、天台球场、折光展馆、序章、雨后中心街、Sky）2026-12-25 从网站上撤下，构建好的文件在本仓库的分支 `archive/older-games`，源码在游戏仓库的同名分支（折光展馆的源码不在那里，只有构建好的文件）。
