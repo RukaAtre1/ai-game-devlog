@@ -8,7 +8,7 @@ type View = keyof typeof views;
 const faces = { neutral: "平静", happy: "微笑", surprised: "惊讶", angry: "生气" };
 type Face = keyof typeof faces;
 
-/** The stage's gradient and floor shadow, painted inside the canvas so hair edges blend with it. */
+/** The stage's gradient, painted inside the canvas so hair edges blend with it. */
 function paintBackdrop() {
   const size = 512;
   const canvas = document.createElement("canvas");
@@ -22,7 +22,18 @@ function paintBackdrop() {
     ctx.fillRect(-x / rx, -y / ry, 1 / rx, 1 / ry);
   };
   ellipse(.5, .74, .707, 1.047, [[0, "#f8f7fe"], [.75, "#d3def0"], [1, "#b2c3e2"]]);
-  ellipse(.5, .95, .28, .046, [[0, "rgba(32,55,114,.22)"], [1, "rgba(32,55,114,0)"]]);
+  return canvas;
+}
+
+function paintFloorShadow() {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 128;
+  const ctx = canvas.getContext("2d")!;
+  const fill = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+  fill.addColorStop(0, "rgba(32,55,114,.34)");
+  fill.addColorStop(1, "rgba(32,55,114,0)");
+  ctx.fillStyle = fill;
+  ctx.fillRect(0, 0, 128, 128);
   return canvas;
 }
 
@@ -49,7 +60,8 @@ export default function ModelViewer() {
 
 function Stage({ model }: { model: ModelEntry }) {
   const host = useRef<HTMLDivElement>(null);
-  const [state, setState] = useState<"loading" | "ready" | "error">("loading");
+  // The picture is there from the start; the 3D model only loads when asked for, so a phone never waits on it.
+  const [state, setState] = useState<"picture" | "loading" | "ready" | "error">("picture");
   const [progress, setProgress] = useState(0);
   const [attempt, setAttempt] = useState(0);
   const [face, setFace] = useState<Face>("neutral");
@@ -61,6 +73,7 @@ function Stage({ model }: { model: ModelEntry }) {
   const position = useRef<(view: View) => void>(() => {});
   useEffect(() => { values.current = { face, spin, show, walk }; }, [face, spin, show, walk]);
   useEffect(() => {
+    if (!attempt) return;
     let disposed = false;
     const cleanups: (() => void)[] = [];
     setState("loading");
@@ -76,7 +89,12 @@ function Stage({ model }: { model: ModelEntry }) {
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       el.appendChild(renderer.domElement);
-      cleanups.push(() => { renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); });
+      const lost = () => { if (!disposed) setState("error"); };
+      renderer.domElement.addEventListener("webglcontextlost", lost);
+      cleanups.push(() => {
+        renderer.domElement.removeEventListener("webglcontextlost", lost);
+        renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove();
+      });
       const scene = new THREE.Scene();
       const backdrop = new THREE.CanvasTexture(paintBackdrop());
       backdrop.colorSpace = THREE.SRGBColorSpace;
@@ -97,15 +115,25 @@ function Stage({ model }: { model: ModelEntry }) {
       const rim = new THREE.DirectionalLight(0xbad4ff, .82);
       rim.position.set(3, 1, -3);
       scene.add(key, rim);
+      const onProgress = (e: ProgressEvent) => { if (!disposed && e.total) setProgress(Math.min(1, e.loaded / e.total)); };
+      if (model.sheet) {
+        const [{ loadAvatar }, { light, lightFrom }] = await Promise.all([import("@/lib/avatar/avatar"), import("@/lib/avatar/toon")]);
+        const avatar = await loadAvatar(model.vrm, onProgress);
+        if (disposed) { avatar.dispose(); return; }
+        cleanups.push(() => avatar.dispose());
+        run(avatar.vrm, (dt, o) => {
+          renderer.getDrawingBufferSize(light.uRes.value);
+          lightFrom(camera, controls.target);
+          avatar.update(dt, { walk: o.walk, mood: o.face });
+        });
+        return;
+      }
       const loader = new GLTFLoader();
       loader.register((p) => new VRMLoaderPlugin(p));
-      const gltf = await loader.loadAsync(model.vrm, (e) => {
-        if (!disposed && e.total) setProgress(e.loaded / e.total);
-      });
+      const gltf = await loader.loadAsync(model.vrm, onProgress);
       const v = gltf.userData.vrm as import("@pixiv/three-vrm").VRM;
       if (disposed) { VRMUtils.deepDispose(v.scene); return; }
       cleanups.push(() => VRMUtils.deepDispose(v.scene));
-      scene.add(v.scene);
       const bone = (n: import("@pixiv/three-vrm").VRMHumanBoneName) => v.humanoid.getNormalizedBoneNode(n);
       for (const mat of v.materials ?? []) {
         if (!(mat instanceof MToonMaterial)) continue;
@@ -166,46 +194,10 @@ function Stage({ model }: { model: ModelEntry }) {
       v.scene.updateMatrixWorld(true);
       v.springBoneManager?.reset();
       v.update(0);
-      const bounds = new THREE.Box3().setFromObject(v.scene, true);
-      const height = bounds.max.y - bounds.min.y;
-      const eyes = bone("leftEye")?.getWorldPosition(new THREE.Vector3()).y ?? height * .87;
-      let current: View = "front";
-      function frame(mode: View) {
-        current = mode;
-        const face = mode === "face";
-        const half = Math.tan(camera.fov * Math.PI / 360);
-        const width = model.id === "gpt-dragon" ? 1.47 : 1.1;
-        const distance = face ? Math.max(.51, .43 / camera.aspect) / (2 * half)
-          : Math.max(1.12 * height, width / camera.aspect) / (2 * half);
-        const y = face ? eyes + .027 : bounds.min.y + height * .51;
-        controls.target.set(0, y, 0);
-        camera.position.set(mode === "side" ? distance : 0, y + (face ? .01 : .14),
-          mode === "side" ? 0 : mode === "back" ? -distance : distance);
-        controls.update();
-      }
-      position.current = frame;
-      function fit() {
-        if (!el || !el.clientHeight) return;
-        camera.aspect = el.clientWidth / el.clientHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(el.clientWidth, el.clientHeight);
-        frame(current);
-      }
-      const observer = new ResizeObserver(fit);
-      observer.observe(el);
-      cleanups.push(() => observer.disconnect());
-      fit();
-      setState("ready");
-      const clock = new THREE.Clock();
-      let raf = 0, time = 0, motion = 0;
-      function tick() {
-        if (disposed) return;
-        const dt = Math.min(clock.getDelta(), .04);
+      let time = 0, motion = 0;
+      run(v, (dt, options) => {
         time += dt;
-        const options = values.current;
         motion = THREE.MathUtils.damp(motion, options.walk ? 1 : 0, 9, dt);
-        controls.autoRotate = options.spin;
-        controls.update();
         if (mask) mask.visible = options.show;
         const gait = Math.sin(time * 6.7) * motion;
         bone("chest")!.rotation.x = Math.sin(time * 1.6) * .013;
@@ -218,11 +210,64 @@ function Stage({ model }: { model: ModelEntry }) {
         for (const f of Object.keys(faces)) v.expressionManager?.setValue(f, options.face === f ? 1 : 0);
         v.expressionManager?.setValue("blink", Math.max(0, Math.sin(time * 1.38)) ** 72);
         v.update(dt);
-        renderer.render(scene, camera);
-        raf = requestAnimationFrame(tick);
+      });
+
+      /** Frames the character, then moves and draws it until the stage closes. */
+      function run(v: import("@pixiv/three-vrm").VRM, animate: (dt: number, options: typeof values.current) => void) {
+        if (!el) return;
+        scene.add(v.scene);
+        v.scene.updateMatrixWorld(true);
+        const bounds = new THREE.Box3().setFromObject(v.scene, true);
+        const height = bounds.max.y - bounds.min.y;
+        const eyes = v.humanoid.getNormalizedBoneNode("leftEye")?.getWorldPosition(new THREE.Vector3()).y ?? height * .87;
+        const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 1.25), new THREE.MeshBasicMaterial({
+          map: new THREE.CanvasTexture(paintFloorShadow()), transparent: true, depthWrite: false,
+        }));
+        shadow.rotation.x = -Math.PI / 2;
+        shadow.position.y = bounds.min.y;
+        scene.add(shadow);
+        cleanups.push(() => { shadow.geometry.dispose(); shadow.material.map?.dispose(); shadow.material.dispose(); });
+        let current: View = "front";
+        function frame(mode: View) {
+          current = mode;
+          const face = mode === "face";
+          const half = Math.tan(camera.fov * Math.PI / 360);
+          const width = model.width ?? 1.1;
+          const distance = face ? Math.max(.51, .43 / camera.aspect) / (2 * half)
+            : Math.max(1.12 * height, width / camera.aspect) / (2 * half);
+          const y = face ? eyes + .027 : bounds.min.y + height * .51;
+          controls.target.set(0, y, 0);
+          camera.position.set(mode === "side" ? distance : 0, y + (face ? .01 : .14),
+            mode === "side" ? 0 : mode === "back" ? -distance : distance);
+          controls.update();
+        }
+        position.current = frame;
+        function fit() {
+          if (!el || !el.clientHeight) return;
+          camera.aspect = el.clientWidth / el.clientHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(el.clientWidth, el.clientHeight);
+          frame(current);
+        }
+        const observer = new ResizeObserver(fit);
+        observer.observe(el);
+        cleanups.push(() => observer.disconnect());
+        fit();
+        setState("ready");
+        const clock = new THREE.Clock();
+        let raf = 0;
+        function tick() {
+          if (disposed) return;
+          const dt = Math.min(clock.getDelta(), .04);
+          controls.autoRotate = values.current.spin;
+          controls.update();
+          animate(dt, values.current);
+          renderer.render(scene, camera);
+          raf = requestAnimationFrame(tick);
+        }
+        cleanups.push(() => cancelAnimationFrame(raf));
+        tick();
       }
-      cleanups.push(() => cancelAnimationFrame(raf));
-      tick();
     }
     start().catch((error) => {
       if (!disposed) { console.error(error); setState("error"); }
@@ -232,8 +277,10 @@ function Stage({ model }: { model: ModelEntry }) {
 
   return <><section className="mv" aria-label={model.name + "模型"}>
     <div ref={host} className="mv-stage" data-state={state}>
-      {state === "loading" && <span role="status">正在载入{model.name} {Math.round(progress * 100)}%</span>}
-      {state === "error" && <button onClick={() => setAttempt(n => n + 1)}>加载失败，点击重试</button>}
+      {state !== "ready" && <img className="mv-poster" src={model.poster} alt={model.name + "全身"} />}
+      {state === "picture" && <button className="mv-open" onClick={() => setAttempt(1)}>转动 3D 模型</button>}
+      {state === "loading" && <span className="mv-open" role="status">正在载入 3D 模型 {Math.round(progress * 100)}%</span>}
+      {state === "error" && <button className="mv-open" onClick={() => setAttempt(n => n + 1)}>3D 没能打开，点击重试</button>}
     </div>
     <div className="mv-tools">
       <div className="mv-role">{model.role}　/　待审</div>
@@ -259,12 +306,16 @@ function Stage({ model }: { model: ModelEntry }) {
     </div>
   </section>
   {model.stills && <section className="mv-stills" aria-label={model.name + "渲染图"}>
-    <h3>Blender 渲染图</h3>
+    <h3>{model.sheet ? "模型图片" : "Blender 渲染图"}</h3>
     <div>
       {model.stills.map(s => <figure key={s.src}>
         <a href={s.src}><img src={s.src} alt={model.name + s.label} loading="lazy" /></a>
         <figcaption>{s.label}</figcaption>
       </figure>)}
     </div>
+    {model.sheet && <figure className="mv-sheet">
+      <a href={model.sheet}><img src={model.sheet} alt={model.name + "的 2D 设定图"} loading="lazy" /></a>
+      <figcaption>对照的 2D 设定图</figcaption>
+    </figure>}
   </section>}</>;
 }
