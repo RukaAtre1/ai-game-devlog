@@ -36,7 +36,7 @@ export const MODELS: ModelEntry[] = [
     specs: "43,897 三角面 · 6.1 MB · 2 条弹簧骨链",
     poster: "/characters/shots/doubao/v5-three.webp", stills: stills("doubao") },
   { id: "jingjing", name: "鲸鲸", role: "怪盗「大肥鱼」", vrm: "/game/assets/characters/whale-girl/DeepSeek-chan.web.vrm",
-    accessory: { src: "/characters/mask-phantom.glb", node: "mask_phantom", label: "怪盗面具" },
+    accessory: { src: "/game/assets/characters/whale-girl/mask-phantom.glb", node: "mask_phantom", label: "怪盗面具" },
     detail: "保留原版鲸鲸。白壳半面具随头部运动，可以单独开关。外套仍在选稿。",
     specs: "面具 1,952 三角面 · 51 KB",
     poster: "/characters/shots/jingjing-phantom/01-front.webp" },

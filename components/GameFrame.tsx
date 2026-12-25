@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 
-const game = { label: "晴空涩谷", src: "/game/city.html", note: "从零重建的白天涩谷，像走进一张画。沿着商店街、天台球场和长阶找回鲸鱼的五段歌，天色会慢慢变成黄昏。" };
+const game = { label: "晴空涩谷", src: "/game/city.html", note: "趁天还亮，找回鲸鱼落在街上的五段歌。" };
 
 export default function GameFrame() {
   const [started, setStarted] = useState(false);
@@ -18,9 +18,8 @@ export default function GameFrame() {
 
   return (
     <div className="console">
-      <div className="console-tabs">
-        <span className="console-tab on">{game.label}</span>
-        <span className="console-spacer" />
+      <div className="console-bar">
+        <span className="console-title">{game.label}</span>
         <button className="console-tool" onClick={fullscreen} disabled={!started}>⛶ 全屏</button>
         <a className="console-tool" href={game.src} target="_blank" rel="noreferrer">↗ 新窗口</a>
       </div>

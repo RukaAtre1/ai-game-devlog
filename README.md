@@ -29,6 +29,8 @@ npm run dev
 
 `/play` 只嵌入一个游戏：晴空涩谷（`public/game/city.html`），来自 `RukaAtre1/shibuya-night` 的 `neo-shibuya` 分支。更新方法：在游戏仓库 `npm run build`，把 `dist/` 里的 `city.html`、`assets/city*`、`assets/city/`、`fonts/city-*` 拷进 `public/game/`，删掉旧的 `assets/city-*`。
 
-`character-preview.html` 和 `assets/characters/whale-girl/` 是角色页在用的，不要动。
+`character-preview.html` 和 `assets/characters/whale-girl/` 也供角色页使用。鲸鲸的 `.vrm` 供模型查看器读取，游戏读取压缩版 `.vrm.bin`。怪盗面具只保留这个目录里的 `mask-phantom.glb`，原来的 `/characters/mask-phantom.glb` 会自动跳转。
+
+提交前运行 `npm run check:game` 检查入口引用、旧版脚本和样式、模型及面具。有本次游戏的构建目录时，运行 `npm run check:game -- ../shibuya-night/dist` 还能逐个比对构建文件。检查只读，不会删除文件。
 
 更早的试玩（霓虹涩谷、天台球场、折光展馆、序章、雨后中心街、Sky）2026-12-25 从网站上撤下，构建好的文件在本仓库的分支 `archive/older-games`，源码在游戏仓库的同名分支（折光展馆的源码不在那里，只有构建好的文件）。
