@@ -141,13 +141,15 @@ export async function loadAvatar(url: string, onProgress?: (e: ProgressEvent) =>
     bone(name).quaternion.setFromEuler(euler.set(x + p[0] * ease, y + p[1] * ease, z + p[2] * ease)).multiply(rest.get(name) ?? none);
   };
 
-  // Skirt folds, wings and tail are extra joints beside the human skeleton.
+  // Skirt folds, wings, tail and cat ears are extra joints beside the human skeleton.
   const folds: { node: THREE.Object3D; angle: number }[] = [], tail: THREE.Object3D[] = [];
+  const ears: { node: THREE.Object3D; side: number; next: number; flick: number }[] = [];
   const wings: { node: THREE.Object3D; side: number; tip: boolean }[] = [];
   vrm.scene.traverse((o) => {
-    const [, kind, id] = /^(skirtlift|tail|wing[LR])(\d+)$/.exec(o.name) ?? [];
+    const [, kind, id] = /^(skirtlift|tail|wing[LR]|ear[LR])(\d+)$/.exec(o.name) ?? [];
     if (kind === "skirtlift") folds.push({ node: o, angle: Number(id) * Math.PI / 5 });
     else if (kind === "tail") tail[Number(id)] = o;
+    else if (kind?.startsWith("ear")) ears.push({ node: o, side: kind === "earL" ? 1 : -1, next: kind === "earL" ? 1.4 : 3.1, flick: 1 });
     else if (kind) wings.push({ node: o, side: kind === "wingL" ? 1 : -1, tip: id === "1" });
   });
 
@@ -241,6 +243,13 @@ export async function loadAvatar(url: string, onProgress?: (e: ProgressEvent) =>
         0.03 * grow * Math.sin(time * 0.8 - lag) * idle + 0.022 * grow * gait * Math.sin(phase * 2 - 0.9 - lag),
         0.055 * grow * Math.sin(time * 1.1 - lag) * idle - 0.085 * grow * gait * Math.sin(phase - 0.8 - i * 0.42) + trail[i], 0);
     });
+    // each ear listens for itself: a slow turn, and now and then a quick flick
+    for (const ear of ears) {
+      if (time > ear.next) { ear.flick = 0; ear.next = time + 2.5 + Math.random() * 5; }
+      ear.flick = Math.min(1, ear.flick + dt / 0.34);
+      const flick = Math.sin(Math.PI * ear.flick) * Math.sin(Math.PI * 3 * ear.flick), low = mood === "angry" ? 0.3 : mood === "surprised" ? -0.08 : 0;
+      ear.node.rotation.set(-0.5 * low + 0.03 * Math.sin(time * 0.7 + ear.side), ear.side * (0.10 * Math.sin(time * 0.37 + ear.side * 1.3) + 0.25 * flick), -ear.side * (0.035 * Math.sin(time * 0.9 + ear.side) + 0.16 * flick + low));
+    }
     if (time > nextBlink) {
       blink += dt / 0.16;
       if (blink >= 1) { blink = 0; nextBlink = time + 2 + Math.random() * 3.5; }
