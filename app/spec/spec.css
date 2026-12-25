@@ -21,7 +21,7 @@
 .sp-code{font-size:13px;color:var(--muted)!important;margin:0}
 .sp-quote{color:var(--gold)!important;margin:10px 0}
 .sp-side{font-size:12px;padding:2px 8px;border-radius:4px;font-weight:700}
-.sp-crew{background:#5cc8ff;color:#04122a}.sp-monolith{background:#ff7aa8;color:#2a0414}.sp-free{background:#f2c46b;color:#2a1a04}
+.sp-crew{background:#5cc8ff;color:#04122a}.sp-lost{background:#ff7aa8;color:#2a0414}.sp-free{background:#f2c46b;color:#2a1a04}
 .sp-skills{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
 .sp-skills li{border-left:3px solid var(--cyan);padding:2px 0 2px 12px}
 .sp-skills b{color:#fff}.sp-skills small{margin-left:8px;color:var(--muted);font-size:12px}

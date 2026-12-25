@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { readNovel, type Side } from "@/lib/novel";
-import { acts, episodes, premise } from "@/lib/season";
+import type { ReactNode } from "react";
+import { readNovel, type Block, type Side } from "@/lib/novel";
+import { acts, anchorOf, episodes, premise } from "@/lib/season";
 import { CHARACTERS } from "@/lib/spec";
 import "./novel.css";
 import "./outline.css";
@@ -20,18 +21,18 @@ function Outline() {
           <h1 id="season-title">半拍</h1>
           <p className="season-lead">{premise}</p>
         </div>
-        <div className="season-art" role="img" aria-label="夜色里，鲸鲸仰望无数大肥鱼汇成的蓝鲸" />
+        <div className="season-art" role="img" aria-label="黄昏的街道上空，一头蓝鲸慢慢游过，挡住了太阳" />
       </header>
       <div className="season-loop">
         <a href="/spec#doubao"><img src={doubao.portrait} alt="豆包，穿米色毛衣、系红围巾的广播部搭档" /></a>
         <div>
           <h2>一章怎么玩？</h2>
-          <p><b>白天</b>在回潮街跑腿、上学、躲同桌侦探，从闲话里找出今晚的目标。<b>黄昏</b>在大屏上发预告状，回工坊挑套件、定路线。<b>夜里</b>闯进对手的宫殿，用每个人的技能配合偷到手。脑子里的月光会一路吐槽和报答案，画面角落的「融合度」每章都在涨。</p>
+          <p><b>听</b>街坊说话。谁每次都只说同一句，谁就有一件事被撤回了。<b>偷</b>之前先发预告状，再混进一段不停重放的时间，在两遍之间的那半拍空隙里动手。<b>还</b>之前先问一句要不要，然后等人家说完。每赢一次，天气就变一次：黄昏，雨，夜，最后是雪。</p>
         </div>
       </div>
       <div className="season-index">
         <h2>章节大纲与玩法</h2>
-        <span>{acts.length} 幕 · {episodes.length} 章 · 含结局</span>
+        <span>{acts.length} 幕 · {episodes.length - 1} 章加尾声 · 含结局</span>
         <a href="#manuscript">读全文 ↓</a>
       </div>
       <nav className="season-nav" aria-label="按幕跳转">
@@ -46,9 +47,9 @@ function Outline() {
             <p>{act.when}　·　{act.goal}</p>
           </header>
           {act.episodes.map(ep => (
-            <section className="season-ep" id={`ep-${ep.no}`} key={ep.no}>
+            <section className="season-ep" id={anchorOf(ep)} key={ep.no}>
               <div className="season-synopsis">
-                <h4><a href={`#ep-${ep.no}`}><span>{ep.no}</span>{ep.title}</a></h4>
+                <h4><a href={`#ch-${episodes.indexOf(ep) + 1}`}><span>{ep.no}</span>{ep.title}</a></h4>
                 <small>{ep.location}</small>
                 <p>{ep.story}</p>
               </div>
@@ -77,13 +78,27 @@ function SideItem({ s }: { s: Side }) {
   }
   return (
     <figure className="nv-fig">
-      {s.sheet === null
+      {s.src
+        ? <img className="nv-pic" src={s.src} alt="" loading="lazy" />
+        : s.sheet < 0
         ? <div className="nv-pic nv-todo"><span>待画</span></div>
         : <div className="nv-pic" role="img" aria-label={s.caption}
             style={{ backgroundImage: `url(/story/reel-${s.sheet}.webp)`, backgroundPosition: `${(s.tile % 2) * 100}% ${Math.floor(s.tile / 2) * 100}%` }} />}
       <figcaption>{s.caption}</figcaption>
     </figure>
   );
+}
+
+/** **加粗** 之外没有别的标记。 */
+const bold = (text: string): ReactNode[] =>
+  text.split("**").map((t, i) => (i % 2 ? <strong key={i}>{t}</strong> : t));
+
+function Text({ b }: { b: Block }) {
+  if (b.kind === "break") return <hr className="nv-break" />;
+  if (b.kind === "card") return <blockquote className="nv-card">{bold(b.text)}</blockquote>;
+  if (b.kind === "when") return <p className="nv-when nv-mid">{b.text}</p>;
+  if (b.kind === "head") return <h3 className="nv-h3">{b.text}</h3>;
+  return <p>{bold(b.text)}</p>;
 }
 
 export default function Story() {
@@ -93,12 +108,12 @@ export default function Story() {
     <article className="nv">
       <Outline />
       <section id="manuscript" className="nv-archive">
-        <h2 className="nv-full">全文　·　约 {Math.round(words / 1000)} 千字</h2>
+        <h2 className="nv-full">全文　·　约 {(words / 10000).toFixed(1)} 万字</h2>
         <header className="nv-head">
-                    <nav className="nv-toc" aria-label="目录">
+          <nav className="nv-toc" aria-label="目录">
             {chapters.map((c) => <a key={c.id} href={`#${c.id}`}>{c.title}</a>)}
           </nav>
-          <p className="nv-legend">正文是剧情本身。右侧的插图只是示意，之后会按剧情重画；蓝框 <span className="nv-tag">玩法</span> 标的是这一段在游戏里怎么玩。</p>
+          <p className="nv-legend">正文是剧情本身，从头到尾都有剧透。插图有游戏画面、效果图和早先的分镜，之后会按剧情重画；蓝框 <span className="nv-tag">玩法</span> 标的是这一段在游戏里怎么玩。</p>
         </header>
 
         {chapters.map((c) => (
@@ -108,7 +123,7 @@ export default function Story() {
             {c.blocks.map((b, i) => (
               <div key={i} className="nv-row">
                 {b.side.length > 0 && <aside className="nv-side">{b.side.map((s, j) => <SideItem key={j} s={s} />)}</aside>}
-                <p>{b.text}</p>
+                <Text b={b} />
               </div>
             ))}
           </section>
