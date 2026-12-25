@@ -6,32 +6,43 @@
 <meta name="theme-color" content="#8ecbff">
 <link rel="icon" href="data:,">
 <title>晴空涩谷 · 怪盗鲸鲸</title>
-  <script type="module" crossorigin src="./assets/city-UzTmfc0V.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/city-CCcihh-c.css">
+  <script type="module" crossorigin src="./assets/city-FilMuuvf.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/city-D_9qrlPn.css">
 </head>
 <body data-phase="load">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-whale" viewBox="0 0 25 24"><path d="M1.6 13.4C1.6 8.6 5.6 5.4 10.6 5.4c4 0 6.7 2 7.9 5 .5 1.300 1.500 1.200 2-.1.300-.8.100-1.700-.7-2.300-.8-.6-1.300-1.500-1.300-2.600 1.300 0 2.300.4 2.900 1.200.7-.7 1.700-1 2.900-.8-.1 1.200-.7 2.100-1.600 2.600.5 3.700-.4 6.300-2.500 8-2.300 1.800-5.600 2.700-9.200 2.700-5.400 0-9.400-1.900-9.400-5.700z"/><circle cx="6.200" cy="12.200" r="1.150" fill="var(--eye,#fff6e3)"/></symbol>
+  <symbol id="i-jump" viewBox="0 0 24 24"><path d="M12 2.500 20 11.300h-4.700v3.600H8.700v-3.600H4zM8.700 17.200h6.600v2.900H8.700z"/></symbol>
+  <symbol id="i-glide" viewBox="0 0 24 24"><path d="M12 3.200c5.300 0 9.300 3.600 10.300 9.900-1.900-1.500-4-1.500-5.700.2-1.400-1.500-3.200-1.500-4.600 0-1.400-1.500-3.200-1.500-4.600 0-1.700-1.700-3.800-1.700-5.700-.2C2.700 6.800 6.700 3.200 12 3.200zM11 14.500h2v6.300h-2z"/></symbol>
+  <symbol id="i-hook" viewBox="0 0 24 24"><path d="M12 9.500v7.300M4.200 11.500c.200 5.300 3.300 8.700 7.800 8.700s7.600-3.400 7.800-8.700M4.200 11.500l-2 3M4.200 11.500l3.200 1.700M19.800 11.500l2 3M19.800 11.500l-3.200 1.700" fill="none" stroke="currentColor" stroke-width="2.700" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="5.700" r="2.900" fill="none" stroke="currentColor" stroke-width="2.600"/></symbol>
+  <symbol id="i-dive" viewBox="0 0 24 24"><path d="M12 21.500 4 12.700h4.700V3h6.600v9.700H20z"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9.200h4L12.500 4.500v15L7 14.800H3z"/><path class="wave" d="M15.800 8.700c1.900 1.900 1.900 4.700 0 6.600M18.600 6c3.300 3.300 3.300 8.700 0 12" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><path d="M2 17.500h20v2.300H2zM5.500 15.600a6.500 6.500 0 0 1 13 0zM11 3h2v3.600h-2zM3.300 7.300l1.400-1.400 2.500 2.500-1.400 1.400zM20.700 7.300l-1.400-1.400-2.500 2.500 1.400 1.400z"/></symbol>
+</defs></svg>
 <canvas id="gl" aria-label="晴空涩谷游戏画面"></canvas>
 <section id="load"><b>晴空涩谷</b><div><i id="load-bar"></i></div><span id="load-text">正在上色</span></section>
 <section id="title">
-  <h1>晴空涩谷</h1>
-  <p>鲸鱼把一首歌落在了街上，一共五段。<br>趁天还亮着，去把它们找回来。</p>
-  <button id="start">出门</button><small id="start-note">鲸鲸正在换装</small>
+  <div class="hang"><h1 class="tag"><span>晴空涩谷</span></h1></div>
+  <div class="hang two"><div class="tag note"><em>失物</em><p>鲸鱼把一首歌落在了街上，一共五段。<br>趁天还亮着，去把它们找回来。</p></div>
+  <button id="start">出门</button><small id="start-note">鲸鲸正在换装</small></div>
 </section>
 <div id="hud">
-  <div id="task"><b id="count">0</b><span id="goal">找回鲸鱼的歌</span></div>
+  <div id="task" class="hang"><div class="tag"><em>失物</em><span id="goal">找回鲸鱼的歌</span><div id="count" role="img" aria-label="0 / 5"><svg><use href="#i-whale"/></svg><svg><use href="#i-whale"/></svg><svg><use href="#i-whale"/></svg><svg><use href="#i-whale"/></svg><svg><use href="#i-whale"/></svg></div></div></div>
   <div id="marks"></div>
   <div id="reticle"></div>
   <div id="toast" role="status"></div>
-  <div id="tools"><button id="t-mood">黄昏</button><button id="t-sound">静音</button></div>
+  <div id="sweep"></div>
+  <div id="found" class="hang" role="status"><div class="tag"><em>失物</em><b></b><div class="five"><svg><use href="#i-whale"/></svg><svg><use href="#i-whale"/></svg><svg><use href="#i-whale"/></svg><svg><use href="#i-whale"/></svg><svg><use href="#i-whale"/></svg></div><i>已找回</i></div></div>
+  <div id="tools"><button id="t-mood" aria-label="黄昏"><svg><use href="#i-sun"/></svg></button><button id="t-sound" aria-label="静音"><svg><use href="#i-sound"/></svg></button></div>
   <div id="keys">WASD 移动　鼠标 转镜头　空格 跳，空中按住滑翔　左键 钩索</div>
 </div>
 <div id="pad">
   <div id="stick"><i></i></div>
-  <button id="b-jump" data-key="Space">跳</button>
-  <button id="b-hook" data-key="KeyF">钩索</button>
-  <button id="b-dive" data-key="ShiftLeft">俯冲</button>
+  <button id="b-jump" data-key="Space"><svg><use href="#i-jump"/></svg><span>跳</span></button>
+  <button id="b-hook" data-key="KeyF"><svg><use href="#i-hook"/></svg><span>钩索</span></button>
+  <button id="b-dive" data-key="ShiftLeft"><svg><use href="#i-dive"/></svg><span>俯冲</span></button>
 </div>
-<section id="end"><h2>歌还给鲸鱼了</h2><p>天黑下来，它从楼顶上游过去。</p><button id="roam">继续逛逛</button></section>
+<section id="end"><div class="hang"><div class="tag note"><em>失物</em><h2>歌还给鲸鱼了</h2><p>天黑下来，它从楼顶上游过去。</p><i>已归还</i></div></div><button id="roam">继续逛逛</button></section>
 <noscript>需要开启 JavaScript 才能运行。</noscript>
 </body>
 </html>
