@@ -162,12 +162,12 @@ export async function loadAvatar(url: string, onProgress?: (e: ProgressEvent) =>
   };
 
   // The legs push the skirt out: front folds follow a knee that comes forward, back folds a heel that kicks up behind.
+  // The front hangs close to the shins, so it gives way almost at once. The back has more room.
   function pushSkirt(left: ReturnType<typeof leg>, right: ReturnType<typeof leg>) {
-    const slack = 0.22;
     for (const { node, angle } of folds) {
       const front = Math.cos(angle), side = Math.sin(angle), way = front > 0 ? "front" : "back";
       const l = left[way] * THREE.MathUtils.clamp(0.62 + 0.6 * side, 0, 1), r = right[way] * THREE.MathUtils.clamp(0.62 - 0.6 * side, 0, 1);
-      const push = front > 0 ? Math.max(0, Math.max(l, r) - slack) : Math.min(0, Math.min(l, r) + slack);
+      const push = front > 0 ? Math.max(0, Math.max(l, r) - 0.04) : Math.min(0, Math.min(l, r) + 0.22);
       node.rotation.x = -push * Math.min(1, Math.abs(front) * 1.5);
     }
   }
