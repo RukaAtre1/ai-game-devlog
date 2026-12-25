@@ -1,0 +1,5 @@
+The people of 晴空涩谷 are remade from sample characters of VRoid Studio (VRoid Project, pixiv Inc.), released under CC0 1.0:
+Sendagaya Shino, Sendagaya Shibu, Sakurada Fumiriya, HairSample Male, HairSample Female, Vivi, Victoria Rubin, Vita.
+Their walk and gestures come from the Universal Animation Library by Quaternius, CC0 1.0.
+Hair, clothes, faces, colours and light were changed for this game. Neither maker has endorsed it.
+CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
