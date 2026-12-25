@@ -49,7 +49,7 @@ export default function PlayPage() {
         </div>
         <div data-reveal="1">
           <Tip pose="think" title="大肥鱼 · 试玩须知">
-            霓虹涩谷可以在平板上用手指玩，横屏最合适。其余几个目前要用电脑上的 Chrome / Edge 打开。都需要 WebGL2。键盘没反应的话，先点一下游戏画面。卡住了就点「新窗口」单独打开。
+            晴空涩谷和霓虹涩谷可以在平板上用手指玩，横屏最合适。其余几个目前要用电脑上的 Chrome / Edge 打开。都需要 WebGL2。键盘没反应的话，先点一下游戏画面。卡住了就点「新窗口」单独打开。
           </Tip>
           <p className="muted small">
             主角模型为单独署名的第三方角色（已取得使用授权），城市数据来自 PLATEAU，署名与许可见游戏内资源目录。
