@@ -29,7 +29,7 @@ export const MODELS: ModelEntry[] = [
     poster: "/characters/shots/gpt-dragon/v6-poster.webp", sheet: "/spec-content/cast/gpt-dragon-sheet.webp", width: 1.92, stills: stills("gpt-dragon", "v6") },
   { id: "jemini", name: "基米妮", role: "车站巡查员", vrm: "/characters/jemini-sheet.vrm",
     detail: "第六版从零重建，用 Blender 建模。长发由蓝渐变到粉紫，在背后分成两股；猫耳会自己转动。露肩藏青上衣配三层荷边白裙，袖子和衣摆镶金边，坠着四角星，脚上是堆堆袜和渐变厚底鞋。",
-    specs: "250,413 三角面 · 8.1 MB · 25 条弹簧骨链",
+    specs: "159,648 三角面 · 5.6 MB · 25 条弹簧骨链",
     poster: "/characters/shots/jemini/v6-poster.webp", sheet: "/spec-content/cast/jemini-sheet.webp", width: 1.55, stills: stills("jemini", "v6") },
   { id: "doubao", name: "豆包", role: "汐见坂高中广播部", vrm: "/characters/doubao.web.vrm",
     detail: "第五版重做了头发。侧分短发从额前斜扫而过，发丝细密哑光，麻花纹毛衣、罗纹红围巾和车线牛仔裤都有了细节，个子依旧圆圆矮矮。",

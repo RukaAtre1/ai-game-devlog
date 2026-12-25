@@ -174,8 +174,9 @@ export async function loadAvatar(url: string, onProgress?: (e: ProgressEvent) =>
     }
   }
 
-  // Fingers keep the shape her standing pose gives them.
-  for (const name of Object.keys(pose)) if (/(Thumb|Index|Middle|Ring|Little)/.test(name)) turn(name as VRMHumanBoneName, 0);
+  // Fingers take the shape of her standing pose and hang loose, a little bent, while she walks.
+  const fingers = Object.keys(pose).filter((name) => /(Thumb|Index|Middle|Ring|Little)/.test(name))
+    .map((name) => ({ name: name as VRMHumanBoneName, bend: name.includes("Thumb") ? 0 : name.startsWith("left") ? -0.24 : 0.24 }));
 
   const joints = [...(vrm.springBoneManager?.joints ?? [])];
   const hips = bone("hips").position.y, middle = bone("hips").position.x, legs = Math.max(leg("left").length, leg("right").length);
@@ -189,6 +190,7 @@ export async function loadAvatar(url: string, onProgress?: (e: ProgressEvent) =>
     phase += dt * 5.2;
     const s = Math.sin(phase) * gait, c = Math.cos(phase) * gait, breath = Math.sin(time * 1.7), idle = 1 - gait;
     ease = idle;
+    for (const { name, bend } of fingers) turn(name, 0, 0, bend * (1 - ease));
     const gust = Math.max(0, 0.1 * (0.5 + 0.5 * Math.sin(time * 0.9) + 0.25 * Math.sin(time * 2.3 + 1)));
     for (const joint of joints) {
       const name = joint.bone.name;
