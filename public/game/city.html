@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#8ecbff">
+<link rel="icon" href="data:,">
+<title>晴空涩谷 · 怪盗鲸鲸</title>
+  <script type="module" crossorigin src="./assets/city-D62JMLuT.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/WhaleGirlCharacter-wLczj-HJ.js">
+  <link rel="modulepreload" crossorigin href="./assets/hero-CnCZq528.js">
+  <link rel="modulepreload" crossorigin href="./assets/world-CKvBbtQr.js">
+  <link rel="stylesheet" crossorigin href="./assets/city-CAmtF7sj.css">
+</head>
+<body data-phase="load">
+<canvas id="gl" aria-label="晴空涩谷游戏画面"></canvas>
+<section id="load"><b>晴空涩谷</b><div><i id="load-bar"></i></div><span id="load-text">正在上色</span></section>
+<section id="title">
+  <h1>晴空涩谷</h1>
+  <p>鲸鱼把一首歌落在了街上，一共五段。<br>趁天还亮着，去把它们找回来。</p>
+  <button id="start">出门</button><small id="start-note">鲸鲸正在换装</small>
+</section>
+<div id="hud">
+  <div id="task"><b id="count">0</b><span id="goal">找回鲸鱼的歌</span></div>
+  <div id="marks"></div>
+  <div id="reticle"></div>
+  <div id="toast" role="status"></div>
+  <div id="tools"><button id="t-mood">黄昏</button><button id="t-sound">静音</button></div>
+  <div id="keys">WASD 移动　鼠标 转镜头　空格 跳，空中按住滑翔　左键 钩索</div>
+</div>
+<div id="pad">
+  <div id="stick"><i></i></div>
+  <button id="b-jump" data-key="Space">跳</button>
+  <button id="b-hook" data-key="KeyF">钩索</button>
+  <button id="b-dive" data-key="ShiftLeft">俯冲</button>
+</div>
+<section id="end"><h2>歌还给鲸鱼了</h2><p>天黑下来，它从楼顶上游过去。</p><button id="roam">继续逛逛</button></section>
+<noscript>需要开启 JavaScript 才能运行。</noscript>
+</body>
+</html>

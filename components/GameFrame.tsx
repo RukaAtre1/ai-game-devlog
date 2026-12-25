@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 
 const builds = [
+  { id: "city", label: "晴空涩谷", en: "SUNNY SHIBUYA", src: "/game/city.html", note: "从零重建的白天涩谷，像走进一张画。沿着商店街、天台球场和长阶找回鲸鱼的五段歌，天色会慢慢变成黄昏。" },
   { id: "neo", label: "霓虹涩谷", en: "NEON SHIBUYA", src: "/game/neo.html", note: "一万五千栋楼的赛博涩谷。点一下楼就能钩过去，跳起来能滑翔。从五个天台取回被锁住的声音，再飞进鲸鱼的歌里。" },
   { id: "opening", label: "序 · 天台球场", en: "OPENING", src: "/game/opening.html", note: "回潮街蓝调时刻：从天台跃上高架电车，或走红色螺旋梯进站。鲸鲸的第一夜。" },
   { id: "act-01", label: "折光展馆《中心街百味图》", en: "ACT 01", src: "/game/act-01.html", note: "从雨廊进入折光展馆，带走长卷，再从雨廊或员工通道撤离。" },
