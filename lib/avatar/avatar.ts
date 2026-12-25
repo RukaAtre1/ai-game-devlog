@@ -1,8 +1,7 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { VRMLoaderPlugin, VRMUtils, type VRM, type VRMHumanBoneName } from "@pixiv/three-vrm";
-import { makeHair, makeInk, makeToon, type ToonOptions } from "./toon";
+import { groupBySheet, makeHair, makeInk, makeToon, type Tone, type ToonOptions } from "./toon";
 
 export type Mood = "neutral" | "happy" | "surprised" | "angry";
 const MOODS = ["happy", "surprised", "angry"] as const;
@@ -10,33 +9,60 @@ const MOODS = ["happy", "surprised", "angry"] as const;
 /** Line widths are stored as 0..1 bytes; 0.7 stands for a normal line. */
 const WIDTH = 1 / 0.7;
 
-/** The line shells of many parts, joined so they cost one draw. */
-function joinShells(meshes: THREE.SkinnedMesh[]) {
-  return mergeGeometries(meshes.map((mesh) => shell(mesh.geometry)));
+/** Copies one attribute of many parts into a single one. */
+function joinAttribute(list: (THREE.BufferAttribute | THREE.InterleavedBufferAttribute)[]) {
+  const first = list[0], size = first.itemSize, Store = first.array.constructor as new (n: number) => THREE.TypedArray;
+  const out = new THREE.BufferAttribute(new Store(list.reduce((n, a) => n + a.count, 0) * size), size, first.normalized);
+  let at = 0;
+  for (const from of list) for (let i = 0; i < from.count; i++, at++)
+    for (let k = 0; k < size; k++) out.setComponent(at, k, from.getComponent(i, k));
+  return out;
 }
 
-/** Copies the faces that carry a line, with the direction each corner moves out in. */
-function shell(source: THREE.BufferGeometry) {
-  const from = source.attributes, out = from._ink, normal = new Int8Array(out.count * 3);
-  for (let i = 0; i < out.count; i++) {
-    normal[i * 3] = Math.round(out.getX(i) * 127);
-    normal[i * 3 + 1] = Math.round(out.getY(i) * 127);
-    normal[i * 3 + 2] = Math.round(out.getZ(i) * 127);
+/**
+ * Joins parts that hang on the same skeleton into one geometry, with one group of faces for each material.
+ * tone.g then holds the part's row in its material's table.
+ */
+function join(parts: { mesh: THREE.SkinnedMesh; row: number; material: number }[]) {
+  parts.sort((a, b) => a.material - b.material);
+  const from = parts.map(({ mesh }) => mesh.geometry), g = new THREE.BufferGeometry(), faces: number[] = [];
+  const pick = (name: string) => joinAttribute(from.map((p) => p.attributes[name]));
+  for (const name of ["position", "normal", "uv", "skinIndex", "skinWeight"]) g.setAttribute(name, pick(name));
+  g.setAttribute("color", pick("_tone"));
+  g.setAttribute("inkc", pick("_inkc"));
+  g.setAttribute("move", pick("_ink"));
+  let vertex = 0;
+  parts.forEach(({ row, material }, i) => {
+    const index = from[i].index!, count = from[i].attributes.position.count, start = faces.length;
+    for (let k = 0; k < index.count; k++) faces.push(index.getX(k) + vertex);
+    for (let k = 0; k < count; k++) g.attributes.color.setY(vertex + k, row / 255);
+    const last = g.groups.at(-1);
+    if (last?.materialIndex === material) last.count += index.count;
+    else g.addGroup(start, index.count, material);
+    vertex += count;
+  });
+  g.setIndex(faces);
+  const morphs = from[0].morphAttributes.position;
+  if (morphs) {
+    g.morphAttributes.position = morphs.map((_, m) => joinAttribute(from.map((p) => p.morphAttributes.position[m])));
+    g.morphTargetsRelative = from[0].morphTargetsRelative;
   }
-  const index = source.index!, lined: number[] = [];
-  const hasLine = (i: number) => from._inkc.getW(i) > 0 || from._tone.getW(i) > 0;
+  return g;
+}
+
+/** The faces that carry a line. Shares the joined geometry's data; its normals are the way each corner moves out. */
+function shell(from: THREE.BufferGeometry) {
+  const { position, skinIndex, skinWeight, inkc, color: tone, move } = from.attributes, index = from.index!, lined: number[] = [];
+  const hasLine = (i: number) => inkc.getW(i) > 0 || tone.getW(i) > 0;
   for (let i = 0; i < index.count; i += 3) {
     const a = index.getX(i), b = index.getX(i + 1), c = index.getX(i + 2);
     if (hasLine(a) || hasLine(b) || hasLine(c)) lined.push(a, b, c);
   }
   const g = new THREE.BufferGeometry();
   g.setIndex(lined);
-  g.setAttribute("position", from.position);
-  g.setAttribute("normal", new THREE.BufferAttribute(normal, 3, true));
-  g.setAttribute("skinIndex", from.skinIndex);
-  g.setAttribute("skinWeight", from.skinWeight);
-  g.setAttribute("inkc", from._inkc);
-  g.setAttribute("tone", from._tone);
+  for (const [name, data] of Object.entries({ position, normal: move, skinIndex, skinWeight, inkc, tone })) g.setAttribute(name, data);
+  g.morphAttributes = from.morphAttributes;
+  g.morphTargetsRelative = from.morphTargetsRelative;
   return g;
 }
 
@@ -46,90 +72,140 @@ export async function loadAvatar(url: string, onProgress?: (e: ProgressEvent) =>
   loader.register((parser) => new VRMLoaderPlugin(parser));
   const gltf = await loader.loadAsync(url, onProgress);
   const vrm = gltf.userData.vrm as VRM;
-  const stand = gltf.userData.stand as Record<string, [number, number, number, number]>;
+  // stand: turns the stored T-pose into the modelled stance. pose: how she likes to stand, on top of that.
+  const { stand, pose = {}, outer = "#2e1613", ink = [1.5, 0.0011, 2.5, 0], tone } = gltf.userData as {
+    stand: Record<string, [number, number, number, number]>; pose?: Record<string, [number, number, number]>; outer?: string;
+    /** Inner line: width, how deep a gap must be to show one. Outer line: width, how much of the surface's own ink it takes on. */
+    ink?: [number, number, number, number];
+    /** The light she was painted for. */
+    tone?: Tone;
+  };
 
-  const meshes: THREE.SkinnedMesh[] = [], still: THREE.SkinnedMesh[] = [];
+  const meshes: THREE.SkinnedMesh[] = [];
   vrm.scene.traverse((o) => { if ((o as THREE.SkinnedMesh).isSkinnedMesh) meshes.push(o as THREE.SkinnedMesh); });
-  const fills = new Map<string, THREE.Material>();
-  const inks = [makeInk({ px: 1.5 * WIDTH, back: 0.0011 }), makeInk({ px: 2.5 * WIDTH, back: 0.035, outer: "#2e1613" })];
-  const addLines = (mesh: THREE.SkinnedMesh, geometry: THREE.BufferGeometry) => {
-    for (const ink of inks) {
-      const line = new THREE.SkinnedMesh(geometry, ink);
-      line.morphTargetInfluences = mesh.morphTargetInfluences;
-      line.morphTargetDictionary = mesh.morphTargetDictionary;
-      line.bind(mesh.skeleton, mesh.bindMatrix);
-      line.frustumCulled = false;
-      mesh.parent!.add(line);
+  const inks = [makeInk({ px: ink[0] * WIDTH, back: ink[1] }), makeInk({ px: ink[2] * WIDTH, back: 0.035, outer, own: ink[3] })];
+
+  // Cloth and skin share one look for every sheet of pictures; each kind of hair has its own.
+  const looks = [...new Map(meshes.map((mesh) => {
+    const { name, map, userData } = mesh.material as THREE.MeshBasicMaterial;
+    return [name, { name, options: { ...userData.toon, map } as ToonOptions }];
+  })).values()];
+  const cloth = groupBySheet(looks.filter(({ options }) => !options.hair)), locks = looks.filter(({ options }) => options.hair);
+  const toons = cloth.map((group) => makeToon(group.map(({ options }) => options)));
+  const variant = (toon: THREE.ShaderMaterial, side: THREE.Side, lift: number) => {
+    const material = toon.clone();
+    material.uniforms = { ...toon.uniforms, lift: { value: lift } };
+    material.side = side;
+    return material;
+  };
+  const hair = locks.map(({ options }) => makeHair(options));
+  /** Where a look is found: its row in the table, and its place in the list of materials below. */
+  const places = new Map([
+    ...cloth.flatMap((group, sheet) => group.map(({ name, options }, row) => [name, { row, material: sheet * 2 + (options.two ? 1 : 0) }] as const)),
+    ...locks.map(({ name }, i) => [name, { row: 0, material: cloth.length * 2 + i }] as const),
+  ]);
+
+  /** Replaces parts by one mesh and its two line shells. */
+  const draw = (group: THREE.SkinnedMesh[], lift: number) => {
+    const first = group[0], geometry = join(group.map((mesh) => ({ mesh, ...places.get((mesh.material as THREE.Material).name)! })));
+    const add = (g: THREE.BufferGeometry, material: THREE.Material | THREE.Material[]) => {
+      const mesh = new THREE.SkinnedMesh(g, material);
+      if (g.morphAttributes.position) {
+        // the face's moods write into the first part's list
+        mesh.morphTargetInfluences = first.morphTargetInfluences;
+        mesh.morphTargetDictionary = first.morphTargetDictionary;
+      }
+      mesh.bind(first.skeleton, first.bindMatrix);
+      mesh.frustumCulled = false;
+      first.parent!.add(mesh);
+    };
+    add(geometry, [...toons.flatMap((toon) => [variant(toon, THREE.FrontSide, lift), variant(toon, THREE.DoubleSide, lift)]), ...hair]);
+    const lines = shell(geometry);
+    if (lines.index!.count) for (const ink of inks) add(lines, ink);
+    for (const mesh of group) {
+      mesh.removeFromParent();
+      mesh.geometry.dispose();
     }
   };
-  for (const mesh of meshes) {
-    const source = mesh.material as THREE.MeshBasicMaterial;
-    const options = source.userData.toon as ToonOptions;
-    let fill = fills.get(source.name);
-    if (!fill) {
-      if (source.map) source.map.anisotropy = 8;
-      fill = options.hair ? makeHair(options) : makeToon({ ...options, map: source.map });
-      fills.set(source.name, fill);
-    }
-    mesh.material = fill;
-    mesh.frustumCulled = false;
-    mesh.geometry.setAttribute("color", mesh.geometry.attributes._tone);
-    if (!mesh.geometry.morphAttributes.position) still.push(mesh);
-    else if (!options.noink) {
-      // the face moves, so its line moves with it
-      const g = shell(mesh.geometry);
-      g.morphAttributes = mesh.geometry.morphAttributes;
-      g.morphTargetsRelative = mesh.geometry.morphTargetsRelative;
-      addLines(mesh, g);
-    }
-  }
-  addLines(still[0], joinShells(still));
+  const moves = (mesh: THREE.SkinnedMesh) => Boolean(mesh.geometry.morphAttributes.position);
+  draw(meshes.filter((mesh) => !moves(mesh)), 0);
+  draw(meshes.filter(moves), 0.0012);
+  for (const { options } of looks) options.map?.dispose();
 
   const bone = (name: VRMHumanBoneName) => vrm.humanoid.getNormalizedBoneNode(name)!;
   const rest = new Map(Object.entries(stand).map(([name, q]) => [name, new THREE.Quaternion(...q)]));
-  const euler = new THREE.Euler(), none = new THREE.Quaternion(), down = new THREE.Vector3();
-  const turn = (name: VRMHumanBoneName, x: number, y = 0, z = 0) =>
-    bone(name).quaternion.setFromEuler(euler.set(x, y, z)).multiply(rest.get(name) ?? none);
-
-  // The thighs push the skirt out: front folds follow a leg that comes forward, back folds one that goes behind.
-  const folds: { node: THREE.Object3D; angle: number }[] = [];
-  vrm.scene.traverse((o) => {
-    const n = /^skirtlift(\d+)$/.exec(o.name);
-    if (n) folds.push({ node: o, angle: Number(n[1]) * Math.PI / 5 });
-  });
-  const swing = (name: VRMHumanBoneName) => {
-    down.set(0, -1, 0).applyQuaternion(bone(name).quaternion);
-    return Math.atan2(down.z, -down.y);
+  const euler = new THREE.Euler(), none = new THREE.Quaternion(), still0 = [0, 0, 0];
+  let ease = 1;   // how much of her standing pose shows; it fades out while she walks
+  const turn = (name: VRMHumanBoneName, x: number, y = 0, z = 0) => {
+    const p = pose[name] ?? still0;
+    bone(name).quaternion.setFromEuler(euler.set(x + p[0] * ease, y + p[1] * ease, z + p[2] * ease)).multiply(rest.get(name) ?? none);
   };
-  function pushSkirt() {
-    const left = swing("leftUpperLeg"), right = swing("rightUpperLeg"), slack = 0.22;
+
+  // Skirt folds, wings and tail are extra joints beside the human skeleton.
+  const folds: { node: THREE.Object3D; angle: number }[] = [], tail: THREE.Object3D[] = [];
+  const wings: { node: THREE.Object3D; side: number; tip: boolean }[] = [];
+  vrm.scene.traverse((o) => {
+    const [, kind, id] = /^(skirtlift|tail|wing[LR])(\d+)$/.exec(o.name) ?? [];
+    if (kind === "skirtlift") folds.push({ node: o, angle: Number(id) * Math.PI / 5 });
+    else if (kind === "tail") tail[Number(id)] = o;
+    else if (kind) wings.push({ node: o, side: kind === "wingL" ? 1 : -1, tip: id === "1" });
+  });
+
+  // Where a leg's knee and heel are, seen from the hip joint.
+  const knee = new THREE.Vector3(), heel = new THREE.Vector3();
+  const leg = (side: "left" | "right") => {
+    knee.copy(bone(`${side}LowerLeg`).position).applyQuaternion(bone(`${side}UpperLeg`).quaternion);
+    heel.copy(bone(`${side}Foot`).position).applyQuaternion(bone(`${side}LowerLeg`).quaternion)
+      .applyQuaternion(bone(`${side}UpperLeg`).quaternion).add(knee);
+    const k = Math.atan2(knee.z, -knee.y), h = Math.atan2(heel.z, -heel.y);
+    return { front: Math.max(k, h), back: Math.min(k, h), length: -heel.applyQuaternion(bone("hips").quaternion).y };
+  };
+
+  // The legs push the skirt out: front folds follow a knee that comes forward, back folds a heel that kicks up behind.
+  function pushSkirt(left: ReturnType<typeof leg>, right: ReturnType<typeof leg>) {
+    const slack = 0.22;
     for (const { node, angle } of folds) {
-      const front = Math.cos(angle), side = Math.sin(angle);
-      const l = left * THREE.MathUtils.clamp(0.62 + 0.6 * side, 0, 1), r = right * THREE.MathUtils.clamp(0.62 - 0.6 * side, 0, 1);
+      const front = Math.cos(angle), side = Math.sin(angle), way = front > 0 ? "front" : "back";
+      const l = left[way] * THREE.MathUtils.clamp(0.62 + 0.6 * side, 0, 1), r = right[way] * THREE.MathUtils.clamp(0.62 - 0.6 * side, 0, 1);
       const push = front > 0 ? Math.max(0, Math.max(l, r) - slack) : Math.min(0, Math.min(l, r) + slack);
       node.rotation.x = -push * Math.min(1, Math.abs(front) * 1.5);
     }
   }
 
+  // Fingers keep the shape her standing pose gives them.
+  for (const name of Object.keys(pose)) if (/(Thumb|Index|Middle|Ring|Little)/.test(name)) turn(name as VRMHumanBoneName, 0);
+
   const joints = [...(vrm.springBoneManager?.joints ?? [])];
-  const hips = bone("hips").position.y;
-  let time = 0, gait = 0, phase = 0, nextBlink = 2, blink = 0;
+  const hips = bone("hips").position.y, middle = bone("hips").position.x, legs = Math.max(leg("left").length, leg("right").length);
+  let time = 0, gait = 0, phase = 0, nextBlink = 2, blink = 0, spread = 0, facing: number | null = null;
+  // The tail follows a turn late: every joint chases the one before it.
+  const trail = tail.map(() => 0), ahead = new THREE.Vector3();
 
   function update(dt: number, { walk = false, mood = "neutral" }: { walk?: boolean; mood?: Mood } = {}) {
     time += dt;
     gait = THREE.MathUtils.damp(gait, walk ? 1 : 0, 5, dt);
     phase += dt * 5.2;
     const s = Math.sin(phase) * gait, c = Math.cos(phase) * gait, breath = Math.sin(time * 1.7), idle = 1 - gait;
+    ease = idle;
     const gust = Math.max(0, 0.1 * (0.5 + 0.5 * Math.sin(time * 0.9) + 0.25 * Math.sin(time * 2.3 + 1)));
     for (const joint of joints) {
-      joint.settings.gravityDir.set(0.922, -0.215, -0.322);
-      joint.settings.gravityPower = gust * (joint.bone.name.startsWith("skirt") ? 0.35 : 1);
+      const name = joint.bone.name;
+      if (name.startsWith("sleeve")) {
+        // wide sleeves hang from a raised arm
+        joint.settings.gravityDir.set(gust, -1, -gust * 0.35).normalize();
+        joint.settings.gravityPower = 1;
+        continue;
+      }
+      // a side wind while she stands, air from the front while she walks
+      const air = gust * idle + 0.11 * gait * (1 + 0.35 * Math.sin(phase * 2 - 1.2));
+      joint.settings.gravityDir.set(0.922 * idle + 0.16 * s, -0.215, -0.322 * idle - gait).normalize();
+      joint.settings.gravityPower = air * (name.startsWith("skirt") ? 0.35 : 1);
     }
-    bone("hips").position.y = hips + Math.abs(c) * 0.01 - 0.006 * gait + breath * 0.0012;
-    turn("hips", 0, s * 0.05);
-    turn("spine", 0.006 * breath + 0.015 * gait, -s * 0.04);
-    turn("chest", 0.01 * breath, -s * 0.04, 0.004 * Math.sin(time * 0.8));
-    turn("neck", -0.006 * breath);
+    // her weight goes over the standing leg, and the shoulders answer the hips
+    turn("hips", 0, s * 0.06, -c * 0.045);
+    turn("spine", 0.006 * breath + 0.015 * gait, -s * 0.05, c * 0.04);
+    turn("chest", 0.01 * breath, -s * 0.05, 0.004 * Math.sin(time * 0.8) + c * 0.022);
+    turn("neck", -0.006 * breath, s * 0.02, -c * 0.012);
     turn("head", -0.008 * breath + 0.01 * Math.sin(time * 0.6), 0.035 * Math.sin(time * 0.45) * idle + s * 0.02, 0.01 * Math.sin(time * 0.5));
     turn("leftUpperArm", s * 0.22, 0, 0.01 * breath);
     turn("rightUpperArm", -s * 0.22, 0, -0.01 * breath);
@@ -143,7 +219,28 @@ export async function loadAvatar(url: string, onProgress?: (e: ProgressEvent) =>
     turn("rightLowerLeg", Math.max(0, -c) * 0.5);
     turn("leftFoot", -0.1 * c);
     turn("rightFoot", 0.1 * c);
-    pushSkirt();
+    // she stands on whichever foot is lower
+    const left = leg("left"), right = leg("right");
+    bone("hips").position.y = hips - legs + Math.max(left.length, right.length) + breath * 0.0012;
+    bone("hips").position.x = middle - c * 0.012;
+    pushSkirt(left, right);
+    // wings breathe with her and open when she is moved; the tail sways from root to tip
+    spread = THREE.MathUtils.damp(spread, mood === "neutral" ? 0 : 1, 5, dt);
+    for (const { node, side, tip } of wings) {
+      const beat = Math.sin(time * 1.7 - (tip ? 1.1 : 0.3)) * (0.022 + 0.02 * spread) + 0.05 * gait * Math.sin(phase * 2 - (tip ? 1 : 0));
+      node.rotation.set(0, side * (beat - spread * (tip ? 0.1 : 0.14)), side * (beat * 0.6 + spread * (tip ? 0.05 : 0.16)));
+    }
+    vrm.scene.getWorldDirection(ahead);
+    const way = Math.atan2(ahead.x, ahead.z), turned = facing === null || dt <= 0 ? 0 : Math.atan2(Math.sin(way - facing), Math.cos(way - facing)) / dt;
+    facing = way;
+    tail.forEach((node, i) => {
+      const lag = i * 0.55, grow = 0.25 + i / tail.length;
+      trail[i] = THREE.MathUtils.damp(trail[i], i ? trail[i - 1] : THREE.MathUtils.clamp(-turned * 0.05, -0.16, 0.16), i ? 14 : 6, dt);
+      // one sway for every step pair, half a beat behind the hips, and a small bounce for every step
+      node.rotation.set(
+        0.03 * grow * Math.sin(time * 0.8 - lag) * idle + 0.022 * grow * gait * Math.sin(phase * 2 - 0.9 - lag),
+        0.055 * grow * Math.sin(time * 1.1 - lag) * idle - 0.085 * grow * gait * Math.sin(phase - 0.8 - i * 0.42) + trail[i], 0);
+    });
     if (time > nextBlink) {
       blink += dt / 0.16;
       if (blink >= 1) { blink = 0; nextBlink = time + 2 + Math.random() * 3.5; }
@@ -160,9 +257,9 @@ export async function loadAvatar(url: string, onProgress?: (e: ProgressEvent) =>
   vrm.springBoneManager?.reset();
 
   return {
-    vrm, update,
+    vrm, update, tone,
     dispose() {
-      for (const material of fills.values()) (material as THREE.ShaderMaterial).uniforms.map?.value?.dispose();
+      for (const { uniforms } of toons) for (const texture of [uniforms.map.value, uniforms.table.value]) texture.dispose();
       VRMUtils.deepDispose(vrm.scene);
     },
   };

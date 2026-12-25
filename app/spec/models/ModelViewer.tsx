@@ -117,10 +117,11 @@ function Stage({ model }: { model: ModelEntry }) {
       scene.add(key, rim);
       const onProgress = (e: ProgressEvent) => { if (!disposed && e.total) setProgress(Math.min(1, e.loaded / e.total)); };
       if (model.sheet) {
-        const [{ loadAvatar }, { light, lightFrom }] = await Promise.all([import("@/lib/avatar/avatar"), import("@/lib/avatar/toon")]);
+        const [{ loadAvatar }, { light, lightFrom, setTone }] = await Promise.all([import("@/lib/avatar/avatar"), import("@/lib/avatar/toon")]);
         const avatar = await loadAvatar(model.vrm, onProgress);
         if (disposed) { avatar.dispose(); return; }
         cleanups.push(() => avatar.dispose());
+        setTone(avatar.tone);
         run(avatar.vrm, (dt, o) => {
           renderer.getDrawingBufferSize(light.uRes.value);
           lightFrom(camera, controls.target);
