@@ -30,7 +30,7 @@ export default function ModelsPage() {
       </details>
       <p className="mdl-credit">
         角色模型仅供非商业审稿。鲸鲸原作上善无形，女仆设计 ZipZipPipe，建模 ニケ（CC BY-NC-SA 4.0）。
-        豆包、白龙娘和基米妮以这个鲸鲸模型为底改制，沿用同一许可。克劳德大小姐的模型按本站 2D 设定图从零制作，没有使用鲸鲸的网格。豆包参考项目提供的头像与表情图，其他造型参考
+        豆包和基米妮以这个鲸鲸模型为底改制，沿用同一许可。克劳德大小姐和白龙娘的模型参照本站 2D 设定图从零制作，没有使用鲸鲸的网格。豆包参考项目提供的头像与表情图，其他造型参考
         <a href="https://space.bilibili.com/4168597"> ZipZipPipe </a>等作者的设定与
         <a href="https://github.com/lmy414/ai-chan-sheets"> AI 娘设定图集</a>（补全稿 CC BY-NC-SA 4.0），发型、服装、配件和材质由 Python 脚本在 Blender 中生成。
         <a href="/logs/2026-12-16-astra-blender-threejs-playbook"> 建模日志 ↗</a>
