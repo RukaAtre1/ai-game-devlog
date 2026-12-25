@@ -15,7 +15,7 @@ export type ToonOptions = {
   vol?: number; sheen?: number; grad?: string;
   /** Hair colours, the tint at the ends, the crown ring's strength, and how many thin lines a lock carries. */
   lite?: string; glow?: string; shade?: string; deepest?: string; line?: string;
-  tip?: string; tipK?: number; ring?: number; lineK?: number; lines?: number; head?: number[];
+  tip?: string; end?: string; tipK?: number; ring?: number; lineK?: number; lines?: number; sideK?: number; head?: number[];
 };
 
 const color = (value: string) => ({ value: new THREE.Color(value) });
@@ -210,13 +210,16 @@ void main() {
  */
 export function makeHair(o: ToonOptions) {
   const head = o.head ?? [0, 1.581, -0.009];
+  // `end` names the colour itself: the ends take the hair's own light and shade over into it
+  const tip = new THREE.Color(o.tip ?? "#fff");
+  if (o.end) { const from = new THREE.Color(o.color ?? "#e07a4c"), to = new THREE.Color(o.end); tip.setRGB(to.r / from.r, to.g / from.g, to.b / from.b); }
   return new THREE.ShaderMaterial({
     name: "hair",
     vertexColors: true,
     uniforms: {
       ...light, base: color(o.color ?? "#e07a4c"), lite: color(o.lite ?? "#ee9a6e"), glow: color(o.glow ?? "#fbd0a8"),
       shade: color(o.shade ?? "#b9583a"), deep: color(o.deepest ?? "#96452b"), line: color(o.line ?? "#914734"),
-      tip: color(o.tip ?? "#fff"), more: { value: new THREE.Vector4(o.tipK ?? 0, o.ring ?? 1, o.lineK ?? 1, o.lines ?? 4) }, edge: { value: o.edge ?? 0.36 }, inner: { value: o.inner ?? 0 }, softK: { value: new THREE.Vector2(o.soft ?? 0, o.hair && o.rim || 0) },
+      tip: { value: tip }, more: { value: new THREE.Vector4(o.tipK ?? 0, o.ring ?? 1, o.lineK ?? 1, o.lines ?? 4) }, edge: { value: o.edge ?? 0.36 }, inner: { value: o.inner ?? 0 }, softK: { value: new THREE.Vector3(o.soft ?? 0, o.hair && o.rim || 0, o.sideK ?? 0.42) },
       head: { value: new THREE.Vector3(head[0], head[1], head[2]) },
     },
     vertexShader: `${PARS}
@@ -228,7 +231,7 @@ void main() {${SKIN}
   gl_Position = projectionMatrix * viewMatrix * w;
 }`,
     fragmentShader: `
-uniform vec3 uSun, base, lite, glow, shade, deep, line, head, tip; uniform float edge, inner; uniform vec4 more; uniform vec2 softK; uniform vec3 uRim;
+uniform vec3 uSun, base, lite, glow, shade, deep, line, head, tip; uniform float edge, inner; uniform vec4 more; uniform vec3 softK; uniform vec3 uRim;
 varying vec2 vU; varying vec3 vN, vC, vP;
 float h1(float x) { return fract(sin(x * 127.1) * 43758.5453); }
 float n1(float x) { float i = floor(x), f = fract(x); return mix(h1(i), h1(i + 1.), f * f * (3. - 2. * f)); }
@@ -240,7 +243,7 @@ void main() {
   float st = mix(.5, n1(a * 5. + id * 11.), busy), fi = mix(.5, n1(a * 11. + id * 5.), busy);
   float d = dot(n, uSun) * .5 + .5 + (vC.r - .5) * 1.1 + (st - .5) * .16 + (fi - .5) * .05;
   vec3 c = mix(base, lite, smoothstep(.45, .95, t) * .22 + (st - .5) * .3);
-  c = mix(c, shade, (1. - smoothstep(.0, .20, side)) * .42 * (1. - smoothstep(.0, .05, .05 - t)) + (h1(id + 9.) - .5) * mix(.07, .22, busy));
+  c = mix(c, shade, (1. - smoothstep(.0, .20, side)) * softK.z * (1. - smoothstep(.0, .05, .05 - t)) + (h1(id + 9.) - .5) * mix(.07, .22, busy));
   float aa = max(max(.012, softK.x), fwidth(d)), s = smoothstep(edge - aa, edge + aa, d), s2 = smoothstep(edge - .20 - aa, edge - .20 + aa, d);
   c = mix(mix(deep, shade, s2), c, s);
   // long soft streaks of light, and ends that take on the tip colour (or a little more shade)
