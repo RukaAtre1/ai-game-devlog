@@ -127,7 +127,8 @@ function makeSheet(maps: THREE.Texture[]) {
   const map = new THREE.CanvasTexture(canvas);
   map.flipY = false;
   map.colorSpace = THREE.SRGBColorSpace;
-  map.anisotropy = 4;
+  // No anisotropy: with it, some WebKit drivers draw dotted lines wherever a picture starts over.
+  map.anisotropy = 1;
   return { map, rects: boxes.map((b) => [(b.x + GUTTER) / width, (b.y + GUTTER) / height, (b.w - 2 * GUTTER) / width, (b.h - 2 * GUTTER) / height]) };
 }
 

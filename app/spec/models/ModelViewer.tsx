@@ -234,9 +234,9 @@ function Stage({ model }: { model: ModelEntry }) {
           const face = mode === "face";
           const half = Math.tan(camera.fov * Math.PI / 360);
           const width = model.width ?? 1.1;
-          const distance = face ? Math.max(.51, .43 / camera.aspect) / (2 * half)
+          const distance = face ? Math.max(1, .84 / camera.aspect) * (model.face?.size ?? .51) / (2 * half)
             : Math.max(1.12 * height, width / camera.aspect) / (2 * half);
-          const y = face ? eyes + .027 : bounds.min.y + height * .51;
+          const y = face ? model.face?.y ?? eyes + .027 : bounds.min.y + height * .51;
           controls.target.set(0, y, 0);
           camera.position.set(mode === "side" ? distance : 0, y + (face ? .01 : .14),
             mode === "side" ? 0 : mode === "back" ? -distance : distance);

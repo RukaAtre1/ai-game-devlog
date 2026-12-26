@@ -11,11 +11,13 @@ export type ModelEntry = {
   sheet?: string;
   /** Widest part in metres, used to frame the whole figure. */
   width?: number;
+  /** For a head bigger than usual: height of its middle and how much the face view shows, in metres. */
+  face?: { y: number; size: number };
   stills?: { src: string; label: string }[];
   accessory?: { src: string; node: string; label: string };
 };
 
-const stills = (id: string, version = "v5") => [["three", "全身"], ["bust", "半身"], ["face", "面部"], ["back", "背面"]]
+const stills = (id: string, version: string) => [["three", "全身"], ["bust", "半身"], ["face", "面部"], ["back", "背面"]]
   .map(([view, label]) => ({ src: `/characters/shots/${id}/${version}-${view}.webp`, label }));
 
 export const MODELS: ModelEntry[] = [
@@ -31,10 +33,10 @@ export const MODELS: ModelEntry[] = [
     detail: "第六版从零重建，用 Blender 建模。长发由蓝渐变到粉紫，在背后分成两股；猫耳会自己转动。露肩藏青上衣配三层荷边白裙，袖子和衣摆镶金边，坠着四角星，脚上是堆堆袜和渐变厚底鞋。",
     specs: "159,648 三角面 · 5.6 MB · 25 条弹簧骨链",
     poster: "/characters/shots/jemini/v6-poster.webp", sheet: "/spec-content/cast/jemini-sheet.webp", width: 1.55, stills: stills("jemini", "v6") },
-  { id: "doubao", name: "豆包", role: "汐见坂高中广播部", vrm: "/characters/doubao.web.vrm",
-    detail: "第五版重做了头发。侧分短发从额前斜扫而过，发丝细密哑光，麻花纹毛衣、罗纹红围巾和车线牛仔裤都有了细节，个子依旧圆圆矮矮。",
-    specs: "43,897 三角面 · 6.1 MB · 2 条弹簧骨链",
-    poster: "/characters/shots/doubao/v5-three.webp", stills: stills("doubao") },
+  { id: "doubao", name: "豆包", role: "汐见坂高中广播部", vrm: "/characters/doubao-sheet.vrm",
+    detail: "第六版从零重建，用 Blender 建模。圆脸大眼，深棕短发偏分，个子依旧圆圆矮矮。自己织的红围巾绕了两圈，米白麻花毛衣上别着小太阳，左臂戴广播部袖标；背后是黄书包，挂着一只小面包。她会踮脚，也会挥手。",
+    specs: "134,488 三角面 · 4.4 MB · 11 条弹簧骨链",
+    poster: "/characters/shots/doubao/v6-poster.webp", sheet: "/spec-content/cast/doubao-sheet.webp", width: 0.92, face: { y: 0.79, size: 0.84 }, stills: stills("doubao", "v6") },
   { id: "jingjing", name: "鲸鲸", role: "怪盗「大肥鱼」", vrm: "/game/assets/characters/whale-girl/DeepSeek-chan.web.vrm",
     accessory: { src: "/characters/mask-phantom.glb", node: "mask_phantom", label: "怪盗面具" },
     detail: "保留原版鲸鲸。白壳半面具随头部运动，可以单独开关。外套仍在选稿。",
