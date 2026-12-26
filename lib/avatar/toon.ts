@@ -224,16 +224,16 @@ export function makeHair(o: ToonOptions) {
       marks: { value: o.marks ?? 0 }, head: { value: new THREE.Vector3(head[0], head[1], head[2]) },
     },
     vertexShader: `${PARS}
-varying vec2 vU; varying vec3 vN, vC, vP;
+varying vec2 vU; varying vec3 vN, vC, vP, vQ;
 void main() {${SKIN}
   vC = color.rgb; vU = uv;
   vec4 w = modelMatrix * vec4(transformed, 1.);
-  vP = w.xyz; vN = normalize(mat3(modelMatrix) * objectNormal);
+  vP = w.xyz; vQ = vP - modelMatrix[3].xyz; vN = normalize(mat3(modelMatrix) * objectNormal);
   gl_Position = projectionMatrix * viewMatrix * w;
 }`,
     fragmentShader: `
 uniform vec3 uSun, base, lite, glow, shade, deep, line, head, tip; uniform float edge, inner, marks; uniform vec4 more; uniform vec3 softK; uniform vec3 uRim;
-varying vec2 vU; varying vec3 vN, vC, vP;
+varying vec2 vU; varying vec3 vN, vC, vP, vQ;
 float h1(float x) { return fract(sin(x * 127.1) * 43758.5453); }
 float n1(float x) { float i = floor(x), f = fract(x); return mix(h1(i), h1(i + 1.), f * f * (3. - 2. * f)); }
 void main() {
@@ -255,7 +255,7 @@ void main() {
   if (more.x > 0.) c = mix(mix(c, c * tip, smoothstep(.35, 1., t) * more.x), shade, (1. - smoothstep(edge, edge + .30, d)) * .30 * s);
   else c = mix(c, shade, smoothstep(.70, 1., t) * .35 * s);
   // the ring: a band round the crown whose lower rim is cut into teeth by the strands
-  vec3 q = vP - head; float el = atan(q.y, length(q.xz));
+  vec3 q = vQ - head; float el = atan(q.y, length(q.xz));
   float z = abs(fract(a * (1.6 + floor(h1(id) * 2.)) + h1(id + 2.)) - .5) * 2.;
   float lo = .62 - .17 * z - .05 * fi + .05 * h1(id + 4.), hi = .80 + .06 * z - .07 * st, ae = fwidth(el) * 1.2 + .004;
   float ring = smoothstep(lo - ae, lo + ae, el) * smoothstep(hi + ae, hi - ae, el) * s * mix(1., smoothstep(-.35, .1, n.z), busy) * (1. - inner) * more.y;
