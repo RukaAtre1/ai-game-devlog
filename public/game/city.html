@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#8ecbff">
 <link rel="icon" href="data:,">
 <title>晴空涩谷 · 怪盗鲸鲸</title>
-  <script type="module" crossorigin src="./assets/city-C0OSSr5H.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/city-uxqdyTZ8.css">
+  <script type="module" crossorigin src="./assets/city-C189vTuC.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/city-pVls6Yhr.css">
 </head>
 <body data-phase="load">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -23,6 +23,7 @@
   <symbol id="i-sun" viewBox="0 0 24 24"><path d="M2 17.500h20v2.300H2zM5.500 15.600a6.500 6.500 0 0 1 13 0zM11 3h2v3.600h-2zM3.300 7.300l1.400-1.400 2.500 2.500-1.400 1.400zM20.700 7.300l-1.400-1.400-2.500 2.500 1.400 1.400z"/></symbol>
 </defs></svg>
 <canvas id="gl" aria-label="晴空涩谷游戏画面"></canvas>
+<canvas id="crayon" aria-hidden="true"></canvas>
 <section id="load"><b>晴空涩谷</b><div><i id="load-bar"></i></div><span id="load-text">正在上色</span></section>
 <section id="title">
   <div class="hang"><h1 class="tag"><span>晴空涩谷</span></h1></div>
@@ -33,9 +34,13 @@
   <div id="task" class="hang"><div class="tag"><em>失物</em><span id="goal">找回鲸鱼的歌</span><div id="count" role="img" aria-label="0 / 5"><svg><use href="#i-whale"/></svg><svg><use href="#i-whale"/></svg><svg><use href="#i-whale"/></svg><svg><use href="#i-whale"/></svg><svg><use href="#i-whale"/></svg></div></div></div>
   <div id="marks"></div>
   <p id="say" aria-live="polite"></p>
+  <p id="say2" aria-live="polite"></p>
+  <p id="minute" role="status"></p>
+  <div id="book"><b></b><ol></ol></div>
+  <div id="choice"></div>
   <p id="hint"></p>
   <p id="label"></p>
-  <div id="note" role="status"><b>别回敲她。</b><i>月光</i></div>
+  <div id="note" role="status"><b></b><i></i></div>
   <button id="skip">跳过</button>
   <div id="reticle"></div>
   <div id="toast" role="status"></div>

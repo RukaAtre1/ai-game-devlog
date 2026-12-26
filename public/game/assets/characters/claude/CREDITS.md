@@ -1,4 +1,4 @@
-# Claude 大小姐 (claude-v8-light.vrm.bin)
+# Claude 大小姐 (claude-v9-light.vrm.bin)
 
 - 原设：ZipZipPipe
 - 三视图：lmy414/ai-chan-sheets，https://github.com/lmy414/ai-chan-sheets ，CC BY-NC-SA 4.0，非商用建模参考
