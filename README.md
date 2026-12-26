@@ -27,7 +27,7 @@ npm run dev
 
 ## 试玩（游戏构建）
 
-`/play` 只嵌入一个游戏：晴空涩谷（`public/game/city.html`），来自 `RukaAtre1/shibuya-night` 的 `neo-shibuya` 分支。更新方法：在游戏仓库 `npm run build`，把 `dist/` 里的 `city.html`、`assets/city*`、`assets/city/`、`fonts/city-*` 拷进 `public/game/`，删掉旧的 `assets/city-*`。
+`/play` 只嵌入一个游戏：晴空涩谷（`public/game/city.html`），来自 `RukaAtre1/shibuya-night` 的 `neo-shibuya` 分支。更新方法：在游戏仓库 `npm run build`，把 `dist/` 里的 `city.html`、`assets/city*`、`assets/city/`、`fonts/city-*` 拷进 `public/game/`，删掉旧的 `assets/city-*` 和不再使用的 `assets/city/parts/` 分块。分块名按内容生成，缓存一年。直接玩手机横屏版可打开 `/game/city.html`，点「横屏全屏」。
 
 `character-preview.html` 和 `assets/characters/whale-girl/` 也供角色页使用。鲸鲸的 `.vrm` 供模型查看器读取，游戏读取压缩版 `.vrm.bin`。怪盗面具只保留这个目录里的 `mask-phantom.glb`，原来的 `/characters/mask-phantom.glb` 会自动跳转。
 
