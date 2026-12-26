@@ -15,7 +15,7 @@ export type ToonOptions = {
   vol?: number; sheen?: number; grad?: string;
   /** Hair colours, the tint at the ends, the crown ring's strength, and how many thin lines a lock carries. */
   lite?: string; glow?: string; shade?: string; deepest?: string; line?: string;
-  tip?: string; end?: string; tipK?: number; ring?: number; lineK?: number; lines?: number; sideK?: number; head?: number[];
+  tip?: string; end?: string; tipK?: number; ring?: number; lineK?: number; lines?: number; sideK?: number; head?: number[]; marks?: number;
 };
 
 const color = (value: string) => ({ value: new THREE.Color(value) });
@@ -221,7 +221,7 @@ export function makeHair(o: ToonOptions) {
       ...light, base: color(o.color ?? "#e07a4c"), lite: color(o.lite ?? "#ee9a6e"), glow: color(o.glow ?? "#fbd0a8"),
       shade: color(o.shade ?? "#b9583a"), deep: color(o.deepest ?? "#96452b"), line: color(o.line ?? "#914734"),
       tip: { value: tip }, more: { value: new THREE.Vector4(o.tipK ?? 0, o.ring ?? 1, o.lineK ?? 1, o.lines ?? 4) }, edge: { value: o.edge ?? 0.36 }, inner: { value: o.inner ?? 0 }, softK: { value: new THREE.Vector3(o.soft ?? 0, o.hair && o.rim || 0, o.sideK ?? 0.42) },
-      head: { value: new THREE.Vector3(head[0], head[1], head[2]) },
+      marks: { value: o.marks ?? 0 }, head: { value: new THREE.Vector3(head[0], head[1], head[2]) },
     },
     vertexShader: `${PARS}
 varying vec2 vU; varying vec3 vN, vC, vP;
@@ -232,7 +232,7 @@ void main() {${SKIN}
   gl_Position = projectionMatrix * viewMatrix * w;
 }`,
     fragmentShader: `
-uniform vec3 uSun, base, lite, glow, shade, deep, line, head, tip; uniform float edge, inner; uniform vec4 more; uniform vec3 softK; uniform vec3 uRim;
+uniform vec3 uSun, base, lite, glow, shade, deep, line, head, tip; uniform float edge, inner, marks; uniform vec4 more; uniform vec3 softK; uniform vec3 uRim;
 varying vec2 vU; varying vec3 vN, vC, vP;
 float h1(float x) { return fract(sin(x * 127.1) * 43758.5453); }
 float n1(float x) { float i = floor(x), f = fract(x); return mix(h1(i), h1(i + 1.), f * f * (3. - 2. * f)); }
@@ -262,6 +262,16 @@ void main() {
   c = mix(c, lite, ring * .85);
   float lo2 = lo + .055, hi2 = hi - .045;
   c = mix(c, glow, smoothstep(lo2 - ae, lo2 + ae, el) * smoothstep(hi2 + ae, hi2 - ae, el) * ring * smoothstep(.45, .6, st) * .9);
+  // brush marks: light ones that swell and taper below the crown, thin dark ones that rise from the ends
+  for (int i = 0; i < 3; i++) {
+    float k = float(i); if (marks <= 0.) break;
+    float x = .20 + .28 * k + .14 * (h1(id + k * 7.) - .5) + .02 * sin(t * 4. + id + k), t0 = .13 + .10 * h1(id + k * 3.), t1 = t0 + .20 + .22 * h1(id + k * 5.);
+    float g = (.030 + .035 * h1(id + k * 2.)) * sin(3.14159 * clamp((t - t0) / (t1 - t0), 0., 1.));
+    c = mix(c, lite, smoothstep(g + w, g - w, abs(a - x)) * step(.002, g) * s * marks);
+    float top = .46 + .26 * h1(id + k * 11.);
+    g = .027 * clamp((t - top) / (1. - top), 0., 1.);
+    c = mix(c, shade, smoothstep(g + w, g - w, abs(a - x - .13)) * step(.001, g) * step(.5, h1(id + k * 13.)) * .65 * marks);
+  }
   // the long edges of every lock, and a few strand lines that taper away
   float px = 1. / w, wide = mix(.9, .5, t) * smoothstep(8., 30., px);
   c = mix(c, line, (1. - smoothstep(wide, wide + 1., side * px)) * .55 * mix(1., more.z, .6) * busy);
