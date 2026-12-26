@@ -35,7 +35,7 @@ export const MODELS: ModelEntry[] = [
     poster: "/characters/shots/jemini/v6-poster.webp", sheet: "/spec-content/cast/jemini-sheet.webp", width: 1.55, stills: stills("jemini", "v6") },
   { id: "doubao", name: "豆包", role: "汐见坂高中广播部", vrm: "/characters/doubao-sheet.vrm",
     detail: "第六版从零重建，用 Blender 建模。圆脸大眼，深棕短发偏分，个子依旧圆圆矮矮。自己织的红围巾绕了两圈，米白麻花毛衣上别着小太阳，左臂戴广播部袖标；背后是黄书包，挂着一只小面包。她会踮脚，也会挥手。",
-    specs: "134,488 三角面 · 4.4 MB · 11 条弹簧骨链",
+    specs: "130,566 三角面 · 4.3 MB · 11 条弹簧骨链",
     poster: "/characters/shots/doubao/v6-poster.webp", sheet: "/spec-content/cast/doubao-sheet.webp", width: 0.92, face: { y: 0.79, size: 0.84 }, stills: stills("doubao", "v6") },
   { id: "jingjing", name: "鲸鲸", role: "怪盗「大肥鱼」", vrm: "/game/assets/characters/whale-girl/DeepSeek-chan.web.vrm",
     accessory: { src: "/characters/mask-phantom.glb", node: "mask_phantom", label: "怪盗面具" },

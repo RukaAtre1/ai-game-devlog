@@ -281,7 +281,7 @@ export async function loadAvatar(url: string, onProgress?: (e: ProgressEvent) =>
     }
     const face = vrm.expressionManager!;
     for (const name of MOODS) face.setValue(name, THREE.MathUtils.damp(face.getValue(name) ?? 0, name === mood ? 1 : 0, 9, dt));
-    face.setValue("blink", mood === "happy" ? 0 : Math.sin(Math.PI * blink));
+    face.setValue("blink", mood === "happy" ? 0 : THREE.MathUtils.smoothstep(Math.sin(Math.PI * blink), 0.2, 0.8)); // half-closed lids look cross, so they pass quickly
     vrm.update(dt);
   }
 
