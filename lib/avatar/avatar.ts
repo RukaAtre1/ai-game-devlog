@@ -73,12 +73,16 @@ export async function loadAvatar(url: string, onProgress?: (e: ProgressEvent) =>
   const gltf = await loader.loadAsync(url, onProgress);
   const vrm = gltf.userData.vrm as VRM;
   // stand: turns the stored T-pose into the modelled stance. pose: how she likes to stand, on top of that.
-  const { stand, pose = {}, outer = "#2e1613", ink = [1.5, 0.0011, 2.5, 0], tone } = gltf.userData as {
+  const { stand, pose = {}, outer = "#2e1613", ink = [1.5, 0.0011, 2.5, 0], tone, bounce = 0, wave, waddle = 0 } = gltf.userData as {
     stand: Record<string, [number, number, number, number]>; pose?: Record<string, [number, number, number]>; outer?: string;
     /** Inner line: width, how deep a gap must be to show one. Outer line: width, how much of the surface's own ink it takes on. */
     ink?: [number, number, number, number];
     /** The light she was painted for. */
     tone?: Tone;
+    /** A lively one: how high she bounces on her toes while she stands, in metres, and which raised hand waves now and then. */
+    bounce?: number; wave?: "left" | "right";
+    /** How much further her hips roll with every step, in radians: a short, round one waddles, arms out and hands closed. */
+    waddle?: number;
   };
 
   const meshes: THREE.SkinnedMesh[] = [];
@@ -127,6 +131,18 @@ export async function loadAvatar(url: string, onProgress?: (e: ProgressEvent) =>
       mesh.geometry.dispose();
     }
   };
+  // Heel and toe of each sole, seen from its ankle in the stored T-pose.
+  const soles = Object.fromEntries((["left", "right"] as const).map((side) => {
+    const foot = vrm.humanoid.getRawBoneNode(`${side}Foot`)!, ankle = foot.getWorldPosition(new THREE.Vector3());
+    const under: THREE.Vector3[] = [];
+    for (const { geometry: { attributes: { position, skinIndex, skinWeight } }, skeleton } of meshes) {
+      const own = skeleton.bones.indexOf(foot as THREE.Bone);
+      for (let i = 0; i < position.count; i++)
+        if (skinIndex.getX(i) === own && skinWeight.getX(i) > 0.5) under.push(new THREE.Vector3().fromBufferAttribute(position, i).sub(ankle));
+    }
+    const low = Math.min(...under.map((p) => p.y)), flat = under.filter((p) => p.y < low + 0.012).sort((a, b) => a.z - b.z);
+    return [side, [flat[0], flat.at(-1)!]];
+  })) as Record<"left" | "right", THREE.Vector3[]>;
   const moves = (mesh: THREE.SkinnedMesh) => Boolean(mesh.geometry.morphAttributes.position);
   draw(meshes.filter((mesh) => !moves(mesh)), 0);
   draw(meshes.filter(moves), 0.0012);
@@ -154,13 +170,17 @@ export async function loadAvatar(url: string, onProgress?: (e: ProgressEvent) =>
   });
 
   // Where a leg's knee and heel are, seen from the hip joint.
-  const knee = new THREE.Vector3(), heel = new THREE.Vector3();
+  const knee = new THREE.Vector3(), heel = new THREE.Vector3(), sole = new THREE.Vector3(), whole = new THREE.Quaternion();
   const leg = (side: "left" | "right") => {
     knee.copy(bone(`${side}LowerLeg`).position).applyQuaternion(bone(`${side}UpperLeg`).quaternion);
     heel.copy(bone(`${side}Foot`).position).applyQuaternion(bone(`${side}LowerLeg`).quaternion)
       .applyQuaternion(bone(`${side}UpperLeg`).quaternion).add(knee);
+    // down to the lowest corner of her sole, so that no shoe sinks into the ground
+    whole.copy(bone("hips").quaternion).multiply(bone(`${side}UpperLeg`).quaternion).multiply(bone(`${side}LowerLeg`).quaternion).multiply(bone(`${side}Foot`).quaternion);
+    const ankle = sole.copy(heel).applyQuaternion(bone("hips").quaternion).y;
+    const length = -ankle - Math.min(...soles[side].map((corner) => sole.copy(corner).applyQuaternion(whole).y));
     const k = Math.atan2(knee.z, -knee.y), h = Math.atan2(heel.z, -heel.y);
-    return { front: Math.max(k, h), back: Math.min(k, h), length: -heel.applyQuaternion(bone("hips").quaternion).y };
+    return { front: Math.max(k, h), back: Math.min(k, h), length };
   };
 
   // The legs push the skirt out: front folds follow a knee that comes forward, back folds a heel that kicks up behind.
@@ -176,7 +196,7 @@ export async function loadAvatar(url: string, onProgress?: (e: ProgressEvent) =>
 
   // Fingers take the shape of her standing pose and hang loose, a little bent, while she walks.
   const fingers = Object.keys(pose).filter((name) => /(Thumb|Index|Middle|Ring|Little)/.test(name))
-    .map((name) => ({ name: name as VRMHumanBoneName, bend: name.includes("Thumb") ? 0 : name.startsWith("left") ? -0.24 : 0.24 }));
+    .map((name) => ({ name: name as VRMHumanBoneName, bend: name.includes("Thumb") ? 0 : name.startsWith("left") ? -0.24 - waddle * 6 : 0.24 + waddle * 6 }));
 
   const joints = [...(vrm.springBoneManager?.joints ?? [])];
   const hips = bone("hips").position.y, middle = bone("hips").position.x, legs = Math.max(leg("left").length, leg("right").length);
@@ -190,6 +210,8 @@ export async function loadAvatar(url: string, onProgress?: (e: ProgressEvent) =>
     phase += dt * 5.2;
     const s = Math.sin(phase) * gait, c = Math.cos(phase) * gait, breath = Math.sin(time * 1.7), idle = 1 - gait;
     ease = idle;
+    const hop = bounce * idle * Math.max(0, Math.sin(time * 5)) * THREE.MathUtils.smoothstep(Math.sin(time * 0.8 - 0.6), 0, 0.5);
+    const hello = 0.26 * idle * Math.sin(Math.PI * THREE.MathUtils.clamp((time % 6.5 - 1) / 2, 0, 1)) * Math.sin(time * 10);
     for (const { name, bend } of fingers) turn(name, 0, 0, bend * (1 - ease));
     const gust = Math.max(0, 0.1 * (0.5 + 0.5 * Math.sin(time * 0.9) + 0.25 * Math.sin(time * 2.3 + 1)));
     for (const joint of joints) {
@@ -206,23 +228,24 @@ export async function loadAvatar(url: string, onProgress?: (e: ProgressEvent) =>
       joint.settings.gravityPower = air * (name.startsWith("skirt") ? 0.35 : 1);
     }
     // her weight goes over the standing leg, and the shoulders answer the hips
-    turn("hips", 0, s * 0.06, -c * 0.045);
-    turn("spine", 0.006 * breath + 0.015 * gait, -s * 0.05, c * 0.04);
+    turn("hips", 0, s * 0.06, -c * (0.045 + waddle));
+    turn("spine", 0.006 * breath + 0.015 * gait, -s * 0.05, c * (0.04 + waddle * 0.4));
     turn("chest", 0.01 * breath, -s * 0.05, 0.004 * Math.sin(time * 0.8) + c * 0.022);
     turn("neck", -0.006 * breath, s * 0.02, -c * 0.012);
     turn("head", -0.008 * breath + 0.01 * Math.sin(time * 0.6), 0.035 * Math.sin(time * 0.45) * idle + s * 0.02, 0.01 * Math.sin(time * 0.5));
-    turn("leftUpperArm", s * 0.22, 0, 0.01 * breath);
-    turn("rightUpperArm", -s * 0.22, 0, -0.01 * breath);
-    turn("leftLowerArm", 0, -Math.max(0, -s) * 0.25);
-    turn("rightLowerArm", 0, Math.max(0, s) * 0.25);
+    turn("leftUpperArm", s * 0.22, 0, 0.01 * breath + waddle * 1.6 * gait);
+    turn("rightUpperArm", -s * 0.22, 0, -0.01 * breath - waddle * 1.6 * gait);
+    turn("leftLowerArm", 0, -Math.max(0, -s) * 0.25, wave === "left" ? hello : 0);
+    turn("rightLowerArm", 0, Math.max(0, s) * 0.25, wave === "right" ? hello : 0);
     turn("leftHand", 0);
     turn("rightHand", 0);
     turn("leftUpperLeg", -s * 0.3);
     turn("rightUpperLeg", s * 0.3);
     turn("leftLowerLeg", Math.max(0, c) * 0.5);
     turn("rightLowerLeg", Math.max(0, -c) * 0.5);
-    turn("leftFoot", -0.1 * c);
-    turn("rightFoot", 0.1 * c);
+    // the standing foot rolls flat, the swinging one lifts its toe
+    turn("leftFoot", 0.3 * s * Math.max(0, -c) - 0.42 * Math.max(0, c) + hop * 9);
+    turn("rightFoot", -0.3 * s * Math.max(0, c) - 0.42 * Math.max(0, -c) + hop * 9);
     // she stands on whichever foot is lower
     const left = leg("left"), right = leg("right");
     bone("hips").position.y = hips - legs + Math.max(left.length, right.length) + breath * 0.0012;
