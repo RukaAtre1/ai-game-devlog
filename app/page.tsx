@@ -18,7 +18,7 @@ export default function Home() {
             <span className="shine-text">原创怪盗游戏</span>
           </h1>
           <p className="lead" data-reveal="2">
-            《大肥鱼异闻录》是一款日式都市怪盗游戏。全城都听见你投降了，你却刚刚登上末班车。这里公开记录用 AI 把它从零做出来的全过程。
+            《大肥鱼异闻录》是一款日式都市怪盗游戏。全城都看见你投降了，你本人还叼着半根奶油卷。这里公开记录用 AI 把它从零做出来的全过程。
           </p>
           <div className="cta" data-reveal="3">
             <Link href="/story" className="btn primary">

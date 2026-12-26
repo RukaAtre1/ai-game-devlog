@@ -5,7 +5,7 @@ import PromptKit from "@/app/story/PromptKit";
 import SpecSceneMethods from "@/components/SpecSceneMethods";
 import { CHARACTERS, ADRS, CONCEPT_BOARDS, STAGE_SCENES } from "@/lib/spec";
 import { KITS, WORLD, VILLAIN_ARC } from "@/lib/canon";
-import { episodes } from "@/lib/season";
+import { anchorOf, episodes, labelOf } from "@/lib/season";
 import "@/app/story/story.css";
 import "./spec.css";
 
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description: "《大肥鱼异闻录》的人物、世界观、剧情大纲和制作资料。",
 };
 
-const sides = { crew: "鲸天魔盗团", monolith: "Humanoid 集团", free: "独立行动" } as const;
+const sides = { crew: "鲸天魔盗团", lost: "失物招领处", free: "独立行动" } as const;
 
 export default function SpecPage() {
   const cast = KITS.map((k) => ({ k, c: CHARACTERS.find((c) => c.id === k.id)! })).filter((x) => x.c);
@@ -73,7 +73,7 @@ export default function SpecPage() {
         <p>选中章节，前往<a href="/story#outline">故事页</a>查看玩法。</p>
         <ol className="sp-eps">
           {episodes.map(ep => (
-            <li key={ep.no}><a href={`/story#ep-${ep.no}`}><span>第 {ep.no} 章</span><b>{ep.title}</b><small>{ep.location}</small><em>{ep.story}</em></a></li>
+            <li key={ep.no}><a href={`/story#${anchorOf(ep)}`}><span>{labelOf(ep)}</span><b>{ep.title}</b><small>{ep.location}</small><em>{ep.story}</em></a></li>
           ))}
         </ol>
       </section>

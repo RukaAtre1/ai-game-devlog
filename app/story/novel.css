@@ -12,7 +12,7 @@
 .nv-when{color:var(--cyan);font-size:14px;margin:0;letter-spacing:.06em}
 .nv-ch h2{font-family:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",SimSun,serif;font-size:34px;margin:8px 0 34px;letter-spacing:.06em}
 .nv-row{position:relative}
-.nv-row::after{content:"";display:block;clear:both}
+.nv-ch::after{content:"";display:block;clear:both}
 .nv-row p{font-family:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",SimSun,serif;font-size:19px;line-height:2.05;color:#e6ebff;margin:0 0 20px;text-indent:2em}
 .nv-side{float:right;clear:right;width:var(--side);margin:4px calc(-1 * var(--side) - 48px) 18px 0;display:flex;flex-direction:column;gap:12px}
 .nv-fig{margin:0}
@@ -27,3 +27,11 @@
 .nv-end a{color:var(--cyan)}
 @media(max-width:1100px){.nv{max-width:var(--col)}.nv-side{float:none;width:auto;margin:0 0 18px}.nv-row{display:flex;flex-direction:column-reverse}}
 @media(max-width:700px){.nv-row p{font-size:17px}.nv-toc{grid-template-columns:1fr}}
+.nv-row strong{color:#fff;font-weight:700}
+.nv-row .nv-card{margin:6px 0 26px;padding:14px 20px;border-left:3px solid var(--cyan);border-radius:0 10px 10px 0;background:rgba(92,200,255,.06);font-family:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",SimSun,serif;font-size:18px;line-height:1.95;color:#f3f0e2;white-space:pre-line;overflow:hidden}
+.nv-row .nv-break{clear:none;border:0;height:auto;margin:34px 0 38px;text-align:center}
+.nv-break::before{content:"·　·　·";color:var(--muted);font-size:18px}
+.nv-row .nv-mid{font-family:inherit;font-size:14px;color:var(--cyan);text-indent:0;margin:40px 0 24px}
+.nv-h3{font-family:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",SimSun,serif;font-size:24px;margin:64px 0 22px;color:var(--gold);letter-spacing:.06em}
+img.nv-pic{display:block;object-fit:cover}
+@media(max-width:700px){.nv-row .nv-note p{font-size:14px;margin-bottom:0}.nv-row .nv-card{font-size:16px;padding:12px 16px}}
