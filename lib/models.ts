@@ -23,7 +23,7 @@ const stills = (id: string, version: string) => [["three", "全身"], ["bust", "
 export const MODELS: ModelEntry[] = [
   { id: "claude", name: "克劳德大小姐", role: "名侦探", vrm: "/characters/claude-sheet.vrm",
     detail: "第九版重做了脸、头发和披肩，用 Blender 建模。金色眼睛配长睫毛，嘴角带一点笑；刘海在眉间交叉，两侧发尖弯向脸颊，橙色长发比上一版更明亮。白色圆肩披肩镶着金边，站立时双手交叠在身前；菊花、黑色蝴蝶结、腰封和层叠长裙仍按设定图制作。",
-    specs: "141,106 三角面 · 5.3 MB · 20 条弹簧骨链",
+    specs: "141,655 三角面 · 5.3 MB · 20 条弹簧骨链",
     poster: "/characters/shots/claude/v9-poster.webp", sheet: "/spec-content/cast/claude-sheet.webp", width: 1.12, stills: stills("claude", "v9") },
   { id: "gpt-dragon", name: "白龙娘", role: "订阅沙龙主人", vrm: "/characters/gpt-dragon-sheet.vrm",
     detail: "第六版从零重建，用 Blender 建模。银白长发配深蓝长袍、黑色长手套和长袜，冰蓝水晶代替了玫瑰；龙翼从深紫渐变到冰蓝，尾背立着尖鳞，明暗对比更强。",
