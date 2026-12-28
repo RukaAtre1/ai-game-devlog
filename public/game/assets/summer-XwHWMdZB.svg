@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 556 242">
+  <title>晴空涩谷</title>
+  <defs>
+    <linearGradient id="sea" x1=".4" x2=".52" y1="0" y2="1">
+      <stop stop-color="#183466"/>
+      <stop offset=".55" stop-color="#1458a1"/>
+      <stop offset="1" stop-color="#08a3be"/>
+    </linearGradient>
+    <linearGradient id="foam" x2=".8" y2=".76">
+      <stop stop-color="#22c7cd"/>
+      <stop offset="1" stop-color="#1172be"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" x2=".4" y1="0" y2="1">
+      <stop stop-color="#ffc742"/>
+      <stop offset="1" stop-color="#f87537"/>
+    </linearGradient>
+    <path id="glint" d="M0-13Q1-1 10 0 1 1 0 13-1 1-10 0-1-1 0-13"/>
+    <g id="name" fill-rule="evenodd">
+      <!-- Lettering drawn for the game. The last stroke becomes the wake. -->
+      <g transform="translate(50 66) skewX(-7)">
+        <path d="M0 13 35 11 34 98 21 99V93H14V103L0 105ZM14 27V46H22V26ZM14 59V79H22V59Z"/>
+        <path d="M40 9 63 8 62-1 81-3V7L107 5 105 17 80 19V23L103 22 101 32 80 33 79 38 112 36 111 49 37 53 36 41 63 39V34L42 36 41 26 64 24V20L39 22Z"/>
+        <path d="M42 57 104 53 103 102Q103 117 79 114L72 101Q86 103 86 98V96L58 97V114L41 117ZM58 67V72L87 70V65ZM58 82V87L87 85V80Z"/>
+      </g>
+      <g transform="translate(172 59) skewX(-7)">
+        <path d="M1 18 106 13 103 42 86 43 86 29 19 32 18 46 1 47Z"/>
+        <path d="M30 35 51 38Q42 60 6 69L-2 56Q24 49 30 35ZM68 32Q93 43 109 52L98 67Q80 54 58 45Z"/>
+        <path d="M13 69 94 64 92 80 62 82V98L109 95 106 112-5 117-7 101 42 99V83L13 85Z"/>
+      </g>
+      <g transform="translate(290 57) skewX(-7)">
+        <path d="M34 10 108 6 104 45Q103 60 80 58L75 46 67 52 58 44Q50 56 32 64L22 52Q38 45 45 35L33 29 39 21 53 26 54 21 34 22ZM70 20L67 32 80 41 79 43Q87 44 87 40L89 19Z"/>
+        <path d="M61 61 79 60V72L103 70 101 85 78 86V97L111 96 108 112 26 116 26 100 36 100 35 73 52 71V99L61 98Z"/>
+        <path d="M2 14 13 3 32 17 21 31ZM-3 47 7 34 27 48 16 61ZM-6 104Q8 86 17 65L30 75Q23 98 10 118Z"/>
+      </g>
+      <g transform="translate(410 49) skewX(-7)">
+        <path d="M-4 30Q18 16 27-1L45 7Q32 28 8 42ZM74-3 109 21 98 38 61 11Z"/>
+        <path d="M-10 63Q25 47 44 25L64 23Q76 44 116 55L103 73 94 69 92 116 74 117V111L27 114V121L8 123 8 73 0 79ZM53 42Q42 54 21 66L83 62Q64 53 53 42ZM27 81V98L74 95 75 79Z"/>
+      </g>
+    </g>
+    <path id="wake" d="M19 203C136 177 277 188 422 173Q499 165 529 152C465 196 130 185 19 203Z"/>
+    <path id="tail" d="M456 32Q451 19 430 13C456 8 471 13 477 20Q496 1 532 9Q502 17 497 30C490 47 476 38 469 52Q455 71 428 76C448 58 465 46 456 32Z"/>
+    <g id="ornament">
+      <path fill="url(#sun)" d="M113 70A41 41 0 0 1 194 61Q151 61 113 70Z"/>
+      <path d="M106 36 96 29M131 18 126 6M158 13 160 4M182 19 190 9M205 36 217 30" fill="none" stroke="#ffb931" stroke-width="5.6" stroke-linecap="round"/>
+      <path fill="#fff" d="M110 54Q135 51 140 40Q150 41 164 27Q154 41 150 45L134 48Q123 55 110 54Z"/>
+      <path d="M245 29Q256 25 265 32Q273 19 297 20Q278 24 266 41Q259 33 245 29ZM304 41Q318 35 329 42Q335 31 350 29Q334 39 328 50Q316 42 304 41Z" fill="#2181bb"/>
+      <use xlink:href="#tail" fill="url(#foam)"/>
+      <path fill="#fff" d="M473 29Q484 16 508 13Q488 17 482 28T466 39Z"/>
+      <g fill="#1ebaca">
+        <circle cx="427" cy="35" r="4"/><circle cx="405" cy="45" r="7"/><circle cx="533" cy="53" r="4"/>
+      </g>
+      <use xlink:href="#glint" x="86" y="55" fill="#ffc13b"/>
+      <use xlink:href="#glint" x="387" y="25" fill="#ffac27"/>
+      <use xlink:href="#glint" x="530" y="124" fill="#ffad2c"/>
+    </g>
+  </defs>
+  <g stroke="#fffef1" stroke-linejoin="round" stroke-width="7">
+    <use xlink:href="#ornament"/>
+  </g>
+  <use xlink:href="#ornament"/>
+  <use xlink:href="#name" y="4" fill="#126397" stroke="#125f8c" stroke-width="11" stroke-linejoin="round"/>
+  <use xlink:href="#name" fill="url(#sea)" stroke="#fffef1" stroke-width="11" stroke-linejoin="round"/>
+  <use xlink:href="#name" fill="url(#sea)"/>
+  <path fill="#ffad2c" stroke="#fffef1" stroke-width="4" d="M211 60 227 48 241 66 220 68Z"/>
+  <use xlink:href="#wake" fill="#fffef1" stroke="#fffef1" stroke-width="8" stroke-linejoin="round"/>
+  <use xlink:href="#wake" fill="#22c7cd"/>
+  <g transform="translate(165 211) rotate(-2)" stroke-linejoin="round">
+    <path fill="#fffef1" stroke="#fffef1" stroke-width="10" d="M-19 1Q108-5 229-3L225 19Q101 16-23 20Z"/>
+    <g fill="#ffae25"><use xlink:href="#glint" x="-4" y="9"/><use xlink:href="#glint" x="207" y="9"/></g>
+    <g fill="none" stroke="#164681" stroke-width="4.2">
+      <path d="M28 3C12-4 10 8 22 9S28 22 14 15M45 0V18M58 0V18M45 9H58M77 0V18"/>
+      <path d="M96 9H104Q114 9 107 16L96 16V2H104Q113 2 106 9M126 0V11Q126 17 133 17T140 11V0M156 0 163 10 170 0M163 10V18M182 18 190 1 198 18M185 13H196"/>
+    </g>
+  </g>
+</svg>

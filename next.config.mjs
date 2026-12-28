@@ -1,10 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   async headers() {
-    return [{
-      source: "/game/assets/city/parts/:name",
+    return ["/game/assets/city/parts/:name", "/game/assets/characters/whale-girl/parts/:name"].map(source => ({
+      source,
       headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
-    }];
+    }));
   },
   async redirects() {
     return [

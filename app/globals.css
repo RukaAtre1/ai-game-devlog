@@ -364,7 +364,8 @@ h2.sub { font-size: 26px; margin: 0 0 18px; line-height: 1.2; }
 .console-tool:hover:not(:disabled) { border-color: var(--cyan); background: rgba(92, 200, 255, .1); }
 .console-tool:disabled { opacity: .4; cursor: default; }
 .console-screen { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: radial-gradient(circle at 50% 40%, #13225e, #03051a 75%); border: 1px solid rgba(0, 0, 0, .6); }
-.console-screen:fullscreen { border-radius: 0; aspect-ratio: auto; }
+.console-screen:fullscreen { width: 100%; height: 100%; border: 0; border-radius: 0; aspect-ratio: auto; }
+.console-help { margin: 0 6px 10px; font-size: 14px; color: var(--gold); }
 .console-screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
 .scanlines { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, .025) 0 1px, transparent 1px 3px); mix-blend-mode: overlay; }
 .insert-coin { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border: 0; background: none; color: var(--text); font: inherit; cursor: pointer; text-align: center; padding: 20px; }
@@ -374,6 +375,10 @@ h2.sub { font-size: 26px; margin: 0 0 18px; line-height: 1.2; }
 .insert-coin span { color: var(--muted); max-width: 460px; font-size: 15px; }
 .insert-coin small { color: var(--muted); opacity: .7; font-size: 12px; }
 .insert-coin:hover strong { animation: none; transform: scale(1.06); }
+.insert-coin strong .touch-wide { display: none; color: inherit; font: inherit; }
+@media (pointer: coarse) {
+  .insert-coin strong .touch-wide { display: inline; }
+}
 .play-info { display: grid; grid-template-columns: 1fr 1.2fr; gap: 28px; margin-top: 40px; align-items: start; }
 .keys dl { margin: 0; display: grid; gap: 8px; }
 .keys dl div { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: center; }
@@ -384,6 +389,11 @@ kbd { display: inline-block; min-width: 30px; padding: 2px 8px; text-align: cent
 @media (max-width: 860px) {
   .play-info { grid-template-columns: 1fr; }
   .console-screen { aspect-ratio: 4 / 3; }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+  .console-screen:not(:fullscreen) { height: max(144px, 100dvh - 84px); aspect-ratio: auto; }
+  .insert-coin { gap: 4px; padding: 8px; }
+  .insert-coin img, .insert-coin .coin-ring { display: none; }
 }
 @media (max-width: 480px) {
   .insert-coin { gap: 5px; padding: 8px; }

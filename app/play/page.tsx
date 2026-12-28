@@ -46,7 +46,7 @@ export default function PlayPage() {
         </div>
         <div data-reveal="1">
           <Tip pose="think" title="大肥鱼 · 试玩须知">
-            平板上可以直接用手指玩，横屏最合适。键盘没反应的话，先点一下游戏画面。卡住了就点「新窗口」单独打开。
+            手机和平板点「全屏开始」，把屏幕横过来。应用内无法全屏时，用系统浏览器打开「新窗口」里的游戏。键盘没反应的话，先点一下游戏画面。
           </Tip>
           <p className="muted small">
             主角模型为单独署名的第三方角色（已取得使用授权），署名与许可见游戏内资源目录。街上的行人由 VRoid Project 的 CC0 示例角色改造，走路动作来自 Quaternius 的 CC0 动作库，<a href="/game/assets/city/CREDITS.txt" target="_blank" rel="noreferrer">完整署名</a>。

@@ -3,11 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#8ecbff">
-<link rel="icon" href="data:,">
+<meta name="theme-color" content="#69bdfa">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="晴空涩谷">
+<link rel="manifest" href="./shibuya.webmanifest" crossorigin="use-credentials">
+<link rel="apple-touch-icon" href="./app/whale-192.png">
+<link rel="icon" type="image/svg+xml" href="./app/whale.svg">
 <title>晴空涩谷 · 怪盗鲸鲸</title>
-  <script type="module" crossorigin src="./assets/city-vkTJ4F4o.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/city-8XNpeDN6.css">
+  <script type="module" crossorigin src="./assets/city-CA-uDLrr.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/city-DhAnWlRg.css">
 </head>
 <body data-phase="load">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -21,43 +26,95 @@
   <symbol id="i-rain" viewBox="0 0 24 24"><path d="M11 1.800h2v1.700c5.200.5 9 4.400 9.200 9.500-1.700-1.600-4-1.600-5.500.100-.9-1-2.200-1.500-3.700-1.200V18.700c0 2.100-1.300 3.500-3.200 3.500s-3.200-1.300-3.200-3.200h2.100c0 .8.400 1.200 1.100 1.200s1.200-.5 1.200-1.500v-6.800c-1.500-.3-2.800.2-3.700 1.200-1.500-1.700-3.800-1.700-5.500-.1C2 7.900 5.800 4 11 3.500z"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.500c1 6.300 3.200 8.900 10.500 10.500C15.200 13.600 13 16.200 12 22.500 11 16.200 8.800 13.600 1.500 12 8.800 10.400 11 7.800 12 1.500z"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><path d="M2 17.500h20v2.300H2zM5.500 15.600a6.500 6.500 0 0 1 13 0zM11 3h2v3.600h-2zM3.300 7.300l1.400-1.400 2.500 2.500-1.400 1.400zM20.700 7.300l-1.400-1.400-2.500 2.500 1.400 1.400z"/></symbol>
+  <symbol id="i-wide" viewBox="0 0 24 24"><path d="M4 9V5h5m6 0h5v4m0 6v4h-5m-6 0H4v-4" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="i-go" viewBox="0 0 40 24"><path d="M3 12H32M24 4l10 8-10 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </defs></svg>
 <canvas id="gl" aria-label="晴空涩谷游戏画面"></canvas>
 <canvas id="crayon" aria-hidden="true"></canvas>
-<section id="load"><b>晴空涩谷</b><div><i id="load-bar"></i></div><span id="load-text">正在连接城市</span><button id="retry" hidden>重新载入</button></section>
-<section id="title">
-  <div class="hang"><h1 class="tag"><span>晴空涩谷</span></h1></div>
-  <div class="hang two"><div class="tag note"><em>失物</em><p>鲸鱼把一首歌落在了街上，一共五段。<br>趁天还亮着，去把它们找回来。</p></div>
-  <button id="start">出门</button><small id="start-note">鲸鲸正在换装</small></div>
+<section id="load">
+  <div class="loading-illustration" aria-hidden="true"></div>
+  <img src="./assets/summer-XwHWMdZB.svg" alt="晴空涩谷" width="556" height="242">
+  <div class="gauge"><i id="load-bar"></i></div>
+  <span id="load-text" role="status">正在连接城市</span>
+  <button id="retry" hidden>重新载入</button>
 </section>
-<button id="wide" hidden>横屏全屏</button>
-<div id="wide-help" role="status" hidden>请用右上角菜单在 Chrome 中打开，再点全屏</div>
+<section id="title">
+  <div class="cover">
+    <h1><img src="./assets/summer-XwHWMdZB.svg" alt="晴空涩谷" width="556" height="242"></h1>
+    <div class="ticket">
+      <em>失物</em><p>鲸鱼把一首歌落在了街上，一共五段。<br>趁天还亮着，去把它们找回来。</p>
+    </div>
+    <div class="depart">
+      <button id="start"><svg aria-hidden="true"><use href="#i-whale"/></svg>出门<svg aria-hidden="true"><use href="#i-go"/></svg></button>
+      <small id="start-note">鲸鲸正在换装</small>
+    </div>
+  </div>
+</section>
+<button id="wide" aria-label="横屏全屏" hidden><svg aria-hidden="true"><use href="#i-wide"/></svg><span>横屏全屏</span></button>
+<div id="wide-help" role="status" hidden>从菜单选择在 Chrome 中打开，再点全屏</div>
 <script>
 (() => {
   const wide = document.getElementById('wide'), help = document.getElementById('wide-help');
   const phone = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent))) {
+    help.textContent = '在 Safari 的共享菜单选「添加到主屏幕」';
+  }
+  const app = matchMedia('(display-mode: fullscreen)');
+  // The /play page may have entered fullscreen before it created this iframe.
+  // A cross-origin embed exposes no frameElement and handles its own controls.
+  const frame = window.frameElement;
   const sync = () => {
-    wide.hidden = !phone || !!document.fullscreenElement || matchMedia('(display-mode: fullscreen)').matches;
+    const expanded = frame && frame.ownerDocument.fullscreenElement?.contains(frame);
+    wide.hidden = !phone || !!document.fullscreenElement || !!expanded || app.matches || navigator.standalone === true;
     if (wide.hidden) help.hidden = true;
+  };
+  const guidance = help.textContent;
+  let hideHelp;
+  const tip = text => {
+    clearTimeout(hideHelp);
+    help.textContent = text;
+    help.hidden = false;
+    hideHelp = setTimeout(() => help.hidden = true, 6000);
   };
   const expand = async () => {
     if (wide.hidden) return;
     try {
       await document.documentElement.requestFullscreen({navigationUI:'hide'});
     } catch {
-      help.hidden = false;
-      setTimeout(() => help.hidden = true, 6000);
+      tip(guidance);
       return;
     }
-    try { await screen.orientation.lock('landscape'); } catch { /* Rotate manually on unsupported devices. */ }
+    try { await screen.orientation.lock('landscape'); } catch {
+      if (innerHeight > innerWidth) tip('请打开自动旋转，把手机横过来');
+    }
   };
   sync();
   document.addEventListener('fullscreenchange', sync);
+  app.addEventListener('change', sync);
+  if (frame) {
+    addEventListener('pageshow', () => {
+      frame.ownerDocument.addEventListener('fullscreenchange', sync);
+      sync();
+    });
+    addEventListener('pagehide', () => frame.ownerDocument.removeEventListener('fullscreenchange', sync));
+  }
   wide.onclick = expand;
   if (!new URLSearchParams(location.search).has('manual')) {
     document.getElementById('start').addEventListener('click', expand);
   }
-  document.getElementById('retry').onclick = () => location.reload();
+  const retry = document.getElementById('retry');
+  retry.onclick = () => location.reload();
+  // This also runs if the entry module never made it over the network.
+  const broken = label => {
+    if (document.body.dataset.phase !== 'load' || !retry.hidden) return;
+    document.getElementById('load-text').textContent = label;
+    retry.hidden = false;
+  };
+  addEventListener('error', e => {
+    if (e.target instanceof HTMLScriptElement) broken('游戏脚本载入失败，请检查网络');
+    else if (e.target === window) broken('游戏启动失败，请重试');
+  }, true);
+  addEventListener('unhandledrejection', () => broken('游戏启动失败，请重试'));
 })();
 </script>
 <div id="hud">

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="100%">
+  <defs>
+    <linearGradient id="rock" x2="0" y2="1">
+      <stop stop-color="#71aaca"/><stop offset="1" stop-color="#5488b3"/>
+    </linearGradient>
+    <linearGradient id="tower">
+      <stop stop-color="#c6e4ec"/><stop offset=".36" stop-color="#f4f4e4"/><stop offset=".37" stop-color="#fffcec"/>
+    </linearGradient>
+    <g id="boat">
+      <path d="M1 40Q16 25 26 0L25 40ZM29 3 42 39H29Z" fill="#fffbea"/>
+      <path d="M29 3 42 39 32 39Z" fill="#f6ca7b"/>
+      <path d="M-3 43H46L39 48H4Z" fill="#4386ac"/>
+    </g>
+    <path id="cloud" d="M-12 128Q11 68 64 84C91 4 202-15 242 77Q284 69 316 119Q373 113 387 150H0Z"/>
+    <path id="birds" d="M1 12Q16 9 27 16Q31 2 58 0Q33 6 29 23Q17 14 1 12ZM67 24Q78 18 88 24Q92 15 109 16Q94 19 88 30Q78 23 67 24Z"/>
+    <g id="house">
+      <path d="M1 17 17 3 47 6 48 47H0Z" fill="#fef2cc"/>
+      <path d="M31 14H48V47H31Z" fill="#c0d9dc"/>
+      <path d="M-4 17 11 0H44L52 17Z" fill="#e9805a"/>
+      <path d="M1 17 13 5 25 17Z" fill="#fffae3"/>
+      <path d="M7 23H14V34H7ZM21 23H28V34H21ZM37 23H43V33H37Z" fill="#7ea4c4"/>
+    </g>
+  </defs>
+  <svg width="100%" height="75%" viewBox="0 0 1350 600" preserveAspectRatio="xMinYMax meet">
+    <use xlink:href="#cloud" x="-60" y="87" fill="#fffdf1" opacity=".75"/>
+    <path fill="#fff" opacity=".46" d="M0 226 495 245H0ZM71 266 375 251 568 266Z"/>
+    <use xlink:href="#birds" x="283" y="160" fill="#fffef4"/>
+    <path fill="#b6d8da" d="M0 409Q98 377 210 514T545 598H0Z"/>
+    <path fill="#8bb5cb" d="M0 473Q178 527 220 547T436 600H0Z"/>
+    <use xlink:href="#house" x="-8" y="419"/><use xlink:href="#house" x="48" y="458"/>
+    <use xlink:href="#house" x="100" y="454"/><use xlink:href="#house" x="161" y="478"/>
+    <path fill="#74b990" d="M0 450Q10 433 30 460Q61 438 72 496Q116 471 140 510Q160 483 192 514Q230 499 237 549L0 558Z"/>
+    <path fill="#639ab2" d="M0 536H297V550H281V600H262V550H188V600H172V550H107V600H88V550H0Z"/>
+    <path stroke="#639ab2" stroke-width="5" d="M186 539V506M216 539V506M246 539V506M276 539V506M296 539V506M0 510H302"/>
+    <path fill="url(#rock)" d="M0 513Q87 480 134 541L157 571Q204 555 240 600H0Z"/>
+    <use xlink:href="#boat" x="420" y="553"/>
+  </svg>
+  <svg width="100%" height="75%" viewBox="0 0 1350 600" preserveAspectRatio="xMaxYMax meet">
+    <use xlink:href="#cloud" transform="translate(1370 218) scale(-1.2 1.1)" fill="#fffdeb" opacity=".85"/>
+    <path fill="#fffdf0" opacity=".75" d="M1350 369 788 384H1350ZM1350 394 941 406H1350Z"/>
+    <use xlink:href="#birds" x="1005" y="295" fill="#fff"/>
+    <path fill="#b6dadf" d="M1350 464Q1207 517 1140 561T888 600H1350Z"/>
+    <use xlink:href="#boat" transform="translate(852 572) scale(.59)"/>
+    <g transform="translate(1163 345)">
+      <path fill="url(#tower)" d="M-21 63H21L39 221H-39Z"/>
+      <path fill="#da674f" d="M-25 98H25L29 139H-29Z"/>
+      <path d="M0 0V19" fill="none" stroke="#32527a" stroke-width="3"/>
+      <path d="M-28 34 0 14 28 34ZM-33 60H33L26 69H-26Z" fill="#38547e"/>
+      <path fill="#ffc238" stroke="#5a7290" stroke-width="3" d="M-18 35H18V60H-18Z"/>
+      <path fill="none" stroke="#395475" stroke-width="2" d="M-5 35V58M6 35V58M-32 58V48H32V58M-24 58V48M24 58V48"/>
+      <path d="M7 78H13V89H7ZM9 152H16V163H9ZM-7 214V190Q0 179 7 190V214Z" fill="#5e84a3"/>
+    </g>
+    <use xlink:href="#house" x="1221" y="496"/>
+    <path fill="#68af91" d="M1212 562Q1199 518 1264 534Q1290 476 1317 515Q1321 480 1350 473V600Z"/>
+    <path d="M1014 600Q1068 582 1078 561Q1090 536 1125 548Q1148 537 1229 550Q1273 534 1350 511V600Z" fill="url(#rock)"/>
+    <path fill="#fff8de" d="M1276 593 1350 581V600H1219Z"/>
+  </svg>
+  <svg y="75%" width="100%" height="25%" viewBox="0 0 1200 180" preserveAspectRatio="none">
+    <path fill="#d9ffff" opacity=".83" d="M0 0H1200V3L1000 4 840 2 466 5 231 2 78 5 0 3ZM69 11 451 8 143 14ZM339 25 700 17 777 24ZM533 44 867 36 705 44ZM727 11 1146 8 1044 13ZM947 30 1200 24 1110 32Z"/>
+    <path fill="#92f4ef" opacity=".7" d="M0 55 235 47 79 59ZM235 78 464 67 389 77ZM445 101 646 91 852 95ZM720 68 968 58 901 68ZM940 119 1200 97V112ZM0 142 177 122 356 132Z"/>
+    <path d="M0 151Q243 182 665 145T1200 165V180H0Z" fill="#4a8ad3" opacity=".38"/>
+  </svg>
+</svg>
