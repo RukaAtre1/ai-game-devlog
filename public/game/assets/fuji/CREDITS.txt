@@ -1,0 +1,16 @@
+雨上がりの便利店 (Hare Mart under Mount Fuji): sources
+
+Mount Fuji and the horizon
+- Heights: Copernicus DEM GLO-30. Produced using Copernicus WorldDEM-30 (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved.
+- Snow, rock and forest: contains modified Copernicus Sentinel data 2024, 2025, 2026 (Sentinel-2 L2A).
+- Sky and clouds are computed.
+
+Surfaces
+- Some surfaces start from CC0 scans of Poly Haven (polyhaven.com): Asphalt 02 and Concrete Moss (Rob Tuytel), Concrete Floor and Forest Floor (eye-candy.xyz), Rusty Metal 04 and Gravel Stones (Amal Kumar).
+
+Letters
+- Noto Sans JP, Noto Serif JP, M PLUS 1, M PLUS Rounded 1c, Yusei Magic, Oswald and other free fonts under the SIL Open Font License, turned into pictures or small meshes; the title uses a cut-down Noto Serif JP.
+
+Everything else (models, packages, posters, plants, sounds, code) was made for this scene. Shop, products and brands are invented.
+
+Software in the page: three.js (MIT).
