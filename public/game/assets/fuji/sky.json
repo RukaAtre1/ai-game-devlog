@@ -1,0 +1,43 @@
+{
+ "pano": {
+  "fine": "pano.webp",
+  "coarse": "pano_env.bin",
+  "size": [
+   8192,
+   1024
+  ],
+  "coarse_size": [
+   512,
+   64
+  ],
+  "az": [
+   -180,
+   180
+  ],
+  "el": [
+   -7.0,
+   38.0
+  ]
+ },
+ "sky": {
+  "fine": "sky.webp",
+  "coarse": "sky_env.bin",
+  "size": [
+   2048,
+   1024
+  ],
+  "coarse_size": [
+   128,
+   64
+  ]
+ },
+ "sun": {
+  "az": 65.0,
+  "el": -1.5,
+  "color": [
+   3.31,
+   1.374,
+   0.447
+  ]
+ }
+}
